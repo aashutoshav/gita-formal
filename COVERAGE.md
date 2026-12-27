@@ -6,7 +6,8 @@ Source: Swami Gambirananda's translation in `data/gita.json`.
 |---|---|---|---|---|
 | 2 | 72 | 51 | 21 | Complete |
 | 3 | 43 | 29 | 14 | Complete |
-| 1, 4–18 | 586 | 0 | 0 | Not started |
+| 4 | 42 | 28 | 14 | Complete |
+| 1, 5–18 | 544 | 0 | 0 | Not started |
 
 "Formalized" means at least one premise, definition or theorem encodes the verse. It does not
 mean that every phrase is encoded; the Notes column says what was left out.
@@ -16,15 +17,15 @@ mean that every phrase is encoded; the Notes column says what was left out.
 - 61 textual premises (`Ch02.Textual`)
 - 12 interpretive bridges (`Ch02.Interp`)
 - 46 theorems in `Ch02.lean`
-- Consistency: `Ch02.consistent`; jointly with chapter 3, `Ch03.consistent`
+- Consistency: `Ch02.consistent`; jointly with chapters 3 and 4, `Ch04.consistent`
 
 The premises are fields of the classes `Textual` and `Interp`, not Lean `axiom`s. That is what
 makes consistency provable inside Lean. `#print axioms` on any theorem shows at most Lean's
 own `propext`, `Classical.choice` and `Quot.sound`.
 
-No theorem in chapters 2 or 3 uses these 6 premises yet: `bg_2_15`, `bg_2_23`, `bg_2_25_unmanifest`, `bg_2_34`, `bg_2_52`, `bg_2_56`.
+No theorem in chapters 2 to 4 uses these 5 premises yet: `bg_2_15`, `bg_2_23`, `bg_2_25_unmanifest`, `bg_2_34`, `bg_2_52`.
 Chapter 3 put five more to use that chapter 2 had left idle: `bg_2_49`, `bg_2_55`, `bg_2_57`,
-`bg_2_59_vision` and `bg_2_61`.
+`bg_2_59_vision` and `bg_2_61`. Chapter 4 did the same for `bg_2_56`.
 
 ## Chapter 2 verse by verse
 
@@ -111,7 +112,7 @@ Chapter 3 put five more to use that chapter 2 had left idle: `bg_2_49`, `bg_2_55
 - Consistency of chapters 2 and 3 together: `Ch03.consistent`, from `Model.finite_model`
 - `Core.lean` and `Ch02.lean` were not changed
 
-No theorem uses these 7 premises yet: `bg_3_4`, `bg_3_5_gunas`, `bg_3_7`, `bg_3_13_remnants`, `bg_3_21`, `bg_3_31`, `bg_3_32`.
+No theorem in chapters 3 or 4 uses these 5 premises yet: `bg_3_4`, `bg_3_5_gunas`, `bg_3_7`, `bg_3_31`, `bg_3_32`.
 
 ### Forward references
 
@@ -174,6 +175,75 @@ Bridges that a later chapter may turn into a derived result. The cited verses we
 | 3.42 | `bg_3_42_organs`<br>`bg_3_42_mind`<br>`bg_3_42_intellect`<br>`bg_3_42_self` | – | `bg_3_42` | – | "He" read as the Self, following 3.43 |
 | 3.43 | `bg_3_43` | – | `bg_3_43_victory` | `bg_2_55` |  |
 
+## Chapter 4 totals
+
+- 29 textual premises (`Ch04.Textual`)
+- 2 interpretive bridges (`Ch04.Interp`), one of them a forward reference
+- 24 theorems in `Ch04.lean`
+- Consistency of chapters 2 to 4 together: `Ch04.consistent`, from `Model.finite_model`
+- `Core.lean`, `Ch02.lean` and `Ch03.lean` were not changed
+
+No theorem uses these 8 premises yet: `bg_4_3`, `bg_4_5_krishna`, `bg_4_5_arjuna`, `bg_4_7`, `bg_4_9_attains`, `bg_4_14_knower`, `bg_4_23`, `bg_4_35_sees`.
+
+### Forward references
+
+| Bridge | Assumes | Possibly discharged by |
+|---|---|---|
+| `interp_bg_4_attaining_releases` | Attaining Krishna frees from rebirth | 8.16: there is no return after reaching Me |
+
+`interp_bg_4_burned_does_not_bind` (burned actions do not bind) is not a forward reference. It
+gives a meaning to the image of 4.37, in line with 4.41. Both bridges are accepted by the
+project author.
+
+## Chapter 4 verse by verse
+
+"Reused" lists earlier declarations that the row's theorems use directly.
+
+| Verse | Textual premise | Bridge | Theorem or definition | Reused from Ch 2–3 | Notes |
+|---|---|---|---|---|---|
+| 4.1 | – | – | `bg_4_1_succession` | – | Data. Line of succession |
+| 4.2 | – | – | – | – | Data. Line of succession |
+| 4.3 | `bg_4_3` | – | – | – | Only "My devotee" is encoded |
+| 4.4 | – | – | – | – | Data. Arjuna's question; answered at 4.5–6 |
+| 4.5 | `bg_4_5_krishna`<br>`bg_4_5_arjuna`<br>`bg_4_5_knows`<br>`bg_4_5_not_knows` | – | `krishna_is_not_arjuna` | – | "Many" is reduced to at least one earlier form or body |
+| 4.6 | – | – | `bg_4_6`<br>`descent_is_not_rebirth` | `bg_2_12`<br>`nothing_comes_to_be` | See decision 16. "Lord of beings" not encoded |
+| 4.7 | `bg_4_7` | – | – | – |  |
+| 4.8 | `bg_4_8` | – | `bg_4_6`<br>`descent_is_not_rebirth` | `bg_2_51`<br>`bg_2_51_unborn`<br>`bg_3_22_nothing_sought` | The purposes (protecting the pious, destroying evil-doers) are not encoded |
+| 4.9 | `bg_4_9_no_rebirth`<br>`bg_4_9_attains` | – | `bg_4_9` | `bg_2_51_unborn` |  |
+| 4.10 | `bg_4_10` | `interp_bg_4_attaining_releases` | `bg_4_10_released` | `bg_2_56` | "Many … have" read as a general rule |
+| 4.11 | – | – | – | – | Data. Krishna's way of responding |
+| 4.12 | – | – | – | – | Data. Observation; cf. `bg_2_49` |
+| 4.13 | `bg_4_13_agent`<br>`bg_4_13_non_agent` | – | `performing_is_not_doing`<br>`krishna_is_beyond_imitation` | `bg_3_21` | See decision 17. The basis in gunas and duties is not encoded |
+| 4.14 | `bg_4_14_untainted`<br>`bg_4_14_knower` | – | `bg_4_14` | `bg_3_22_nothing_sought`<br>`freedom_is_through_action` |  |
+| 4.15 | – | – | – | – | Data. Exhortation |
+| 4.16 | – | – | – | – | Data. Announces the topic |
+| 4.17 | – | – | `ActionKind` | – | Data. The three kinds are listed as data |
+| 4.18 | `bg_4_18` | – | `bg_4_18_yoga`<br>`steady_inaction_in_action`<br>`hypocrite_action_in_inaction` | `bg_2_50`<br>`bg_3_5`<br>`bg_3_6`<br>`bg_3_18`<br>`interp_disciplined_is_yoga` | "Performers of all actions" not encoded |
+| 4.19 | `bg_4_19` | – | `bg_4_19_no_grief` | `bg_2_11` |  |
+| 4.20 | `bg_4_20` | – | `steady_inaction_in_action` | `bg_3_5`<br>`bg_3_18`<br>`interp_2_55_marks` |  |
+| 4.21 | – | – | `bg_4_21` | `bg_3_41` | Derived; no new premise |
+| 4.22 | – | – | `bg_4_22` | `bg_2_51`<br>`bg_3_5`<br>`interp_action_bondage_is_rebirth` | Derived; no new premise. "Free from spite" not encoded |
+| 4.23 | `bg_4_23` | – | – | – | "Sacrifice" (*yajña*) reuses `ForGod` |
+| 4.24 | `bg_4_24` | – | `bg_4_24_no_relapse` | `bg_2_72_no_relapse` |  |
+| 4.25 | – | – | `bg_4_25_sacrifices` | – | Data. Catalog of sacrifices |
+| 4.26 | – | – | `bg_4_25_sacrifices` | – | Data. Catalog of sacrifices |
+| 4.27 | – | – | `bg_4_25_sacrifices` | – | Data. Catalog of sacrifices |
+| 4.28 | – | – | `bg_4_25_sacrifices` | – | Data. Catalog of sacrifices |
+| 4.29 | – | – | `bg_4_25_sacrifices` | – | Data. Catalog of sacrifices |
+| 4.30 | – | – | `bg_4_30`<br>`bg_4_25_sacrifices` | `bg_3_13_remnants` |  |
+| 4.31 | `bg_4_31` | – | `bg_4_30` | `bg_3_13_remnants` | Loss of both worlds without sacrifice not encoded; cf. `bg_3_16` |
+| 4.32 | – | – | `bg_4_32` | `bg_3_14_action` | Restates 3.14 |
+| 4.33 | – | – | `bg_4_33` | – | "Greater than sacrifices requiring materials" not encoded |
+| 4.34 | – | – | – | – | Data. How to learn from a teacher |
+| 4.35 | `bg_4_35_undeluded`<br>`bg_4_35_sees` | – | `knowledge_ends_desire` | `bg_3_39`<br>`bg_3_40`<br>`no_desire_no_sin` | Whether this implies a single Self is left open |
+| 4.36 | – | – | `bg_4_36` | – | Derived; no new premise |
+| 4.37 | `bg_4_37` | `interp_bg_4_burned_does_not_bind` | `bg_4_37_unbound` | `freedom_is_through_action` |  |
+| 4.38 | `bg_4_38` | – | `bg_4_33` | `KarmaYoga` | "Nothing purifying … comparable" not encoded |
+| 4.39 | `bg_4_39_knowledge`<br>`bg_4_39_peace` | – | `bg_4_39` | – |  |
+| 4.40 | `bg_4_40_ruin`<br>`bg_4_40_unhappy` | – | `bg_4_40` | – | "Neither this world nor the next" not encoded |
+| 4.41 | `bg_4_42` | – | `bg_4_22`<br>`bg_4_37_unbound` | `interp_action_bondage_is_rebirth` | Derived, apart from knowledge dispelling doubt |
+| 4.42 | `bg_4_42` | – | `bg_4_42_rise` | `arjuna_in_yoga_fights` |  |
+
 ## Interpretive decisions
 
 1. **Two notions of existence.** `HasBeing` (2.16) and `ManifestAt` (2.14, 2.28) are separate.
@@ -215,3 +285,16 @@ From chapter 3:
     which it means in each place.
 15. **3.23–24 are kept as data.** They ask what would follow if Krishna did not act, which 3.5
     makes impossible. Encoding them needs a logic of counterfactuals.
+
+From chapter 4:
+
+16. **Krishna's descent (4.6–8) is not ordinary embodiment.** His forms are `TakesForm`, not
+    `Wears`. If they were the same, then by 2.51 he could not have the yoga he teaches and still
+    come in every age (`descent_is_not_rebirth`). Accepted by the project author.
+17. **Performing an act is not the same as really doing it.** `Performs` says the act goes on
+    through someone, `ReallyDoes` that they are its real agent. 4.13 and 4.20 affirm the first
+    and deny the second (`performing_is_not_doing`). Accepted by the project author.
+18. **"Inaction in action" is exemplified by the steady, "action in inaction" by the hypocrite**
+    of 3.6. The text does not name these examples.
+19. **Seeing all beings "in the Self and also in Me" (4.35)** is recorded without deciding
+    whether there is one Self.

@@ -18,7 +18,8 @@ Source: Swami Gambirananda's translation in `data/gita.json`.
 | 13 | 35 | 30 | 5 | Complete |
 | 14 | 27 | 24 | 3 | Complete |
 | 15 | 20 | 18 | 2 | Complete |
-| 1, 16–18 | 177 | 0 | 0 | Not started |
+| 16 | 24 | 18 | 6 | Complete; most choices not yet reviewed by the project author |
+| 1, 17–18 | 153 | 0 | 0 | Not started |
 
 "Formalized" means at least one premise, definition or theorem encodes the verse. It does not
 mean that every phrase is encoded; the Notes column says what was left out.
@@ -29,13 +30,13 @@ mean that every phrase is encoded; the Notes column says what was left out.
 - 12 interpretive bridges (`Ch02.Interp`)
 - 47 theorems in `Ch02.lean`
 - `bg_2_22` was corrected while working on chapter 8 (decision 51)
-- Consistency: `Ch02.consistent`; jointly with chapters 3 to 15, `Ch15.consistent`
+- Consistency: `Ch02.consistent`; jointly with chapters 3 to 16, `Ch16.consistent`
 
 The premises are fields of the classes `Textual` and `Interp`, not Lean `axiom`s. That is what
 makes consistency provable inside Lean. `#print axioms` on any theorem shows at most Lean's
 own `propext`, `Classical.choice` and `Quot.sound`.
 
-No theorem in chapters 2 to 15 uses `bg_2_34` yet.
+No theorem in chapters 2 to 16 uses `bg_2_34` yet.
 Chapter 3 put five more to use that chapter 2 had left idle: `bg_2_49`, `bg_2_55`, `bg_2_57`,
 `bg_2_59_vision` and `bg_2_61`. Chapter 4 did the same for `bg_2_56`,
 chapter 6 for `bg_2_15`, `bg_2_25_unmanifest` and `bg_2_52`, and chapter 12 for `bg_2_23`.
@@ -147,7 +148,7 @@ Not flaws, but the translator's reading:
 - `Core.lean` and `Ch02.lean` were not changed
 - `bg_3_31` and `bg_3_43` were corrected from the Sanskrit after chapter 14 (decisions 142 and 143)
 
-No theorem in chapters 3 to 15 uses these 2 premises yet: `bg_3_7`, `bg_3_32`.
+No theorem in chapters 3 to 16 uses `bg_3_7` yet. Chapter 16 put `bg_3_32` to use.
 Chapter 5 put `bg_3_5_gunas` and `bg_3_31` to use, and chapter 6 `bg_3_4`.
 
 ### Forward references
@@ -241,7 +242,7 @@ Not flaws, but the translator's reading:
 - Consistency of chapters 2 to 4 together: `Ch04.consistent`, from `Model.finite_model`
 - `Core.lean`, `Ch02.lean` and `Ch03.lean` were not changed
 
-No theorem in chapters 4 to 15 uses these 7 premises yet: `bg_4_5_krishna`, `bg_4_5_arjuna`, `bg_4_7`, `bg_4_9_attains`, `bg_4_14_knower`, `bg_4_23`, `bg_4_35_sees`.
+No theorem in chapters 4 to 16 uses these 7 premises yet: `bg_4_5_krishna`, `bg_4_5_arjuna`, `bg_4_7`, `bg_4_9_attains`, `bg_4_14_knower`, `bg_4_23`, `bg_4_35_sees`.
 Chapter 7 put `bg_4_3` to use.
 
 ### Forward references
@@ -329,7 +330,7 @@ Not flaws, but the translator's reading:
 - Consistency of chapters 2 to 5 together: `Ch05.consistent`, from `Model.finite_model`
 - `Core.lean` and chapters 2 to 4 were not changed
 
-No theorem in chapters 5 to 15 uses these 2 premises yet: `bg_5_4_fools`, `bg_5_12_peace`.
+No theorem in chapters 5 to 16 uses these 2 premises yet: `bg_5_4_fools`, `bg_5_12_peace`.
 Chapter 6 put `bg_5_21_self` to use.
 
 **A gap in the source, found while working on chapter 6.** The English of 5.3 in `data/gita.json`
@@ -393,7 +394,7 @@ chapter 6 and kept apart from its monk (decision 28). Still to compare: 18.2 (re
   `Model.freed_in_this_life_model` shows someone who falls and recovers in the same life.
 - `Core.lean` and chapters 2 to 5 were not changed
 
-No theorem in chapters 6 to 15 uses these 3 premises yet: `bg_6_30`, `bg_6_31`, `bg_6_32`.
+No theorem in chapters 6 to 16 uses these 3 premises yet: `bg_6_30`, `bg_6_31`, `bg_6_32`.
 Chapter 7 put `bg_6_46` to use.
 
 The four bridges and decisions 28 to 38 are accepted by the project author.
@@ -482,7 +483,7 @@ The four bridges and decisions 28 to 38 are accepted by the project author.
   be released at some time (`arjuna_will_be_released`), so the models in which he is lost forever
   were replaced.
 
-No theorem in chapters 7 to 15 uses these 2 premises yet: `bg_7_24`, `bg_7_25`. Chapter 15 put `bg_7_5` to use.
+No theorem in chapters 7 to 16 uses these 2 premises yet: `bg_7_24`, `bg_7_25`. Chapter 15 put `bg_7_5` to use.
 Chapter 9 put `bg_7_6_source`, `bg_7_17_dear` and `bg_7_23_gods` to use.
 
 Both bridges and decisions 39 to 49 are accepted by the project author.
@@ -556,7 +557,7 @@ No line is missing and no clause is garbled. Points where the wording matters:
   only in one of the two phases (the other is Brahma's night), the lost can also be at life's end and
   are reborn only then, and `Practices` holds of whoever will be freed.
 
-No theorem in chapters 8 to 15 uses `bg_8_20` yet.
+No theorem in chapters 8 to 16 uses `bg_8_20` yet.
 
 The bridge and decisions 50 to 60 are accepted by the project author.
 
@@ -636,7 +637,7 @@ from Ramanuja's school. `data/` was not changed.
 - `Core.lean` and chapters 2 to 8 were not changed. In `Model.lean`, `AbidesInKrishna` now holds of whoever
   will be freed, since 9.29 says it of every devotee.
 
-No theorem in chapters 9 to 15 uses these 2 premises yet: `bg_9_21`, `bg_9_22`.
+No theorem in chapters 9 to 16 uses these 2 premises yet: `bg_9_21`, `bg_9_22`.
 Chapter 10 put `bg_9_29_impartial` to use, and chapter 14 `bg_9_31_devotee`.
 
 Decisions 63 to 73 are accepted by the project author.
@@ -1148,7 +1149,7 @@ Not flaws, but the Sanskrit allows two readings:
 - `Core.lean` and chapters 2 to 14 were not changed. `Model.lean` was: who has attained Krishna (`arrived`) and who is at the highest Goal
   (`atGoal`) used to be one thing there. Now they are two, so that the bridge can be shown to be an assumption.
 
-No theorem in chapter 15 uses these 4 premises yet: `bg_15_1`, `bg_15_4`, `bg_15_9`, `bg_15_15_vedas`.
+No theorem in chapters 15 to 16 uses these 4 premises yet: `bg_15_1`, `bg_15_4`, `bg_15_9`, `bg_15_15_vedas`.
 
 The bridge and decision 145 were decided by the project author; decisions 146 to 159 are accepted by the project author.
 
@@ -1215,6 +1216,78 @@ in 15.16 Sankaranarayan has "the one that *speaks*" for the unchanging; in 15.15
 | 15.18 | `bg_15_18_mutable`<br>`bg_15_18_immutable` | – | `bg_15_18` | `bg_7_7_highest`<br>`Ch02.bg_2_18_self` | "Well known in the world and the Veda" is data |
 | 15.19 | `bg_15_19_all`<br>`bg_15_19_adores` | – | `bg_15_19`<br>`knowing_krishna_is_knowledge_if`<br>`knowing_krishna_is_knowing_all_if`<br>`all_knowing_is_not_comprehending` | `bg_7_13`<br>`bg_7_2`<br>`devotee_is_released`<br>`Ch10.bg_10_15` | See decisions 151 and 157 |
 | 15.20 | `bg_15_20` | – | `bg_15_20`<br>`understanding_does_not_excuse_arjuna` | `NeedsToDo`<br>`Enlightened`<br>`bg_3_25` | See decision 148 |
+
+## Chapter 16 totals
+
+- 23 textual premises (`Ch16.Textual`)
+- 1 interpretive bridge (`Ch16.Interp`)
+- 24 theorems in `Ch16.lean`
+- Consistency of chapters 2 to 16 together: `Ch16.consistent`, from `Model.finite_model`. Four more models: `demoniac_later_freed_model` and
+  `lost_forever_model` (16.19–20 leave the question open), `divine_warrior_model` (all the divine qualities in an Arjuna who fights as scripture enjoins), and
+  `scripture_silent_model` (the chapter does not say that scripture enjoins the battle).
+- `Core.lean` and chapters 2 to 15 were not changed. `Model.lean` was: who has turned to Krishna (`turned`) is now a choice of its own. Before, whoever was ever an evildoer
+  there was never freed, so the model could not show that the demoniac may turn.
+
+No theorem in chapter 16 uses these 4 premises yet: `bg_16_4`, `bg_16_5`, `bg_16_7_knows`, `bg_16_21_ought`.
+
+Decision 160 was decided by the project author. **Decisions 161 to 171 and the bridge are not yet reviewed by the project author.**
+
+### Bridge
+
+| Bridge | Assumes | Possibly discharged by |
+|---|---|---|
+| `interp_bg_16_demoniac_is_evildoer` | The demoniac of this chapter are the evildoers of 7.15, who have "resorted to the demoniac disposition" | – |
+
+### Flaws in the English of the data
+
+| Verse | In the data | Sanskrit | What was done |
+|---|---|---|---|
+| 16.19 | "cast *forever*"; "in the *worlds*"; "*classes*"; "*evil-doers*" | *ajasram*, "*unceasingly*"; *saṁsāreṣu*, "in the *cycles of birth*"; *yoniṣu*, "*wombs*"; *aśubhān*, "*inauspicious*" | Sanskrit followed (decision 160) |
+| 16.20 | "the *souls*, without *ever* reaching Me" | *mūḍhāḥ*, "the *deluded*"; *mām aprāpyaiva*, "not having reached Me at all" | Sanskrit followed (decision 160) |
+| 16.5 | "*is* Liberation"; "an *inevitable* bondage" | *vimokṣāya*, "*for* liberation"; *nibandhāya*, "*for* bondage" | Sanskrit followed (decision 162) |
+| 16.3–5 | "*destined* to have" | *abhijāta*, "*born* to" | Sanskrit followed (`BornTo`) |
+| 16.21 | "destroys the *soul*" | *nāśanam ātmanaḥ*, "*ruinous to oneself*" | Read of the person (decision 165) |
+| 16.9 | "*depraved character*"; "*wax strong*" | *naṣṭātman*, "of *lost self*"; *prabhavanti*, "*come forth*", as *enemies* of the world | Sanskrit followed (decision 165) |
+| 16.10 | "bad *adjectives*" | *asad-grāhān*, "false *notions*" | Sanskrit followed (`HoldsFalseNotions`) |
+| 16.4 | "pride, haughtiness, self-conceit": seven items | *darpa*, *abhimāna*: six items | Six (`DemoniacQuality`) |
+| 16.2 | "control of the inner self" | *śānti*, "*peace*" | `Peaceful` |
+| 16.18 | "*envious* by nature" | *abhyasūyakāḥ*, "*malicious, fault-finding*", as in 3.32 | `FaultFinder` |
+| 16.15 | "lack of discernment in *diverse ways*" | *ajñāna*, "*ignorance*"; "diverse" belongs to 16.16 | `Ignorant` |
+| 16.8 | "*unreal*" | *asatya*, "without *truth*" | Data, corrected |
+| 16.14 | "*firmly established*" | *siddha*, "*successful, perfect*" | Data, corrected |
+
+In `data/verse.json`, 16.15 also contains the text of 16.16.
+
+## Chapter 16 verse by verse
+
+"Reused" lists earlier declarations that the row's premises and theorems use directly.
+
+| Verse | Textual premise | Bridge | Theorem or definition | Reused from Ch 2–15 | Notes |
+|---|---|---|---|---|---|
+| 16.1 | `bg_16_3` | – | `DivineQuality`<br>`ShowsDivine` | `Fearful`<br>`SensesControlled`<br>`HasMark` | See decision 163 |
+| 16.2 | `bg_16_3` | – | `ShowsDivine`<br>`with_the_divine_qualities_he_fights` | `Angry`<br>`Peaceful`<br>`HasTrait`<br>`refusal_is_desire` | Non-injury does not forbid the battle |
+| 16.3 | `bg_16_3` | – | `ShowsDivine` | `HasTrait` | See decision 163 |
+| 16.4 | `bg_16_4` | – | `DemoniacQuality`<br>`ShowsDemoniac`<br>`the_demoniac_show_16_4` | `HasMark`<br>`Angry`<br>`Ignorant` | See decision 163 |
+| 16.5 | `bg_16_5`<br>`bg_16_5_arjuna` | – | `bg_16_5_arjuna_need_not_grieve`<br>`bg_16_5_bondage`<br>`if_the_divine_nature_were_liberation` | `arjuna_will_be_released`<br>`desire_excludes_release` | See decision 162 |
+| 16.6 | – | – | `Nature`<br>`if_birth_settled_the_end` | `bg_9_32` | Data. See decision 161 |
+| 16.7 | `bg_16_7_knows`<br>`bg_16_7_lacks` | `interp_bg_16_demoniac_is_evildoer` | `bg_16_7` | `Ch07.bg_7_15` | See decision 164 |
+| 16.8 | – | – | `bg_16_8_what_they_deny`<br>`what_the_demoniac_say` | `bg_9_5_sustain`<br>`bg_7_6_origin`<br>`bg_7_7_highest` | What they say is data; that the poem holds the reverse is proved |
+| 16.9 | – | – | `bg_16_9` | `bg_3_32`<br>`Ch02.bg_2_18_self` | Proved. See decision 165. The rest is data |
+| 16.10 | `bg_16_10_desire`<br>`bg_16_10_notions` | – | `bg_16_5_bondage` | `Desires`<br>`HasMark` | "Impure resolves" not encoded |
+| 16.11 | – | – | – | – | Data |
+| 16.12 | – | – | – | – | Data. Desire and anger are in 16.10 and 16.18 |
+| 16.13 | – | – | `what_the_demoniac_say` | – | Data |
+| 16.14 | – | – | `what_the_demoniac_say` | – | Data |
+| 16.15 | `bg_16_15` | – | `the_demoniac_show_16_4` | `Ignorant` | The speech is data |
+| 16.16 | `bg_16_16_engrossed`<br>`bg_16_16_hell` | – | `bg_16_16`<br>`bg_16_19` | `DelightsInEnjoyment`<br>`bg_2_44` | See decision 166 |
+| 16.17 | – | – | – | – | Data. *Avidhi-pūrvakam* is the word of 9.23, but is not identified with `WorshipsWrongly` |
+| 16.18 | `bg_16_18_resort`<br>`bg_16_18_hate` | – | `bg_16_18` | `FaultFinder`<br>`bg_13_3`<br>`bg_9_29_impartial` | See decision 167 |
+| 16.19 | `bg_16_19` | – | `bg_16_19`<br>`casting_is_not_hating`<br>`if_lost_forever`<br>`if_one_turns` | `NewBodyAt`<br>`bg_4_13_non_agent`<br>`Ch05.bg_5_14` | See decisions 160 and 168 |
+| 16.20 | `bg_16_20` | `interp_bg_16_demoniac_is_evildoer` | `bg_16_20`<br>`bg_16_20_not_reaching` | `Deluded`<br>`AttainsKrishna` | See decision 160 |
+| 16.21 | `bg_16_21_gate`<br>`bg_16_21_greed`<br>`bg_16_21_ought` | – | `Gate`<br>`GateOpen`<br>`bg_16_21`<br>`an_open_gate_is_not_yet_hell` | `bg_2_62_anger`<br>`anger_ruins`<br>`bg_9_31_devotee` | See decisions 165 and 166 |
+| 16.22 | `bg_16_22_good`<br>`bg_16_22_goal` | – | `FreedFromGates`<br>`bg_16_22`<br>`freed_from_the_gates_he_fights` | `AtHighestGoal`<br>`no_desire_no_sin` | See decision 169. Goal = attaining Krishna by decision 145 |
+| 16.23 | `bg_16_23` | – | `bg_16_23` | `Perfected`<br>`Ch02.bg_2_70_happy` | See decision 170 |
+| 16.24 | `bg_16_24_enjoined`<br>`bg_16_24_forbidden` | – | `bg_16_24`<br>`scripture_does_not_forbid_the_battle` | `Ought`<br>`Occasion`<br>`Ch03.bg_3_8_fight` | See decision 171 |
 
 ## Interpretive decisions
 
@@ -1711,6 +1784,30 @@ Corrections in chapter 3 after chapter 14, from comparing chapters 2 to 4 with t
 158. **"Undeluded" (15.5, 15.10, 15.19) is the `Deluded` of 2.63 and 10.3, denied.** All the marks of 15.5 are kept as conditions.
 159. **The mutable and the immutable are not ranked against each other.** 15.18 says only that Krishna is beyond the one and higher "even" than the other.
 
+160. **Whether the demoniac are lost forever (16.19–20) stays open.** Decided by the project author. *Ajasram* is "unceasingly", and *mām aprāpyaiva* "not having reached Me at all";
+     neither says "never". Encoded are the demoniac births at every demoniac death, and going lower; that one does not reach Krishna *while one is demoniac* is proved
+     (`bg_16_20_not_reaching`). "Never" would shut such a person out from devotion, refuge, Knowledge and 16.22 for good (`if_lost_forever`). Both readings fit
+     (`Model.demoniac_later_freed_model`, `Model.lost_forever_model`).
+
+Decisions 161 to 171 are not yet reviewed by the project author.
+
+161. **Being born to a nature (16.3–6) does not settle one's end.** `BornTo` is kept apart from having the nature now, and no premise ties birth to the end. If it did, nobody born to the
+     demoniac nature could ever turn (`if_birth_settled_the_end`).
+162. **The divine nature is *for* liberation (16.5): release comes then or later.** The demoniac is for bondage: bound as long as one is so, which is proved (`bg_16_5_bondage`).
+163. **The lists of 16.1–4 describe; they are no test.** Each quality comes to one so born, then or later. That one must have them all, or all at once, is not said. "Ignorance" (16.4) is `Ignorant` (5.15).
+164. **The demoniac are the evildoers of 7.15.** This is the bridge of the chapter. Through 9.12 it makes those who disregard Krishna demoniac too. What 16.7–18 say is taken to hold of everyone who is demoniac, as long as
+     he is so.
+165. **"Lost self" and "ruinous to the self" (16.9, 16.21) are of the person,** the ruin of 2.63 and 3.32. The Self is indestructible (`bg_16_9`, `bg_16_21`).
+166. **The gates are the only ways into hell, not a sentence.** Whoever falls in does so through desire, anger or greed. If an open gate at death meant hell, and hell the deplorable end, no devotee could
+     die desiring anything (`an_open_gate_is_not_yet_hell`). Hell is not identified with `DeplorableEnd`, and a birth follows it (`bg_16_19`).
+167. **They hate Krishna "in their own and others' bodies" (16.18).** He is the knower in every body (13.3) and hates none. Whose Self he is there is not said.
+168. **"I cast" (16.19) is a word of its own.** It is no real agency (4.13), partiality (9.29) or assigning of results (5.14) (`casting_is_not_hating`).
+169. **"Freed from these three gates" (16.22) means from then on.** One moment without desire is not enough, since one may die so and be born again (14.14). "One should forsake" (16.21) is an ought.
+170. **16.23 speaks of the time one casts scripture aside and acts from desire.** It does not say that such a person never attains perfection.
+171. **16.24 does not say that scripture enjoins the battle** (`Model.scripture_silent_model`). *If* it does, Arjuna ought to fight (`bg_16_24`), and that it does not forbid it is proved
+     (`scripture_does_not_forbid_the_battle`). The criticism of 2.42–46 is of rites done for enjoyment, not of scripture as a guide to what ought to be done; one can follow it without being such a
+     ritualist (`Model.divine_warrior_model`). Which texts are scripture is not said.
+
 ## Where the schools differ
 
 Notes only: nothing here is a premise, and no theorem depends on it. A row is added only when one
@@ -1745,6 +1842,8 @@ commentaries. Check them against the commentaries before relying on them.
 | What is the "great *Brahman*" of 14.3–4? | 14.3–4 | His Maya, or Nature, made of the three gunas | Unconscious Nature; the seed is the mass of souls | Reported to be Lakshmi, his consort. Check | Nature (decision 137). What the seed is, is left open. **This is not neutral** if the Dvaita reading is as reported |
 | How is Krishna the basis of Brahman, and what is becoming Brahman? | 14.26–27; compare 5.24, 18.53–54 | One reality: the inner Self is the basis of Brahman, or Brahman without qualities of Brahman with qualities. Becoming Brahman is release | Brahman here is the released self, and Krishna is what it rests on | Brahman here is reported not to be the supreme Lord himself. Check | 14.27 is data. Becoming Brahman is a word of its own, not linked to `AttainsKrishna` or `OneWithBrahman` (decision 131). It excludes no reading |
 | What is the *brahma* from which action comes? | 3.15 | The Vedas | The body, or Nature. (Adidevananda's 3.15 in `data/translation.json` has "Brahman, i.e., the physical body") | Not looked into | The Vedas, as in the translation (`bg_3_15_veda`). **This is not neutral,** but only `Ch03.bg_3_15` depends on it |
+| Are some souls lost forever? | 16.19–20; compare 4.36, 7.15, 9.30–32, 16.22 | No; ignorance can end for anyone | Generally no; the Lord's casting them down is just, and can be read as correction. Check | Yes; some souls are bound for lasting darkness | Open, by decision of the project author (decision 160). It excludes no reading |
+| Does one's nature at birth settle one's end? | 16.3–6; compare 9.32 | No | No | Broadly yes: souls differ in kind by nature. Check | Not said (decision 161). **This is not fully neutral:** the bridge of chapter 16 lets one who was demoniac become otherwise |
 
 The translation is itself not neutral: Swami Gambirananda follows Shankara, and his wording leans
 that way, for example in 5.7 and 7.18. `one_self_model` and `many_selves_model` vary only the number of Selves; they do not represent

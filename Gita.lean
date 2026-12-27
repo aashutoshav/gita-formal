@@ -7,4 +7,5 @@ import Gita.Ch06
 import Gita.Ch07
 import Gita.Ch08
 import Gita.Ch09
+import Gita.Ch10
 import Gita.Model

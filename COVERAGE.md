@@ -9,7 +9,8 @@ Source: Swami Gambirananda's translation in `data/gita.json`.
 | 4 | 42 | 28 | 14 | Complete |
 | 5 | 29 | 28 | 1 | Complete |
 | 6 | 47 | 34 | 13 | Complete |
-| 1, 7–18 | 468 | 0 | 0 | Not started |
+| 7 | 30 | 24 | 6 | Complete |
+| 1, 8–18 | 438 | 0 | 0 | Not started |
 
 "Formalized" means at least one premise, definition or theorem encodes the verse. It does not
 mean that every phrase is encoded; the Notes column says what was left out.
@@ -19,13 +20,13 @@ mean that every phrase is encoded; the Notes column says what was left out.
 - 61 textual premises (`Ch02.Textual`)
 - 12 interpretive bridges (`Ch02.Interp`)
 - 46 theorems in `Ch02.lean`
-- Consistency: `Ch02.consistent`; jointly with chapters 3 to 6, `Ch06.consistent`
+- Consistency: `Ch02.consistent`; jointly with chapters 3 to 7, `Ch07.consistent`
 
 The premises are fields of the classes `Textual` and `Interp`, not Lean `axiom`s. That is what
 makes consistency provable inside Lean. `#print axioms` on any theorem shows at most Lean's
 own `propext`, `Classical.choice` and `Quot.sound`.
 
-No theorem in chapters 2 to 6 uses these 2 premises yet: `bg_2_23`, `bg_2_34`.
+No theorem in chapters 2 to 7 uses these 2 premises yet: `bg_2_23`, `bg_2_34`.
 Chapter 3 put five more to use that chapter 2 had left idle: `bg_2_49`, `bg_2_55`, `bg_2_57`,
 `bg_2_59_vision` and `bg_2_61`. Chapter 4 did the same for `bg_2_56`,
 and chapter 6 for `bg_2_15`, `bg_2_25_unmanifest` and `bg_2_52`.
@@ -115,7 +116,7 @@ and chapter 6 for `bg_2_15`, `bg_2_25_unmanifest` and `bg_2_52`.
 - Consistency of chapters 2 and 3 together: `Ch03.consistent`, from `Model.finite_model`
 - `Core.lean` and `Ch02.lean` were not changed
 
-No theorem in chapters 3 to 6 uses these 2 premises yet: `bg_3_7`, `bg_3_32`.
+No theorem in chapters 3 to 7 uses these 2 premises yet: `bg_3_7`, `bg_3_32`.
 Chapter 5 put `bg_3_5_gunas` and `bg_3_31` to use, and chapter 6 `bg_3_4`.
 
 ### Forward references
@@ -187,7 +188,8 @@ Bridges that a later chapter may turn into a derived result. The cited verses we
 - Consistency of chapters 2 to 4 together: `Ch04.consistent`, from `Model.finite_model`
 - `Core.lean`, `Ch02.lean` and `Ch03.lean` were not changed
 
-No theorem in chapters 4 to 6 uses these 8 premises yet: `bg_4_3`, `bg_4_5_krishna`, `bg_4_5_arjuna`, `bg_4_7`, `bg_4_9_attains`, `bg_4_14_knower`, `bg_4_23`, `bg_4_35_sees`.
+No theorem in chapters 4 to 7 uses these 7 premises yet: `bg_4_5_krishna`, `bg_4_5_arjuna`, `bg_4_7`, `bg_4_9_attains`, `bg_4_14_knower`, `bg_4_23`, `bg_4_35_sees`.
+Chapter 7 put `bg_4_3` to use.
 
 ### Forward references
 
@@ -256,7 +258,7 @@ project author.
 - Consistency of chapters 2 to 5 together: `Ch05.consistent`, from `Model.finite_model`
 - `Core.lean` and chapters 2 to 4 were not changed
 
-No theorem in chapters 5 or 6 uses these 2 premises yet: `bg_5_4_fools`, `bg_5_12_peace`.
+No theorem in chapters 5 to 7 uses these 2 premises yet: `bg_5_4_fools`, `bg_5_12_peace`.
 Chapter 6 put `bg_5_21_self` to use.
 
 **A gap in the source, found while working on chapter 6.** The English of 5.3 in `data/gita.json`
@@ -318,7 +320,8 @@ chapter 6 and kept apart from its monk (decision 28). Still to compare: 18.2 (re
   `Model.fallen_yogi_model` shows that someone can really fall from yoga and later be released.
 - `Core.lean` and chapters 2 to 5 were not changed
 
-No theorem uses these 4 premises yet: `bg_6_30`, `bg_6_31`, `bg_6_32`, `bg_6_46`.
+No theorem in chapters 6 or 7 uses these 3 premises yet: `bg_6_30`, `bg_6_31`, `bg_6_32`.
+Chapter 7 put `bg_6_46` to use.
 
 The four bridges and decisions 28 to 38 are accepted by the project author.
 
@@ -391,8 +394,80 @@ The four bridges and decisions 28 to 38 are accepted by the project author.
 | 6.43 | `bg_6_43` | – | `fallen_is_freed_in_the_end` | – |  |
 | 6.44 | – | – | – | – | Data. The seeker's transcending Vedic rituals is not encoded; compare 2.42–46 |
 | 6.45 | `bg_6_45` | `interp_bg_6_highest_goal_releases` | `fallen_is_freed_in_the_end` | – | See decision 37 |
-| 6.46 | `bg_6_46` | – | `bg_6_47_arjuna` | `bg_2_31`<br>`interp_arjuna_kshatriya`<br>`interp_bg_3_own_duty_obligatory` | The premise itself is not used yet. "Those of knowledge" is not linked to `HasKnowledge`, which 4.38 praises |
+| 6.46 | `bg_6_46` | – | `bg_6_47_arjuna` | `bg_2_31`<br>`interp_arjuna_kshatriya`<br>`interp_bg_3_own_duty_obligatory` | "Those of knowledge" are not the men of Knowledge of 4.38 and 7.17; proved in chapter 7, see decision 41 |
 | 6.47 | `bg_6_47` | – | `bg_6_47_arjuna` | – | See decision 38 |
+
+## Chapter 7 totals
+
+- 33 textual premises (`Ch07.Textual`)
+- 2 interpretive bridges (`Ch07.Interp`), both forward references
+- 35 theorems in `Ch07.lean`
+- Consistency of chapters 2 to 7 together: `Ch07.consistent`, from `Model.finite_model`.
+  `Model.held_as_self_model` shows that 7.18 leaves the number of Selves open, and
+  `Model.never_freed_model` that not everyone has to be released.
+- `Core.lean` and chapters 2 to 6 were not changed. `Model.lean` was: from chapter 7 on, Arjuna must
+  be released at some time (`arjuna_will_be_released`), so the models in which he is lost forever
+  were replaced.
+
+No theorem uses these 7 premises yet: `bg_7_5`, `bg_7_6_source`, `bg_7_7_highest`, `bg_7_17_dear`,
+`bg_7_23_gods`, `bg_7_24`, `bg_7_25`.
+
+Both bridges and decisions 39 to 49 are accepted by the project author.
+
+### Bridges
+
+| Bridge | Assumes | Possibly discharged by |
+|---|---|---|
+| `interp_bg_7_crossing_ends_delusion` | Whoever has crossed Maya is no longer deluded | 14.20: transcending the three qualities |
+| `interp_bg_7_knowing_krishna_is_knowledge` | Whoever knows Krishna in truth has Knowledge | 15.19: who knows Me thus is all-knowing |
+
+### The English of the data
+
+No line is missing and no clause is garbled. Points where the wording matters:
+
+| Verse | In the data | Sanskrit | What was done |
+|---|---|---|---|
+| 7.13 | "these three qualities made of the gunas" (circular) | *bhāva*, "states" or "things", as in 7.12 | Nothing depends on it |
+| 7.18 | "the man of Knowledge is the Self itself. This is my opinion." | *ātmā eva me matam*; the other four translators read "My (own) Self" | Decision 40 |
+| 7.19 | "attains Me" | *prapadyate*, rendered "take refuge" in 7.14–15 and "resort to" in 7.20 | English followed; decision 46 |
+| 7.29 | Bracketed sentences on "aspirants of the middle class" | Not in the verse | Commentary; not used |
+
+## Chapter 7 verse by verse
+
+"Reused" lists earlier declarations that the row's theorems use directly.
+
+| Verse | Textual premise | Bridge | Theorem or definition | Reused from Ch 2–6 | Notes |
+|---|---|---|---|---|---|
+| 7.1 | `bg_7_1` | `interp_bg_7_knowing_krishna_is_knowledge` | `bg_7_1` | `knowledge_ends_desire`<br>`interp_bg_4_attaining_releases` | See decision 44 |
+| 7.2 | `bg_7_2` | – | `bg_7_1` | – | "Combined with realization" not encoded |
+| 7.3 | `bg_7_3` | – | `no_one_knows_needs_an_exception` | – | Read as: someone does know him. Rarity and "endeavors for perfection" not encoded |
+| 7.4 | – | – | `bg_7_4_eightfold`<br>`bg_7_5_agrees_with_3_42` | `Ch03.bg_3_42` | Data. The eight divisions are listed as data |
+| 7.5 | `bg_7_5` | – | `bg_7_5_agrees_with_3_42` | `Ch03.bg_3_42` | "By which this world is upheld" not encoded. Bears on decision 2 |
+| 7.6 | `bg_7_6_source`<br>`bg_7_6_origin` | – | `origin_is_not_beginning`<br>`origin_is_not_agency` | `nothing_comes_to_be`<br>`bg_4_13_non_agent` | See decision 45. "The universe" read as whatever is ever manifest |
+| 7.7 | `bg_7_7_highest`<br>`bg_7_7_strung` | – | `bg_7_12` | – | Pearl simile not encoded |
+| 7.8 | – | – | `bg_7_8_manifestations` | – | Data. What Krishna is in things; compare Ch 10 |
+| 7.9 | – | – | `bg_7_8_manifestations` | – | Data |
+| 7.10 | – | – | `bg_7_8_manifestations` | – | Data |
+| 7.11 | – | – | `bg_7_8_manifestations`<br>`righteous_desire_still_deludes` | `bg_2_70`<br>`bg_3_39`<br>`bg_3_40` | Data. Righteous desire is still desire for the one who has it |
+| 7.12 | `bg_7_12` | – | `bg_7_12`<br>`being_in_is_not_pervading` | `bg_2_24_omnipresent` | "They are within Me" is 7.7. See decision 45 |
+| 7.13 | `bg_7_13` | `interp_bg_7_crossing_ends_delusion` | `bg_7_14`<br>`gunas_work_through_krishna` | `bg_3_5_gunas`<br>`bg_4_13_agent` | That the gunas delude is carried by the bridge. The data's "qualities made of the gunas" is *bhāva*, "states" |
+| 7.14 | `bg_7_14` | `interp_bg_7_crossing_ends_delusion` | `bg_7_14`<br>`crossing_is_not_stopping_the_gunas` | `bg_3_5`<br>`bg_3_5_gunas` | "Difficult" not encoded. See decision 43 |
+| 7.15 | `bg_7_15_deprived`<br>`bg_7_15_no_refuge` | – | `bg_7_15` | `bg_3_40` | "Foolish" is derived. "By Maya" not encoded. Compare 9.30 |
+| 7.16 | `bg_7_16` | – | `OfClass`<br>`desiring_devotee`<br>`virtuous_deeds_are_not_accrued_virtue` | `bg_2_50`<br>`bg_3_39`<br>`bg_3_40`<br>`HasKnowledge` | See decision 49 |
+| 7.17 | `bg_7_17_steadfast`<br>`bg_7_17_excels`<br>`bg_7_17_dear` | – | `SoleDevotion`<br>`bg_7_17`<br>`knower_is_best_yogi`<br>`those_of_knowledge_are_not_the_knowers`<br>`knower_is_released` | `knowledge_ends_desire`<br>`bg_6_46`<br>`bg_6_47`<br>`yogi_is_released` | One-pointed devotion is derived. "I am very dear to" him not encoded. See decision 41 |
+| 7.18 | `bg_7_18_self`<br>`bg_7_18_set` | – | `bg_7_18_one_self`<br>`desiring_devotee` | `MindOnKrishna` | "Noble" not encoded. See decision 40 |
+| 7.19 | `bg_7_19` | – | `knower_is_not_reborn`<br>`bg_7_1` | `bg_2_51_unborn` | "At the end of many births" and rarity not encoded. See decisions 41 and 46 |
+| 7.20 | `bg_7_20` | – | `bg_7_20`<br>`bg_7_17` | `bg_3_39`<br>`bg_3_40` | "Deprived of their wisdom" is derived. "Guided by their own nature" not encoded. See decision 47 |
+| 7.21 | – | – | – | – | Data. Krishna strengthens that faith |
+| 7.22 | `bg_7_22` | – | `bg_7_23`<br>`dispensing_is_not_creating` | `bg_5_14` | See decision 47 |
+| 7.23 | `bg_7_23_limited`<br>`bg_7_23_gods`<br>`bg_7_23_devotees` | – | `bg_7_23`<br>`devotee_is_released`<br>`arjuna_will_be_released` | `bg_4_3`<br>`interp_bg_4_attaining_releases` | See decision 39 |
+| 7.24 | `bg_7_24` | – | `bg_7_24` | `bg_2_25_unmanifest`<br>`bg_4_8` | The theorem explains the verse; the premise itself is not used yet. See decision 48 |
+| 7.25 | `bg_7_25`<br>`bg_7_13` | – | `bg_7_25` | `bg_2_12`<br>`bg_3_22_nothing_sought`<br>`bg_3_29` | "Enveloped by yoga-maya" not encoded |
+| 7.26 | `bg_7_26_knows`<br>`bg_7_26_unknown` | – | `bg_7_26`<br>`no_one_knows_needs_an_exception`<br>`knowing_takes_refuge` | `bg_2_28` | See decision 42 |
+| 7.27 | `bg_7_27` | – | `nobody_is_born_knowing`<br>`bg_7_25` | `bg_4_35_undeluded` | "Upon their birth" is a moment, `AtBirth`, not the whole life |
+| 7.28 | `bg_7_28` | – | `knowledge_brings_devotion`<br>`brahman_brings_devotion` | `knowledge_ends_desire`<br>`bg_2_72_no_relapse`<br>`no_desire_no_sin` | "Firm in their convictions" not encoded. See decision 49 |
+| 7.29 | `bg_7_29` | – | `bg_7_29` | `bg_6_45`<br>`interp_bg_6_highest_goal_releases` | Its bracketed sentences are the translator's commentary and are not used |
+| 7.30 | `bg_7_30` | – | `bg_7_30` | – | Compare 2.72 and 8.5 |
 
 ## Interpretive decisions
 
@@ -513,6 +588,43 @@ From chapter 6. All are accepted by the project author.
 38. **"Best of yogis" (6.32, 6.47) does not single out one kind of person,** since the two verses
     describe it differently.
 
+From chapter 7. All are accepted by the project author.
+
+39. **Every devotee is released in the end,** whatever the reason for adoring. 7.23 states no
+    exception, and the accepted bridge `interp_bg_4_attaining_releases` turns "go to Me" into
+    release. As 4.3 calls Arjuna a devotee, his release follows with no "if"
+    (`arjuna_will_be_released`). Adoring at one moment is enough, "then or later".
+40. **"The Self itself" (7.18) is how Krishna regards the man of Knowledge,** as "this is my opinion"
+    suggests. The stronger reading, that his Self *is* Krishna's, would give all such men one Self
+    (`bg_7_18_one_self`). Left open until chapter 13 (decisions 2, 26 and 34).
+41. **The man of Knowledge (7.16–19) has the Knowledge of 4.34–39, and is not one of "those of
+    knowledge" of 6.46,** although the Sanskrit word is the same (*jñānin*). 7.17 calls him constantly
+    steadfast, so he is a yogi himself; if 6.46 were about him, he would be higher than himself
+    (`those_of_knowledge_are_not_the_knowers`). "Constant steadfastness" is read as a description
+    of him and not as an extra condition. Hence he is released already, and the "many births" of
+    7.19 lie before his Knowledge (`knower_is_not_reborn`).
+42. **"No one knows Me" (7.26) excepts Krishna and those who take refuge in him.** Otherwise it
+    contradicts 7.3 (`no_one_knows_needs_an_exception`).
+43. **Crossing Maya (7.14) ends delusion; it does not stop the gunas.** The first half is the bridge
+    `interp_bg_7_crossing_ends_delusion`. The second is forced by 3.5
+    (`crossing_is_not_stopping_the_gunas`).
+44. **Knowing Krishna "fully", "in truth" and "knowing Me" are one predicate, and it implies having
+    Knowledge,** through `interp_bg_7_knowing_krishna_is_knowledge`. The converse is not assumed.
+45. **Krishna's being the origin (7.6), and his not being in things (7.12), are not to be taken
+    in three stronger senses.** Things do not begin to have being (`origin_is_not_beginning`), he
+    is not the agent (`origin_is_not_agency`), and he still pervades them
+    (`being_in_is_not_pervading`).
+46. **"Attains Me" (7.19) follows the English,** although the Sanskrit verb is that of "take refuge".
+47. **7.20 says what moves those who worship other deities, not what everyone with desires does.**
+    "One-pointed devotion" is read as adoring no other deity. Krishna's dispensing of results (7.22)
+    is not the creating that 5.14 denies of the Self (`dispensing_is_not_creating`).
+48. **The mistake of 7.24 is to take Krishna's Self for something that became manifest.** His forms do
+    appear (4.8), his Self never does (2.25). See the theorem `Ch07.bg_7_24`.
+49. **"Of virtuous deeds" (7.16, 7.28) is not accruing virtue (2.50)**
+    (`virtuous_deeds_are_not_accrued_virtue`). 7.16 is read as listing all who adore, and 7.28 as
+    saying that people of virtuous deeds whose sin has ended for good do adore Krishna. So Knowledge
+    brings devotion (`knowledge_brings_devotion`).
+
 ## Where the schools differ
 
 Notes only: nothing here is a premise, and no theorem depends on it. A row is added only when one
@@ -522,11 +634,14 @@ commentaries. Check them against the commentaries before relying on them.
 
 | Question | Verses | Advaita (Shankara) | Vishishtadvaita (Ramanuja) | Dvaita (Madhva) | Our encoding |
 |---|---|---|---|---|---|
-| Is there one Self or many? | 2.12, 4.35, 5.7, 6.29–32; later 13.3, 13.17, 15.7, 18.20–21 | One; plurality is only apparent | Many and real, alike in nature, belonging to God | Many and real, distinct from God and from one another | Open until chapter 13 (decisions 2, 26 and 34). `one_self_model` and `many_selves_model` show that the premises so far fit either answer |
-| Is release possible while still living? | 2.51, 2.72, 5.19–20, 5.26, 6.1 | Yes | Generally no; only after death | God may be seen directly while living; full release comes after death | Yes (decision 27). **This is not neutral:** it leans toward Advaita |
+| Is there one Self or many? | 2.12, 4.35, 5.7, 6.29–32, 7.5, 7.18–19; later 13.3, 13.17, 15.7, 18.20–21 | One; plurality is only apparent | Many and real, alike in nature, belonging to God | Many and real, distinct from God and from one another | Open until chapter 13 (decisions 2, 26, 34 and 40). `one_self_model` and `many_selves_model` show that the premises so far fit either answer |
+| Is release possible while still living? | 2.51, 2.72, 5.19–20, 5.26, 6.1, 7.17 | Yes | Generally no; only after death | God may be seen directly while living; full release comes after death | Yes (decisions 27 and 41; by 7.17 the man of Knowledge is released at once). **This is not neutral:** it leans toward Advaita |
 | Is one who does his duty without depending on the result literally a renouncer? | 6.1–2; compare 5.2–3 and 18.11 | No; he is called one in praise. Formal renunciation goes with the path of knowledge | Yes; knowledge is contained in his action. (Adidevananda's 6.2 in `data/translation.json` adds "Jnana Yoga" and "Karma Yoga") | Yes, broadly: renunciation is giving up desire | Yes (decision 29). **This is not neutral:** it leans away from Advaita |
 | What is the "inaction" of 6.3? | 6.3; compare 3.5, 4.18 and 18.11 | Withdrawal from all works | Tranquility; works continue until the vision of the self is won | Not looked into | Not performing nothing, given 3.5 (decision 30). **This is not neutral:** it does not fit the Advaita reading if withdrawal is taken literally |
+| In what sense is the man of Knowledge "the Self itself"? | 7.18; compare 7.17 and 7.19 | Literally: he is not different from God | God holds him to be as his own self, his support | As dear as his own self; the difference stays real | Krishna *regards* him so (decision 40). It says less than Advaita would, and excludes no reading. The translation, "the Self itself", leans toward Advaita |
+| Does adoring God suffice for release, or is Knowledge needed in between? | 7.16–19, 7.23; later 12.6–7, 18.55 | Devotion leads to release by way of Knowledge | Devotion, or taking refuge, is itself the means | Devotion, by God's grace | Every devotee is released, then or later (decision 39). Through what is not said, so it fits all three |
+| What mistake does 7.24 describe? | 7.24–25; compare 4.6–9, 9.11 | Taking the formless supreme for one who has just become manifest | Taking the Lord, who descended by his own will, for an ordinary man born of karma | Not looked into | His forms appear, his Self never does (decision 48). **This is not fully neutral:** by 2.28, as encoded, those forms come and go like bodies, which does not suit schools that hold his form to be eternal |
 
 The translation is itself not neutral: Swami Gambirananda follows Shankara, and his wording leans
-that way, for example in 5.7. The two models vary only the number of Selves; they do not represent
+that way, for example in 5.7 and 7.18. The two models vary only the number of Selves; they do not represent
 any school's whole philosophy.

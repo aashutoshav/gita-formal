@@ -4,10 +4,10 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 
 ## Where things stand
 
-- Chapters 2 to 6 are formalized, build cleanly, and are pushed to `main` at
+- Chapters 2 to 7 are formalized, build cleanly, and are pushed to `main` at
   https://github.com/aashutoshav/gita-formal.
-- The user accepted all of Chapter 6's interpretive choices.
-- **Next: Chapter 7.** The user has not said "start" yet. Chapters 1 and 7–18 are untouched.
+- The user accepted all of Chapter 7's interpretive choices.
+- **Next: Chapter 8.** The user has not said "start" yet. Chapters 1 and 8–18 are untouched.
 
 | Chapter | Encoded | Data | Textual premises | Bridges | Theorems |
 |---|---|---|---|---|---|
@@ -16,6 +16,7 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 | 4 | 28 of 42 | 14 | 29 | 2 | 24 |
 | 5 | 28 of 29 | 1 | 29 | 1 | 32 |
 | 6 | 34 of 47 | 13 | 32 | 4 | 30 |
+| 7 | 24 of 30 | 6 | 33 | 2 | 35 |
 
 ## Working with the user
 
@@ -58,7 +59,8 @@ The grep must print nothing. The first one must end in "Build completed successf
 8. The English in the data can be corrupted. If a verse reads oddly, compare `data/verse.json`
    (Sanskrit) and the other translators in `data/translation.json`, and tell the user. Known
    cases: 5.19, "mirth" for "birth"; 5.3, second line missing; 6.30, first clause garbled; 6.35,
-   "untamable" for "hard to restrain"; 6.1, "afire" for "a fire".
+   "untamable" for "hard to restrain"; 6.1, "afire" for "a fire". Bracketed sentences, as in 7.29,
+   are commentary and not the verse. One Sanskrit verb may get several English ones (7.19).
 
 ## How the code is organized
 
@@ -67,7 +69,7 @@ The grep must print nothing. The first one must end in "Build completed successf
   Ch 13). It asserts nothing except that time is preordered.
 - **`Gita/ChNN.lean`**, each with the same parts:
   - a vocabulary class for new words (`ActionVocab` in Ch 3, `KnowledgeVocab` in Ch 4,
-    `RenunciationVocab` in Ch 5, `MeditationVocab` in Ch 6);
+    `RenunciationVocab` in Ch 5, `MeditationVocab` in Ch 6, `SeekerVocab` in Ch 7);
   - `class Textual`: premises named `bg_N_verse`;
   - `class Interp`: bridges, named `interp_…` in Ch 2 and `interp_bg_N_…` from Ch 3 on;
   - theorems whose signatures list exactly the premise classes they use, for example
@@ -75,13 +77,16 @@ The grep must print nothing. The first one must end in "Build completed successf
     bridges;
   - `recorded`: verses kept as data, with short paraphrases.
 - **`Gita/Model.lean`**: one construction, `world P`, with parameters `Params`: time, phases,
-  Selves, and who is `lost` when. Instances: `wheel` (finite), `line` (time is `Nat`),
-  `twoEras` (Arjuna is lost, then freed). `Reading` bundles the added vocabularies and `AllHold`
-  all premises. Main results: `finite_model`, `linear_time_model`, `one_self_model`,
-  `many_selves_model`, `not_degenerate`, `obedient_arjuna_model`, `fallen_yogi_model` (6.37–45 really happen to someone), and
-  `ChNN.consistent`. `Destined p t` says that a time when `p` is not lost always lies ahead.
+  Selves, and who is `lost` when. Persons: Krishna, Arjuna, a sage (never lost) and a stranger
+  (always lost). Instances: `twoEras` (finite) and `line` (time is `Nat`). In both Arjuna is lost and
+  then freed, which chapter 7 forces, so do not add a model where he is lost forever. `Reading`
+  bundles the added vocabularies and `AllHold` all premises. Main results: `finite_model`,
+  `linear_time_model`, `one_self_model`, `many_selves_model`, `held_as_self_model` (7.18 with many
+  Selves), `not_degenerate`, `obedient_arjuna_model`, `fallen_yogi_model` (6.37–45 really happen to
+  someone), `never_freed_model`, and `ChNN.consistent`. `Destined p t` says that a time when `p` is
+  not lost always lies ahead; it interprets `Devoted` and `TakesRefuge`.
 - **`COVERAGE.md`**: totals, one row per verse, forward references, and the numbered
-  interpretive decisions (1–38 so far). Edit it directly.
+  interpretive decisions (1–49 so far). Edit it directly.
 
 ## Steps for a new chapter
 
@@ -90,7 +95,7 @@ The grep must print nothing. The first one must end in "Build completed successf
 3. In `Model.lean`: interpret the new vocabulary, prove `textualₙ` and `interpₙ`, add fields to
    `Reading` and `AllHold`, extend `reading` and `all_hold`, and add `ChNN.consistent` (the last
    chapter's version quantifies over `Reading`, so rewrite the previous one to list its
-   vocabularies, as `Ch05.consistent` does). Keep
+   vocabularies, as `Ch06.consistent` does). Keep
    `obedient_arjuna_model` true: it shows that the teaching can be followed.
 4. Build, grep, and run the audit below.
 5. Update `COVERAGE.md`: a row for every verse, and the lists of unused premises in the
@@ -117,19 +122,29 @@ a verse of content:
 | `Disciplined` / `Practices`, `Strives` | having yoga releases, but 6.41 has the fallen reborn | `Ch06.fallen_did_not_have_yoga` |
 | `MindControlled` / `SensesControlled` | 2.61 is immediate, 6.35 takes practice | see decision 35 |
 | `Withdrawn` / `Abstinent` / `OrgansRestrained` | 2.58, 2.59, 3.6 | see `Ch02.bg_2_59` |
+| `HasKnowledge` / "those of knowledge" (6.46) | 7.17 against 6.46 | `Ch07.those_of_knowledge_are_not_the_knowers` |
+| `CrossedMaya` / the gunas no longer working | 7.14 against 3.5 | `Ch07.crossing_is_not_stopping_the_gunas` |
+| `FromKrishna` / `ComesToBe`, Krishna's agency | 7.6 against 2.16, 4.13 | `Ch07.origin_is_not_beginning`, `Ch07.origin_is_not_agency` |
+| `ContainsKrishna` / `Pervades` | 7.12 against 2.24 | `Ch07.being_in_is_not_pervading` |
+| `GodsGift` / `CreatesFor … .results` | 7.22 against 5.14 | `Ch07.dispensing_is_not_creating` |
+| `VirtuousDeeds` / `AccruesVirtue` | 7.16 against 2.50 | `Ch07.virtuous_deeds_are_not_accrued_virtue` |
+| `AtBirth` / `NewBodyAt`, `BornInto` | 7.27 deludes at the moment of birth, not for the whole life after it | see `Ch07.nobody_is_born_knowing` |
 
 Rebirth (2.22) applies only to those not `Released`. One Self or many is deliberately
 undecided; do not settle it without asking the user. 5.7's "the Self of the selves of all beings"
 was left out for this reason (`Ch05.bg_5_7_one_self`), and 6.29–32 were encoded as ways of seeing
-(`Ch06.bg_6_29_one_self`). **The user decided to settle the question
+(`Ch06.bg_6_29_one_self`). 7.18, "the Self itself", was encoded as Krishna's regard
+(`Ch07.bg_7_18_one_self`). **The user decided to settle the question
 at Chapter 13, not before; raise it with them there.** Verses to weigh, checked in the data:
 
-- toward one Self: 10.20, 13.3 (one knower in all the fields), 13.17 ("undivided, appears
+- toward one Self: 7.18 ("the Self itself"), 7.19 ("Vasudeva is all"), 9.22 ("non-different from
+  Me"), 10.20, 13.3 (one knower in all the fields), 13.17 ("undivided, appears
   divided"), 13.31, 13.34 (one sun), 18.20–21 (seeing one entity is sattvic, seeing distinct
   selves rajasic);
 - toward many, or a real difference: 2.12 ("I … you … these rulers"), 15.7 (the soul is "a part
   of Mine"), 15.16–17 (the Supreme Person "is different");
-- as a way of seeing: 4.35, 6.29–32.
+- as a way of seeing: 4.35, 6.29–32;
+- either way: 7.5 (Krishna's higher Nature "has taken the form of individual souls").
 
 ## The schools (Advaita, Vishishtadvaita, Dvaita)
 
@@ -141,6 +156,11 @@ top of the finished base, with no chapter depending on them.
 
 ## Results worth reusing
 
+- `Ch07.devotee_is_released`: `Devoted` at any time gives `AttainsKrishna` and `Released`, then or
+  later. `Ch07.arjuna_will_be_released` has no hypothesis at all.
+- `Ch07.knower_is_released`, `Ch07.bg_7_17`: `Devoted` and `HasKnowledge` give release and yoga at once.
+- `Ch07.knowledge_brings_devotion`, `Ch07.brahman_brings_devotion`: with `VirtuousDeeds`, Knowledge or
+  being in Brahman gives `Devoted`.
 - `Ch06.yogi_is_released`: `Disciplined` (*yukta*) gives no desire, no result sought, enlightened,
   released and unbound. `Ch06.bg_6_1`: doing one's duty without seeking results gives all of that.
 - `Ch06.fallen_is_freed_in_the_end`: the whole answer to 6.37.
@@ -161,6 +181,8 @@ top of the finished base, with no chapter depending on them.
   waiting for Ch 13 on "the Self of the selves of all beings" (5.7).
 - **Also accepted (Ch 6):** the four `interp_bg_6_…` bridges and decisions 28–38, including the
   literal reading of 6.1–2.
+- **Also accepted (Ch 7):** the two `interp_bg_7_…` bridges and decisions 39–49, including that
+  every devotee, Arjuna among them, is released in the end.
 - **Presented without objection, not explicitly accepted:** the other seven Ch 2 bridges.
 
 ## Open forward references
@@ -173,6 +195,8 @@ top of the finished base, with no chapter depending on them.
 | `interp_bg_3_own_duty_obligatory` | 18.48 |
 | `interp_bg_5_sankhya_renounces` | 18.49 |
 | `interp_bg_6_highest_goal_releases` | 8.21 |
+| `interp_bg_7_crossing_ends_delusion` | 14.20 |
+| `interp_bg_7_knowing_krishna_is_knowledge` | 15.19 |
 
 Also left for later: the renunciation half of 3.4 (Ch 18; Ch 5 did not take it up), 3.33
 (compare 18.59), and what `RenouncesActions` amounts to (18.2, 18.11; Ch 6 kept it apart from the
@@ -180,14 +204,26 @@ monk of 6.1–2).
 
 ## Points to carry into later chapters
 
-Chapter 7 has not been read yet. From Chapter 6:
+Chapter 8 has not been read in full yet.
 
-- `DevotionVocab.Devoted`, `MindOnKrishna`, `AbidesInKrishna` (Ch 6) and `AttainsKrishna` (Ch 4)
-  are ready for chapters 7–12. The last two are not linked; 8.14–16 may do it.
+- Devotion words: `Devoted` leads to `AttainsKrishna` (7.23). `MindOnKrishna` follows for the man of
+  Knowledge (7.18). `TakesRefuge` (Ch 7) and `AbidesInKrishna` (Ch 6) are not linked to the
+  others; look at 8.14–16, 9.29, 12.8 and 18.62–66.
+- 9.29 needs care: "none dear" to Me against 7.17 (`DearToKrishna`), and worshippers "exist in Me, and
+  I too exist in them", which may link `Devoted` to `AbidesInKrishna`, against 7.12's "I am not in
+  them" (said of things made of the gunas).
+- 8.1–3 asks about the terms of 7.29–30. `KnowsBrahmanAndAction` and `KnowsInAllPlanes` bundle them,
+  so Chapter 8 may need finer words. 8.5 repeats 7.30's "at the time of death".
+- 9.30, "even a man of very bad conduct worships Me", against 7.15–16: `Devoted` implies
+  `VirtuousDeeds`, and an `EvilDoer` does not take refuge. Do not read 9.30's man as an `EvilDoer`.
+- 9.4–5 repeats "all beings exist in Me, but I am not in them": reuse `InKrishna` and
+  `ContainsKrishna`. 9.23–25 repeats 7.20–23: reuse `ResortsToOthers` and `WithGods`.
+- `DearToKrishna` returns in 12.13–20 and 18.64–69; the list in `bg_7_8_manifestations` in Ch 10.
+- 14.23 confirms that the gunas go on acting for one who has transcended them.
 - Not encoded, and likely to return: honor and dishonor (6.7; see 12.18, 14.25), treating stone and
-  gold alike (6.8), transcending Vedic rituals (6.44).
-- 6.46 ranks the yogi above "those of knowledge", while 4.38 praises Knowledge most. The two
-  "knowledges" are not linked. Compare 7.17–18 and 12.12.
+  gold alike (6.8), transcending Vedic rituals (6.44), yoga-maya (7.25).
+- 12.12 ranks meditation above knowledge. As with 6.46, do not take that knowledge for
+  `HasKnowledge` without checking.
 
 ## Lean pitfalls met so far
 
@@ -218,7 +254,7 @@ import Lean
 import Gita
 open Lean Elab Command
 
-def chapters := [`Gita.Ch02, `Gita.Ch03, `Gita.Ch04, `Gita.Ch05, `Gita.Ch06]
+def chapters := [`Gita.Ch02, `Gita.Ch03, `Gita.Ch04, `Gita.Ch05, `Gita.Ch06, `Gita.Ch07]
 def classes := chapters.flatMap fun c => [c ++ `Textual, c ++ `Interp]
 
 /-- Premises used by `n`, directly or through other project declarations. -/

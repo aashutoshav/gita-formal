@@ -4,10 +4,10 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 
 ## Where things stand
 
-- Chapters 2 to 11 are formalized, accepted by the user, build cleanly, and are pushed to `main` at
+- Chapters 2 to 12 are formalized, accepted by the user, build cleanly, and are pushed to `main` at
   https://github.com/aashutoshav/gita-formal.
 - With chapter 8 the user had 2.22 in `Ch02.lean` and 6.41 and 6.43 in `Ch06.lean` corrected.
-- **Next: Chapter 12.** Chapters 1 and 12–18 are untouched.
+- **Next: Chapter 13.** Before building it, raise "one Self or many?" with the user (see below). Chapters 1 and 13–18 are untouched.
 
 | Chapter | Encoded | Data | Textual premises | Bridges | Theorems |
 |---|---|---|---|---|---|
@@ -21,6 +21,7 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 | 9 | 29 of 34 | 5 | 22 | 0 | 27 |
 | 10 | 17 of 42 | 25 | 12 | 0 | 23 |
 | 11 | 19 of 55 | 36 | 8 | 0 | 24 |
+| 12 | 19 of 20 | 1 | 17 | 1 | 27 |
 
 ## Working with the user
 
@@ -73,7 +74,9 @@ The grep must print nothing. The first one must end in "Build completed successf
    names for "Shankara"; 10.25, two clauses run together; 10.36, "end" for "splendor" and "excellence" for
    "victory"; 10.41, a misplaced bracket. The same English word can stand for two Sanskrit ones ("majesty",
    10.2 and 10.7), and one Sanskrit word for two English ones (*dhāma*, "abode" in 8.21, "Light" in 10.12). In chapter 11:
-   11.30, two clauses merged; 11.43, scrambled; 11.48, an added clause on grace; 11.40, "East" for "in front".
+   11.30, two clauses merged; 11.43, scrambled; 11.48, an added clause on grace; 11.40, "East" for "in front". In chapter 12:
+   12.17, "fret" for "hate"; 12.16, "fear" for "distress"; 12.11, "afterwards" for "then"; 12.10, a garbled bracket. Several
+   verses there are one sentence split in two.
 
 ## How the code is organized
 
@@ -83,9 +86,10 @@ The grep must print nothing. The first one must end in "Build completed successf
 - **`Gita/ChNN.lean`**, each with the same parts:
   - a vocabulary class for new words (`ActionVocab` in Ch 3, `KnowledgeVocab` in Ch 4,
     `RenunciationVocab` in Ch 5, `MeditationVocab` in Ch 6, `SeekerVocab` in Ch 7, `DepartureVocab` in Ch 8,
-    `ImmanenceVocab` in Ch 9, `VibhutiVocab` in Ch 10, `VisionVocab` in Ch 11);
+    `ImmanenceVocab` in Ch 9, `VibhutiVocab` in Ch 10, `VisionVocab` in Ch 11,
+    `DevoteeVocab` in Ch 12);
   - `class Textual`: premises named `bg_N_verse`;
-  - `class Interp` (none in Ch 9 to 11): bridges, named `interp_…` in Ch 2 and `interp_bg_N_…` from Ch 3 on;
+  - `class Interp` (none in Ch 9 to 11, one in Ch 12): bridges, named `interp_…` in Ch 2 and `interp_bg_N_…` from Ch 3 on;
   - theorems whose signatures list exactly the premise classes they use, for example
     `[Ch02.Textual] [Ch02.Interp] [Textual]`, and whose docstrings name reused premises and
     bridges;
@@ -100,11 +104,12 @@ The grep must print nothing. The first one must end in "Build completed successf
   `linear_time_model`, `one_self_model`, `many_selves_model`, `held_as_self_model` (7.18 with many
   Selves), `not_degenerate`, `obedient_arjuna_model`, `fallen_yogi_model` (6.37–45 really happen to
   someone who dies fallen), `never_freed_model`, `sinner_devotee_model` (9.30–31), `dark_course_model` (8.25 really happens to someone), `grace_model` (10.7–11 really happen to someone ignorant and desiring), `vision_model` (11.24, 11.32–34 and 11.54 together), `freed_in_this_life_model` (sinned and fell from yoga, then freed in
-  the same body), and `ChNN.consistent`. `Destined p t` says that a time when `p` is
+  the same body), `deliverance_model` (12.6–7 for one who still desires), `dear_warrior_model` (all the marks of 12.13–19 in an
+  Arjuna who fights), `seeker_is_very_dear_model` (12.20), `off_the_ladder_model` (12.8–11), and `ChNN.consistent`. `Destined p t` says that a time when `p` is
   not lost always lies ahead; it interprets `Devoted`, `TakesRefuge`, `Strives`, `Practices`,
-  `AbidesInKrishna` and, since chapter 10, `MindOnKrishna`.
+  `AbidesInKrishna` and, since chapter 10, `MindOnKrishna`, and since chapter 12 `ForGod` and `BestYogi`.
 - **`COVERAGE.md`**: totals, one row per verse, forward references, and the numbered
-  interpretive decisions (1–98 so far). Edit it directly.
+  interpretive decisions (1–113 so far). Edit it directly.
 
 ## Steps for a new chapter
 
@@ -113,7 +118,7 @@ The grep must print nothing. The first one must end in "Build completed successf
 3. In `Model.lean`: interpret the new vocabulary, prove `textualₙ` and `interpₙ`, add fields to
    `Reading` and `AllHold`, extend `reading` and `all_hold`, and add `ChNN.consistent` (the last
    chapter's version quantifies over `Reading`, so rewrite the previous one to list its
-   vocabularies, as `Ch10.consistent` does). Keep
+   vocabularies, as `Ch11.consistent` does). Keep
    `obedient_arjuna_model` true: it shows that the teaching can be followed.
 4. Build, grep, and run the audit below.
 5. Update `COVERAGE.md`: a row for every verse, and the lists of unused premises in the
@@ -171,6 +176,14 @@ a verse of content:
 | falling in battle / the Self's ceasing | 11.32 against 2.12 | `Ch11.ceasing_to_exist_is_not_of_the_self` |
 | `SeesCosmicForm` / `ManifestAt` of his Self | 11.4 against 2.25 | `Ch11.showing_himself_is_not_manifesting_the_self` |
 | `SeesCosmicForm` / `Favored` | 11.47 against 9.29 | `Ch11.showing_the_form_is_not_partiality` |
+| the "most perfect yogis" of 12.2 / `Disciplined` | 12.2 against 12.7 (it would leave nothing to deliver from; not a contradiction) | `Ch12.bg_12_2_if_already_yogis` |
+| `DeliveredByKrishna` / `Favored`, Krishna's real agency | 12.7 against 9.29, 4.13 | `Ch12.delivering_is_not_partiality`, `Ch12.the_deliverer_is_not_an_agent` |
+| "dwell in Me" (12.8) / the dwelling of 9.5 | 12.8 against 9.5 | `Ch12.dwelling_in_me_is_not_9_5` |
+| the ranking of practices (12.12) / a ranking of persons | 12.12 against 7.17 | `Ch12.the_knowledge_of_12_12_is_not_ranked_by_persons` |
+| hating no one (12.13) / not fighting | 12.13 with 2.31–37 | `Ch12.hating_none_he_fights` |
+| `renouncedUndertakings` / performing no act | 12.16 against 3.5 | `Ch12.renouncing_undertakings_is_not_inaction` |
+| `homeless` / having no realm | 12.19 against 11.33 | `Ch12.homeless_is_not_without_a_kingdom` |
+| `VeryDear`, `DearToKrishna` / `Favored` | 12.20 against 9.29 | `Ch12.very_dear_is_not_partiality` |
 
 Rebirth (2.22) applies only to those not `Released` *at life's end* (`AtLifesEnd`), corrected in
 Chapter 8. One Self or many is deliberately
@@ -183,9 +196,10 @@ was left out for this reason (`Ch05.bg_5_7_one_self`), and 6.29–32 were encode
 statement so far, and here no translator offers a weaker wording. It decides the question only if "the
 Self" is each one's own Self; it can also mean that Krishna is the inner Self within each self.
 
-11.40, "You pervade everything; thus You are all", was left out as well (`Ch11.bg_11_40_one_self`).
+11.40, "You pervade everything; thus You are all", was left out as well (`Ch11.bg_11_40_one_self`). Chapter 12 settles nothing
+here: the marks of 12.3 fit every Self (`Ch12.bg_12_3`).
 
-If one Self is chosen at Chapter 13: the premises of Chapters 2–11 allow it (`one_self_model`), but
+If one Self is chosen at Chapter 13: the premises of Chapters 2–12 allow it (`one_self_model`), but
 `many_selves_model` and `held_as_self_model` would have to go. Persons must stay distinct from their Selves:
 with one Self, "a person is nothing but the Self" would make Krishna and Arjuna one person, against 4.5. And
 `bg_7_5`, which leaves Krishna out, would then hold of his Self too.
@@ -212,6 +226,11 @@ top of the finished base, with no chapter depending on them.
 
 ## Results worth reusing
 
+- `Ch12.bg_12_12`: `RenouncesResults` (controlled mind, no result sought) gives peace, yoga, no desire and release, at once.
+- `Ch12.bg_12_7`: `AbsorbedInKrishna` gives `DeliveredByKrishna`, `AttainsKrishna` and `Released`, then or later.
+- `Ch12.bg_12_4`: `UnmanifestMeditator` gives both `AttainsKrishna` and `AtHighestGoal`, then or later.
+- `Ch12.bg_12_14`, `bg_12_17`, `bg_12_19`: whoever has these marks is dear to Krishna and released already.
+- `Ch12.ladder`: what the steps of 12.8–10 lead to, for anyone. `bg_12_8` and `bg_12_9` add release; `bg_12_10` is about Arjuna.
 - `Ch11.bg_11_54`: `SoleDevotion` gives `KnowsKrishna`, `SeesCosmicForm`, `AttainsKrishna` and `Released`, each then or
   later. `Ch11.sole_devotion_brings_knowledge`: and `HasKnowledge`.
 - `Ch11.bg_11_33`: if Arjuna fights, he wins and enjoys the earth. `Ch11.two_outcomes_from_11_34` proves what the
@@ -264,6 +283,8 @@ top of the finished base, with no chapter depending on them.
 - **Also accepted (Ch 10):** decisions 74–85, including that 10.20 stays open until Chapter 13.
 - **Also accepted (Ch 11):** decisions 86–98, including that single-minded devotion brings Knowledge (11.54), that
   11.40 stays open until Chapter 13, and that the "supreme Abode" (11.38) waits for 15.6.
+- **Also accepted (Ch 12):** `interp_bg_12_you_is_anyone` and decisions 99–113, including that peace follows renunciation at once
+  (12.12), that the marks of 12.13–19 do not exclude fighting, and that the link with the highest Goal waits for 15.6.
 - **Rule of thumb from 2.22, 6.41 and 6.43:** a premise about rebirth should apply at life's end, not at
   any moment, and should say that the body is new (decisions 51, 61 and 62).
 - **Presented without objection, not explicitly accepted:** the other seven Ch 2 bridges.
@@ -290,33 +311,35 @@ monk of 6.1–2).
 
 ## Points to carry into later chapters
 
-Chapter 11 has not been read in full yet.
+Chapter 13 has not been read in full yet.
 
 - Devotion words: `Devoted` leads to `AttainsKrishna` (7.23). `MindOnKrishna` follows for the man of
   Knowledge (7.18), and at life's end it leads to `AttainsKrishna` (8.5). `Devoted` also gives
-  `AbidesInKrishna` (9.29). `TakesRefuge` leads to `AtHighestGoal` (9.32) and is still not linked to `Devoted`. Look at 12.8
-  ("dwell in Me") and 18.62–66.
+  `AbidesInKrishna` (9.29). `TakesRefuge` leads to `AtHighestGoal` (9.32) and is still not linked to `Devoted`. Look at
+  18.62–66. "Dwell in Me" (12.8) became a lasting `AbidesInKrishna`.
 - `AtHighestGoal` and `AttainsKrishna` are not linked, because the schools read "My supreme abode"
   (8.21) differently. 15.6 repeats the phrase.
 - 14.14–15 also ties the moment of death to what comes next; compare 8.6.
 - 15.16–18 has "the immutable" and a Person above it; compare the second Unmanifest of 8.20–21.
-- `DearToKrishna` returns in 12.13–20 and 18.64–69; the list in
+- `DearToKrishna` returns in 18.64–69; the list in
   `bg_7_8_manifestations` ends in `Ch10.bg_10_21_manifestations`.
 - `AtHighestGoal` and `AttainsKrishna`: 10.12 calls Krishna *paraṁ dhāma*, the words of 8.21. 11.38 calls him
-  that again, still left open. 15.6 has *dhāma* too: raise it with the user there (decisions 58, 78 and 97).
-- Freedom from enmity (11.55) is not encoded; 12.13 has it again. Whatever word is used, it must not exclude
-  fighting (11.34).
+  that again, and 12.4–5 give both to the same people, still left open. 15.6 has *dhāma* too: raise it with the user there
+  (decisions 58, 78, 97 and 99).
+- Freedom from enmity (11.55) is not encoded; 12.13 has it as the mark `hatesNone`, which does not exclude fighting.
+- 14.24–25 repeats marks of 12.16–19: the same to friend and foe, in praise and blame and in honor and dishonor, and "renounced every
+  undertaking". Reuse `HasTrait` and `Trait` there, and look again at decision 111. In the English of 14.25, "beyond dualities" is *guṇātīta*, "beyond the gunas".
+- 18.45–50 has "perfection" (*siddhi*) before attaining Brahman; compare `Perfected` (12.10) and decision 107.
 - 18.73, "my delusion is destroyed": compare 11.1, kept as data (decision 92).
 - `GivenWisdom` (*buddhi-yoga*, 10.10) returns in 18.57. `Illumined` (10.11) is not linked to `HasKnowledge`;
-  look at 18.55 and 12.6–7.
+  look at 18.55 (12.6–7 do not mention Knowledge).
 - 15.7 has "a part of Mine"; compare `SustainedByPart` (10.42).
 - Who can know Krishna: compare 11.54 and 18.55 with `Comprehends` (10.15).
 - 11.55 again says who attains Krishna; 18.65 repeats 9.34.
 - 14.23 confirms that the gunas go on acting for one who has transcended them.
-- Not encoded, and likely to return: honor and dishonor (6.7; see 12.18, 14.25), treating stone and
+- Not encoded, and likely to return: honor and dishonor (6.7; 12.18 has it as the mark `sameInHonor`; see 14.25), treating stone and
   gold alike (6.8), transcending Vedic rituals (6.44), yoga-maya (7.25).
-- 12.12 ranks meditation above knowledge. As with 6.46, do not take that knowledge for
-  `HasKnowledge` without checking.
+- The knowledge of 12.12, like that of 6.46, is not `HasKnowledge` (decision 105).
 
 ## Lean pitfalls met so far
 
@@ -348,7 +371,7 @@ import Gita
 open Lean Elab Command
 
 def chapters := [`Gita.Ch02, `Gita.Ch03, `Gita.Ch04, `Gita.Ch05, `Gita.Ch06, `Gita.Ch07, `Gita.Ch08,
-  `Gita.Ch09, `Gita.Ch10, `Gita.Ch11]
+  `Gita.Ch09, `Gita.Ch10, `Gita.Ch11, `Gita.Ch12]
 def classes := chapters.flatMap fun c => [c ++ `Textual, c ++ `Interp]
 
 /-- Premises used by `n`, directly or through other project declarations. -/

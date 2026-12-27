@@ -4,17 +4,17 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 
 ## Where things stand
 
-- Chapters 2, 3 and 4 are formalized, build cleanly, and are pushed to `main` at
-  https://github.com/aashutoshav/gita-formal (last chapter commit: `7a682dc`).
-- **Next: Chapter 5.** The user has not said "start" yet. Chapters 1 and 6–18 are untouched.
-- The last section of `CLAUDE.md`, "What I want you to do right now", describes the Chapter 2
-  setup. **It is finished; do not redo it.** The ground rules above it still apply.
+- Chapters 2 to 5 are formalized, build cleanly, and are pushed to `main` at
+  https://github.com/aashutoshav/gita-formal.
+- The user accepted all of Chapter 5's interpretive choices.
+- **Next: Chapter 6.** The user has not said "start" yet. Chapters 1 and 6–18 are untouched.
 
 | Chapter | Encoded | Data | Textual premises | Bridges | Theorems |
 |---|---|---|---|---|---|
 | 2 | 51 of 72 | 21 | 61 | 12 | 46 |
 | 3 | 29 of 43 | 14 | 38 | 3 | 27 |
 | 4 | 28 of 42 | 14 | 29 | 2 | 24 |
+| 5 | 28 of 29 | 1 | 29 | 1 | 32 |
 
 ## Working with the user
 
@@ -24,6 +24,8 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
   verdict, mark it "**Accepted by the project author**" in the docstring and in `COVERAGE.md`,
   then commit.
 - Commit and push only when they say so. Work goes straight to `main`.
+- They asked for `HANDOFF.md` and `CLAUDE.md` to be kept up to date always. Update both, and
+  `COVERAGE.md`, as part of every chapter.
 
 ## Commands
 
@@ -47,11 +49,14 @@ The grep must print nothing. The first one must end in "Build completed successf
 3. Do not edit `Core.lean` or earlier chapters. If `Core.lean` really needs a change, stop and
    explain it to the user first.
 4. Reuse earlier declarations. Do not duplicate them.
-5. Prefer proving a verse from earlier premises to adding a new one (4.21, 4.22 and 4.36 were
-   proved this way).
+5. Prefer proving a verse from earlier premises to adding a new one (4.21, 4.22, 4.36, 5.5,
+   5.7, 5.8–9 and 5.27–28 were proved this way).
 6. If a bridge looks like something a later chapter states, check that verse in the data, then
    mark it `-- forward-ref: possibly discharged in Ch N` and list it in `COVERAGE.md`.
 7. Do not claim more in a docstring than the theorem proves.
+8. The English in the data can be corrupted. If a verse reads oddly, compare `data/verse.json`
+   (Sanskrit) and the other translators in `data/translation.json`, and tell the user. Known
+   case: 5.19, "mirth" for "birth".
 
 ## How the code is organized
 
@@ -59,7 +64,8 @@ The grep must print nothing. The first one must end in "Build completed successf
   `GunaVocab` (used from Ch 3), `DevotionVocab` (used from Ch 4) and `FieldVocab` (unused, for
   Ch 13). It asserts nothing except that time is preordered.
 - **`Gita/ChNN.lean`**, each with the same parts:
-  - a vocabulary class for new words (`ActionVocab` in Ch 3, `KnowledgeVocab` in Ch 4);
+  - a vocabulary class for new words (`ActionVocab` in Ch 3, `KnowledgeVocab` in Ch 4,
+    `RenunciationVocab` in Ch 5);
   - `class Textual`: premises named `bg_N_verse`;
   - `class Interp`: bridges, named `interp_…` in Ch 2 and `interp_bg_N_…` from Ch 3 on;
   - theorems whose signatures list exactly the premise classes they use, for example
@@ -72,7 +78,7 @@ The grep must print nothing. The first one must end in "Build completed successf
   all premises. Main results: `finite_model`, `linear_time_model`, `one_self_model`,
   `many_selves_model`, `not_degenerate`, `obedient_arjuna_model`, and `ChNN.consistent`.
 - **`COVERAGE.md`**: totals, one row per verse, forward references, and the numbered
-  interpretive decisions (1–19 so far). Edit it directly.
+  interpretive decisions (1–27 so far). Edit it directly.
 
 ## Steps for a new chapter
 
@@ -87,7 +93,8 @@ The grep must print nothing. The first one must end in "Build completed successf
 
 ## Distinctions that must stay separate
 
-Merging any of these pairs is provably contradictory, or clashes with accepted premises:
+Merging any of these pairs is provably contradictory, clashes with accepted premises, or empties
+a verse of content:
 
 | Pair | Why | Theorem |
 |---|---|---|
@@ -95,10 +102,38 @@ Merging any of these pairs is provably contradictory, or clashes with accepted p
 | `NeedsToDo` / `Ought` | 3.17 against "fight" | `Ch03.no_need_is_not_no_ought` |
 | `Performs` / `ReallyDoes` | 4.13, 4.20 | `Ch04.performing_is_not_doing` |
 | `TakesForm` / `Wears krishna` | 4.8 against 2.51 | `Ch04.descent_is_not_rebirth` |
+| `RenouncesActions` / performing no act | 5.2 against 3.5 | `Ch05.renunciation_is_not_inaction` |
+| `ForPurification` / `SeeksResult` | 5.11 against 2.47 | `Ch05.purification_is_not_a_sought_result` |
+| `Ignorant` / lacking `HasKnowledge` | 5.15 against 4.38 | `Ch05.ignorance_is_not_lack_of_knowledge` |
 | `Withdrawn` / `Abstinent` / `OrgansRestrained` | 2.58, 2.59, 3.6 | see `Ch02.bg_2_59` |
 
 Rebirth (2.22) applies only to those not `Released`. One Self or many is deliberately
-undecided; do not settle it without asking the user.
+undecided; do not settle it without asking the user. 5.7's "the Self of the selves of all beings"
+was left out for this reason (`Ch05.bg_5_7_one_self`). **The user decided to settle the question
+at Chapter 13, not before; raise it with them there.** Verses to weigh, checked in the data:
+
+- toward one Self: 10.20, 13.3 (one knower in all the fields), 13.17 ("undivided, appears
+  divided"), 13.31, 13.34 (one sun), 18.20–21 (seeing one entity is sattvic, seeing distinct
+  selves rajasic);
+- toward many, or a real difference: 2.12 ("I … you … these rulers"), 15.7 (the soul is "a part
+  of Mine"), 15.16–17 (the Supreme Person "is different");
+- as a way of seeing: 4.35, 6.29–32.
+
+## The schools (Advaita, Vishishtadvaita, Dvaita)
+
+Agreed with the user: the schools' disagreements go in the table "Where the schools differ" at the
+end of `COVERAGE.md`, never into a chapter's premises. Add a row only when one of our choices
+touches a real dispute, and say so when a choice is not neutral. An idea for after Chapter 18, not
+decided: optional files such as `Gita/Schools/Advaita.lean`, each adding one school's premises on
+top of the finished base, with no chapter depending on them.
+
+## Results worth reusing
+
+- `Ch05.in_brahman_is_released`: `InBrahman` gives steady, enlightened, released and unbound, at
+  once. Any later verse that ends in "established in Brahman" now gets release for free.
+- `Ch05.bg_5_26`: controlled senses and Knowledge give `OneWithBrahman`.
+- `Ch05.sin_binds`: sin implies bondage and no release.
+- `Ch03.steady_is_released`, `Ch04.knowledge_ends_desire`, `Ch02.bg_2_70_happy`.
 
 ## Decisions by the user
 
@@ -107,6 +142,8 @@ undecided; do not settle it without asking the user.
   `interp_battle_two_outcomes` (their reason: the war is not over while Arjuna lives); all of
   Ch 3's bridges and its readings of 3.16 and 3.17; both Ch 4 bridges, Krishna's descent, and
   `Performs` / `ReallyDoes`.
+- **Also accepted (Ch 5):** decisions 20–27, including `interp_bg_5_sankhya_renounces`, and
+  waiting for Ch 13 on "the Self of the selves of all beings" (5.7).
 - **Presented without objection, not explicitly accepted:** the other seven Ch 2 bridges.
 
 ## Open forward references
@@ -117,26 +154,22 @@ undecided; do not settle it without asking the user.
 | `interp_bg_3_sattva_excludes_rajas` | 14.10 |
 | `interp_bg_3_alms_not_kshatriya` | 18.43 |
 | `interp_bg_3_own_duty_obligatory` | 18.48 |
+| `interp_bg_5_sankhya_renounces` | 18.49 |
 
-Also left for later: the renunciation half of 3.4 (Ch 5 and 18), and 3.33 (compare 18.59).
+Also left for later: the renunciation half of 3.4 (Ch 18; Ch 5 did not take it up), 3.33
+(compare 18.59), and what `RenouncesActions` amounts to (6.1–2, 18.2).
 
-## First look at Chapter 5
+## First look at Chapter 6
 
-Nothing is built. These are points noticed while skimming the verses, not decisions:
+Only 6.1–4 have been read. These are points noticed, not decisions:
 
-- **What "renunciation" means.** 5.2 says it and karma-yoga both liberate, but karma-yoga
-  excels. 5.3 calls one who neither hates nor craves a constant renouncer, 5.6 says
-  renunciation is hard without yoga, and 5.13 has actions given up "mentally". Physical
-  inaction is ruled out by 3.5.
-- **The doer.** 5.8 ("I certainly do not do anything"), 5.13 and 5.14 ("it is Nature that acts")
-  should reuse `ReallyDoes`, `ThinksDoer` and `Impels`, and may put `bg_3_5_gunas` to use.
-- **Possible clash:** 5.11 has yogis act "for their own purification", while the wise seek no
-  result (3.18).
-- **One Self or many:** 5.7 ("the Self of the selves of all beings") presses on this. Ask.
-- **What covers knowledge:** ignorance in 5.15, desire in 3.39.
-- **Likely reuse:** `OneWithBrahman` (5.24–26), `Released` for "non-returning" (5.17),
-  `bg_2_14_transient` (5.22), `Peaceful` (5.12, 5.29), `InBrahman` (5.19–20).
-- 5.8–9 share one translation, and so do 5.27–28. Encode each pair once.
+- **6.1–2 call the karma-yogi a monk** and say that what is called monasticism *is* yoga, while
+  5.2 ranks karma-yoga above renunciation. Compare `RenouncesActions`, `ConstantRenouncer` and
+  `RenouncesMentally` before adding a word. 6.1 also denies that the "actionless" one is a monk,
+  which agrees with `Ch05.renunciation_is_not_inaction`.
+- **6.3 may clash with 3.5:** once one has ascended to yoga, "inaction alone" is the means, but
+  nobody is ever without action.
+- **The practice of 5.27** is kept as data (`Ch05.bg_5_27_practice`), for Chapter 6 to develop.
 
 ## Lean pitfalls met so far
 
@@ -144,6 +177,8 @@ Nothing is built. These are points noticed while skimming the verses, not decisi
   `GunaVocab.Predominates`.
 - In a new chapter, use `open Gita.Ch02 hiding Textual Interp recorded`, and likewise for the
   other chapters, or the class names collide.
+- Inside a chapter, a theorem may share its name with a premise (`Ch05.bg_5_20`). After the
+  theorem, the bare name means the theorem; write `Textual.bg_5_20` for the premise.
 - In `Model.lean`, pass instances explicitly (`@Ch04.Textual (world P) …`) and start with
   `apply @ChNN.Textual.mk …`; `constructor` does not work there. Each class takes only the
   vocabularies it mentions: `Ch04.Interp`, for example, takes no `ActionVocab`.
@@ -165,7 +200,7 @@ import Lean
 import Gita
 open Lean Elab Command
 
-def chapters := [`Gita.Ch02, `Gita.Ch03, `Gita.Ch04]
+def chapters := [`Gita.Ch02, `Gita.Ch03, `Gita.Ch04, `Gita.Ch05]
 def classes := chapters.flatMap fun c => [c ++ `Textual, c ++ `Interp]
 
 /-- Premises used by `n`, directly or through other project declarations. -/

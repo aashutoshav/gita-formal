@@ -7,7 +7,8 @@ Source: Swami Gambirananda's translation in `data/gita.json`.
 | 2 | 72 | 51 | 21 | Complete |
 | 3 | 43 | 29 | 14 | Complete |
 | 4 | 42 | 28 | 14 | Complete |
-| 1, 5–18 | 544 | 0 | 0 | Not started |
+| 5 | 29 | 28 | 1 | Complete |
+| 1, 6–18 | 515 | 0 | 0 | Not started |
 
 "Formalized" means at least one premise, definition or theorem encodes the verse. It does not
 mean that every phrase is encoded; the Notes column says what was left out.
@@ -17,13 +18,13 @@ mean that every phrase is encoded; the Notes column says what was left out.
 - 61 textual premises (`Ch02.Textual`)
 - 12 interpretive bridges (`Ch02.Interp`)
 - 46 theorems in `Ch02.lean`
-- Consistency: `Ch02.consistent`; jointly with chapters 3 and 4, `Ch04.consistent`
+- Consistency: `Ch02.consistent`; jointly with chapters 3 to 5, `Ch05.consistent`
 
 The premises are fields of the classes `Textual` and `Interp`, not Lean `axiom`s. That is what
 makes consistency provable inside Lean. `#print axioms` on any theorem shows at most Lean's
 own `propext`, `Classical.choice` and `Quot.sound`.
 
-No theorem in chapters 2 to 4 uses these 5 premises yet: `bg_2_15`, `bg_2_23`, `bg_2_25_unmanifest`, `bg_2_34`, `bg_2_52`.
+No theorem in chapters 2 to 5 uses these 5 premises yet: `bg_2_15`, `bg_2_23`, `bg_2_25_unmanifest`, `bg_2_34`, `bg_2_52`.
 Chapter 3 put five more to use that chapter 2 had left idle: `bg_2_49`, `bg_2_55`, `bg_2_57`,
 `bg_2_59_vision` and `bg_2_61`. Chapter 4 did the same for `bg_2_56`.
 
@@ -112,7 +113,8 @@ Chapter 3 put five more to use that chapter 2 had left idle: `bg_2_49`, `bg_2_55
 - Consistency of chapters 2 and 3 together: `Ch03.consistent`, from `Model.finite_model`
 - `Core.lean` and `Ch02.lean` were not changed
 
-No theorem in chapters 3 or 4 uses these 5 premises yet: `bg_3_4`, `bg_3_5_gunas`, `bg_3_7`, `bg_3_31`, `bg_3_32`.
+No theorem in chapters 3 to 5 uses these 3 premises yet: `bg_3_4`, `bg_3_7`, `bg_3_32`.
+Chapter 5 put `bg_3_5_gunas` and `bg_3_31` to use.
 
 ### Forward references
 
@@ -183,7 +185,7 @@ Bridges that a later chapter may turn into a derived result. The cited verses we
 - Consistency of chapters 2 to 4 together: `Ch04.consistent`, from `Model.finite_model`
 - `Core.lean`, `Ch02.lean` and `Ch03.lean` were not changed
 
-No theorem uses these 8 premises yet: `bg_4_3`, `bg_4_5_krishna`, `bg_4_5_arjuna`, `bg_4_7`, `bg_4_9_attains`, `bg_4_14_knower`, `bg_4_23`, `bg_4_35_sees`.
+No theorem in chapters 4 or 5 uses these 8 premises yet: `bg_4_3`, `bg_4_5_krishna`, `bg_4_5_arjuna`, `bg_4_7`, `bg_4_9_attains`, `bg_4_14_knower`, `bg_4_23`, `bg_4_35_sees`.
 
 ### Forward references
 
@@ -244,6 +246,62 @@ project author.
 | 4.41 | `bg_4_42` | – | `bg_4_22`<br>`bg_4_37_unbound` | `interp_action_bondage_is_rebirth` | Derived, apart from knowledge dispelling doubt |
 | 4.42 | `bg_4_42` | – | `bg_4_42_rise` | `arjuna_in_yoga_fights` |  |
 
+## Chapter 5 totals
+
+- 29 textual premises (`Ch05.Textual`)
+- 1 interpretive bridge (`Ch05.Interp`), a forward reference
+- 32 theorems in `Ch05.lean`
+- Consistency of chapters 2 to 5 together: `Ch05.consistent`, from `Model.finite_model`
+- `Core.lean` and chapters 2 to 4 were not changed
+
+No theorem uses these 3 premises yet: `bg_5_4_fools`, `bg_5_12_peace`, `bg_5_21_self`.
+
+### Forward references
+
+| Bridge | Assumes | Possibly discharged by |
+|---|---|---|
+| `interp_bg_5_sankhya_renounces` | Those who follow Sankhya are the ones who renounce actions | 18.49: supreme perfection is attained through monasticism |
+
+The bridge is accepted by the project author. What `RenouncesActions` means should also be
+compared with 6.1–2 (what is called monasticism is yoga, and the actionless one is no monk) and
+18.2 (renunciation is giving up actions done with a desire for reward).
+
+## Chapter 5 verse by verse
+
+"Reused" lists earlier declarations that the row's theorems use directly.
+
+| Verse | Textual premise | Bridge | Theorem or definition | Reused from Ch 2–4 | Notes |
+|---|---|---|---|---|---|
+| 5.1 | – | – | – | – | Data. Arjuna's question; answered at 5.2 and by `refusal_binds` |
+| 5.2 | `bg_5_2_renunciation`<br>`bg_5_2_excels` | – | `bg_5_2`<br>`renunciation_is_not_inaction` | `bg_2_51_karma_yoga`<br>`bg_3_5` | The karma-yoga half is derived. See decision 20 |
+| 5.3 | – | – | `ConstantRenouncer`<br>`bg_5_3_acts` | `bg_2_65`<br>`steady_inaction_in_action` | Definitional verse. "Constant" not encoded |
+| 5.4 | `bg_5_4_fools` | `interp_bg_5_sankhya_renounces` | `bg_5_4` | `bg_2_51_karma_yoga` | "The results of both" is reduced to release. See decision 21 |
+| 5.5 | – | `interp_bg_5_sankhya_renounces` | `bg_5_4` | `bg_2_51_karma_yoga` | Derived with 5.4. "Is seen by one who sees … as one" not encoded |
+| 5.6 | `bg_5_6` | – | `bg_5_6_steady` | `KarmaYoga` | "Hard to attain without yoga" not encoded; the logic has no notion of difficulty |
+| 5.7 | – | – | `bg_5_7`<br>`bg_5_7_one_self` | `bg_2_61`<br>`bg_3_5`<br>`steady_is_released` | Derived; no new premise. "The Self of the selves of all beings" left out: see decision 26. The second sentence is the translator's explanation |
+| 5.8 | – | – | `bg_5_8`<br>`bg_5_8_activities` | `bg_2_57`<br>`bg_3_28`<br>`bg_3_28_not_doer`<br>`steady_inaction_in_action` | Derived; no new premise. The thought "I do nothing" is encoded only as not thinking "I am the doer" |
+| 5.9 | – | – | `bg_5_8`<br>`bg_5_8_activities` | – | Shares its translation with 5.8 |
+| 5.10 | `bg_5_10` | – | `bg_5_10_teaching` | `Teaching`<br>`bg_3_31` | Lotus simile not encoded |
+| 5.11 | `bg_5_11` | – | `purification_is_not_a_sought_result` | `bg_3_5` | See decision 22. "Solely through the body, mind …" not encoded |
+| 5.12 | `bg_5_12_peace`<br>`bg_5_12_bound` | – | `sin_binds`<br>`refusal_binds` | `bg_2_33_sin`<br>`bg_2_50`<br>`bg_3_29`<br>`bg_3_37_sin`<br>`anatomy_of_sin` |  |
+| 5.13 | `bg_5_13_happy`<br>`bg_5_13_not_causing` | – | `bg_5_13` | `bg_2_61`<br>`steady_inaction_in_action` | "Without doing" is derived |
+| 5.14 | `bg_5_14` | – | `bg_5_14` | `bg_3_5_gunas` | "Nature" is read as the gunas |
+| 5.15 | `bg_5_15_sin`<br>`bg_5_15_virtue`<br>`bg_5_15_covered` | – | `bg_5_15`<br>`ignorance_is_not_lack_of_knowledge` | `bg_2_24_omnipresent`<br>`bg_3_29`<br>`bg_3_40` | "The Omnipresent" is read as the Self, not as God. See decision 23 |
+| 5.16 | `bg_5_16` | – | `bg_5_16` | `bg_2_59_vision`<br>`bg_4_35_undeluded` | That ignorance is destroyed is derived. Sun simile not encoded |
+| 5.17 | `bg_5_17` | – | `bg_5_17` | `bg_2_51_unborn` | "Whose Self is That" not analyzed |
+| 5.18 | `bg_5_18` | – | `bg_5_18_learned`<br>`bg_5_18_beings` | – | Read as "from some time on", because `Learned` has no time. See decision 24 |
+| 5.19 | `bg_5_19` | – | `bg_5_19`<br>`in_brahman_is_released` | `bg_2_51_unborn`<br>`steady_is_released` | The data's "mirth attained" looks like an error for "birth conquered". That clause is derived. See decision 25 |
+| 5.20 | `bg_5_20` | – | `bg_5_20`<br>`in_brahman_is_released` | `bg_2_57`<br>`bg_2_72_undeluded`<br>`bg_2_72_no_relapse`<br>`steady_is_released` | Steady intellect and freedom from delusion are derived |
+| 5.21 | `bg_5_21_self`<br>`bg_5_21_undying` | – | `bg_5_21` | `bg_2_70_happy` |  |
+| 5.22 | `bg_5_22_sorrow`<br>`bg_5_22_wise` | – | `bg_5_22`<br>`ritualist_not_wise` | `bg_2_14_transient`<br>`bg_2_43_enjoyment` |  |
+| 5.23 | `bg_5_23` | – | `bg_5_23_no_desire` | `bg_2_70_happy` | "Can" is folded into one predicate, since the logic has no modality |
+| 5.24 | `bg_5_24_become`<br>`bg_5_24_absorbed` | – | `bg_5_24` | – |  |
+| 5.25 | `bg_5_25` | – | `bg_5_25` | `bg_3_41` | "Attenuated" sins read as no longer incurred |
+| 5.26 | `bg_5_26` | – | `bg_5_26` | `bg_2_63_delusion`<br>`bg_4_35_undeluded`<br>`knowledge_ends_desire` | "Either way" read as: now, not only at life's end (2.72). See decision 27 |
+| 5.27 | – | – | `bg_5_28`<br>`bg_5_27_practice` | `bg_2_61`<br>`steady_is_released` | Practice kept as data; compare Ch 6 |
+| 5.28 | – | – | `bg_5_28` | `bg_2_61`<br>`steady_is_released` | Derived; no new premise. Shares its translation with 5.27 |
+| 5.29 | `bg_5_29` | – | `bg_5_29` | `bg_2_70` | The three titles are one predicate |
+
 ## Interpretive decisions
 
 1. **Two notions of existence.** `HasBeing` (2.16) and `ManifestAt` (2.14, 2.28) are separate.
@@ -298,3 +356,49 @@ From chapter 4:
     of 3.6. The text does not name these examples.
 19. **Seeing all beings "in the Self and also in Me" (4.35)** is recorded without deciding
     whether there is one Self.
+
+From chapter 5. All are accepted by the project author.
+
+20. **Renunciation of actions is not doing nothing.** Given 3.5, that reading would leave no
+    renouncers at all (`renunciation_is_not_inaction`). Three notions are kept apart, because
+    the chapter does not say they are one: the path of renunciation (`RenouncesActions`, 5.2),
+    constant renunciation (`ConstantRenouncer`, 5.3) and giving up actions mentally
+    (`RenouncesMentally`, 5.13).
+21. **The Sankhyas of 5.4–5 are the renouncers of 5.2,** through
+    `interp_bg_5_sankhya_renounces`. Without this, 5.4 does not answer Arjuna's question and
+    `bg_5_4` holds only for yoga.
+22. **Working for one's own purification (5.11) is not seeking a result.** Otherwise there could
+    be no unattached karma-yogis (`purification_is_not_a_sought_result`).
+23. **Ignorance (5.15) is more than not yet having Knowledge.** Otherwise every karma-yogi would
+    have Knowledge from the start, and 4.38's "over time" would be idle
+    (`ignorance_is_not_lack_of_knowledge`). Note that 4.40's "ignorant" was encoded in chapter 4
+    as lacking Knowledge.
+24. **The equanimous look (5.18) and the mind established in sameness (5.19) are one state,**
+    `SeesSameness`. With 5.20, the learned of 2.11 come to be steady and released
+    (`bg_5_18_learned`).
+25. **The first clause of 5.19 is not a premise,** because the English in the data looks
+    corrupted. The Sanskrit sense, that birth is conquered here itself, is proved in `bg_5_19`.
+    `data/` was not changed.
+26. **"The Self of the selves of all beings" (5.7) is left out.** Taken literally of anyone, it
+    is equivalent to there being only one Self (`bg_5_7_one_self`), which decision 2 leaves open.
+    Later verses that bear on it: 6.29–32, 10.20, 13.3, 13.17, 13.31, 13.34, 15.7, 15.16–17 and
+    18.20–21. Decided by the project author: settle it at chapter 13.
+27. **Release is possible while still living.** 5.20 makes being established in Brahman
+    sufficient for release (`in_brahman_is_released`), and 5.26 drops 2.72's condition of life's
+    end (`bg_5_26`).
+
+## Where the schools differ
+
+Notes only: nothing here is a premise, and no theorem depends on it. A row is added only when one
+of our choices touches a real dispute between the schools. Their positions are simplified and
+come from general background knowledge, not from `data/`, which has translations but no
+commentaries. Check them against the commentaries before relying on them.
+
+| Question | Verses | Advaita (Shankara) | Vishishtadvaita (Ramanuja) | Dvaita (Madhva) | Our encoding |
+|---|---|---|---|---|---|
+| Is there one Self or many? | 2.12, 4.35, 5.7; later 13.3, 13.17, 15.7, 18.20–21 | One; plurality is only apparent | Many and real, alike in nature, belonging to God | Many and real, distinct from God and from one another | Open until chapter 13 (decisions 2 and 26). `one_self_model` and `many_selves_model` show that the premises so far fit either answer |
+| Is release possible while still living? | 2.51, 2.72, 5.19–20, 5.26 | Yes | Generally no; only after death | God may be seen directly while living; full release comes after death | Yes (decision 27). **This is not neutral:** it leans toward Advaita |
+
+The translation is itself not neutral: Swami Gambirananda follows Shankara, and his wording leans
+that way, for example in 5.7. The two models vary only the number of Selves; they do not represent
+any school's whole philosophy.

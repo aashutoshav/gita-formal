@@ -1,12 +1,13 @@
 import Gita.Ch02
 import Gita.Ch03
 import Gita.Ch04
+import Gita.Ch05
 
 /-!
-# Consistency of the premises of chapters 2 to 4
+# Consistency of the premises of chapters 2 to 5
 
-Every premise of `Ch02`, `Ch03` and `Ch04`, textual and interpretive, holds in the concrete
-worlds built here, so no contradiction follows from them (`Ch04.consistent`).
+Every premise of `Ch02` to `Ch05`, textual and interpretive, holds in the concrete worlds built
+here, so no contradiction follows from them (`Ch05.consistent`).
 
 The world has three persons: Krishna, Arjuna and an unnamed sage. At any time a person may be
 *lost*: ruled by rajas, desiring, deluded and subject to rebirth, alternating between a phase
@@ -23,8 +24,9 @@ The construction takes time, the Selves, and who is lost when as parameters, whi
 * `one_self_model`, `many_selves_model`: all persons share one Self, or no two do. Hence the
   premises as encoded leave that question open.
 * `obedient_arjuna_model`: Arjuna is lost at first, with past lives as 4.5 says, and is then
-  freed. From then on he fights in yoga, unattached and with Knowledge, as he is told to. So
-  the teaching can be followed without contradiction.
+  freed. From then on he fights in yoga, unattached and with Knowledge, as he is told to, and
+  has at the same time renounced all actions mentally (5.13). So the teaching can be followed
+  without contradiction.
 -/
 
 namespace Gita.Model
@@ -237,6 +239,29 @@ variable (P : Params)
     (Diligent := fun _ _ => True)
     (Doubting := fun p t => P.lost p t)
 
+/-- The vocabulary of chapter 5. -/
+@[reducible] def renunciation : @Ch05.RenunciationVocab (world P) :=
+  @Ch05.RenunciationVocab.mk (world P)
+    (RenouncesActions := fun p t => ¬ P.lost p t)
+    (PathExcels := fun x y => x = .karmaYoga ∧ y = .renunciation)
+    (FollowsSankhya := fun p t => ¬ P.lost p t)
+    (CallsPathsDifferent := fun p => ∃ t, P.lost p t)
+    (RenouncesMentally := fun p t => ¬ P.lost p t)
+    (CausesToAct := fun _ _ _ _ => False)
+    (ForPurification := fun p _ t => ¬ P.lost p t)
+    (CreatesFor := fun _ _ _ => False)
+    (AcceptsSin := fun _ _ => False)
+    (AcceptsVirtue := fun _ _ => False)
+    (Ignorant := fun p t => P.lost p t)
+    (AbsorbedInThat := fun p t => ¬ P.lost p t)
+    (SeesSameness := fun p t => ¬ P.lost p t)
+    (MeditatesOnBrahman := fun p t => ¬ P.lost p t)
+    (CanWithstandImpulse := fun p t => ¬ P.lost p t)
+    (PleasureWithin := fun p t => ¬ P.lost p t)
+    (LightWithin := fun p t => ¬ P.lost p t)
+    (DoesGoodToAll := fun p t => ¬ P.lost p t)
+    (KnowsLordAndFriend := fun p t => ¬ P.lost p t)
+
 /-- Off, on, off: the phases realize every transient thing. -/
 theorem off_on_off (b : Bool) : ∃ t₁ t₂ t₃, P.le t₁ t₂ ∧ P.le t₂ t₃ ∧
     ¬ P.phase t₁ = b ∧ P.phase t₂ = b ∧ ¬ P.phase t₃ = b := by
@@ -432,6 +457,43 @@ theorem interp₄ : @Ch04.Interp (world P) (knowledge P) :=
   @Ch04.Interp.mk (world P) (knowledge P)
     (fun _ _ h => h) (fun _ _ h => h .work (.inl rfl))
 
+theorem textual₅ :
+    @Ch05.Textual (world P) (action P) (knowledge P) (renunciation P) := by
+  apply @Ch05.Textual.mk (world P) (action P) (knowledge P) (renunciation P)
+  case bg_5_2_renunciation => exact fun _ t h => ⟨t, P.le_refl t, h⟩
+  case bg_5_2_excels => exact ⟨rfl, rfl⟩
+  case bg_5_4_fools => exact fun _ ⟨t, h⟩ l => l t h
+  case bg_5_6 => exact fun _ t h _ => ⟨t, P.le_refl t, h⟩
+  case bg_5_10 => exact fun p t _ u s => (unattached_iff P p t).1 u s.1
+  case bg_5_11 => exact fun p _ t _ u _ => (unattached_iff P p t).1 u
+  case bg_5_12_peace => exact fun _ t h _ => ⟨t, P.le_refl t, h⟩
+  case bg_5_12_bound => exact fun _ _ h _ _ => Classical.not_not.1 h
+  case bg_5_13_happy => exact fun _ _ h _ => h
+  case bg_5_13_not_causing => exact fun _ _ _ _ _ _ h => h
+  case bg_5_14 => exact fun _ _ _ h => h
+  case bg_5_15_sin => exact fun _ _ _ h => h
+  case bg_5_15_virtue => exact fun _ _ _ h => h
+  case bg_5_15_covered => exact fun _ _ h => h
+  case bg_5_16 => exact fun _ _ h => h
+  case bg_5_17 => exact fun _ t h _ => ⟨t, P.le_refl t, h⟩
+  case bg_5_18 => exact fun _ l => ⟨P.start, fun t' _ => l t'⟩
+  case bg_5_19 => exact fun _ _ h => h
+  case bg_5_20 => exact fun _ _ h e => absurd e h
+  case bg_5_21_self => exact fun _ t h => ⟨t, P.le_refl t, h ()⟩
+  case bg_5_21_undying =>
+    exact fun _ t h => ⟨t, P.le_refl t, fun _ l => P.freed_for_good h l⟩
+  case bg_5_22_sorrow => exact fun _ _ => trivial
+  case bg_5_22_wise => exact fun _ _ h => h
+  case bg_5_23 => exact fun _ _ _ h => ⟨h, h⟩
+  case bg_5_24_become => exact fun _ _ h _ _ => h
+  case bg_5_24_absorbed => exact fun _ t h _ _ => ⟨t, P.le_refl t, h⟩
+  case bg_5_25 => exact fun _ t _ _ h _ => ⟨t, P.le_refl t, h⟩
+  case bg_5_26 => exact fun _ _ h _ _ _ => h
+  case bg_5_29 => exact fun _ t h => ⟨t, P.le_refl t, h⟩
+
+theorem interp₅ : @Ch05.Interp (world P) (renunciation P) :=
+  @Ch05.Interp.mk (world P) (renunciation P) (fun _ _ h => h)
+
 /-! ## Instances -/
 
 /-- Two moments, each later than the other. Arjuna is always lost. -/
@@ -536,14 +598,15 @@ lost, and reborn, in the first and freed in the second. -/
 /-- Finite: some list contains every element. -/
 def Listable (α : Type) : Prop := ∃ l : List α, ∀ a, a ∈ l
 
-/-- A reading, over `W`, of the words that chapters 3 and 4 add. -/
+/-- A reading, over `W`, of the words that chapters 3 to 5 add. -/
 structure Reading (W : World) where
   guna : @GunaVocab W
   devotion : @DevotionVocab W
   action : @Ch03.ActionVocab W
   knowledge : @Ch04.KnowledgeVocab W
+  renunciation : @Ch05.RenunciationVocab W
 
-/-- All premises of chapters 2 to 4, textual and interpretive, together. -/
+/-- All premises of chapters 2 to 5, textual and interpretive, together. -/
 structure AllHold (W : World) (R : Reading W) : Prop where
   textual₂ : @Ch02.Textual W
   interp₂ : @Ch02.Interp W
@@ -551,15 +614,18 @@ structure AllHold (W : World) (R : Reading W) : Prop where
   interp₃ : @Ch03.Interp W R.guna R.action
   textual₄ : @Ch04.Textual W R.devotion R.action R.knowledge
   interp₄ : @Ch04.Interp W R.knowledge
+  textual₅ : @Ch05.Textual W R.action R.knowledge R.renunciation
+  interp₅ : @Ch05.Interp W R.renunciation
 
 /-- Some reading of the added words makes everything hold in `W`. -/
 def Holds (W : World) : Prop := ∃ R, AllHold W R
 
 @[reducible] def reading : Reading (world P) :=
-  ⟨gunas P, devotion P, action P, knowledge P⟩
+  ⟨gunas P, devotion P, action P, knowledge P, renunciation P⟩
 
 theorem all_hold : AllHold (world P) (reading P) :=
-  ⟨textual P, interp P, textual₃ P, interp₃ P, textual₄ P, interp₄ P⟩
+  ⟨textual P, interp P, textual₃ P, interp₃ P, textual₄ P, interp₄ P,
+    textual₅ P, interp₅ P⟩
 
 theorem holds : Holds (world P) := ⟨_, all_hold P⟩
 
@@ -617,28 +683,40 @@ theorem not_degenerate : ∃ (W : World) (R : Reading W), AllHold W R ∧
     ⟨Pers.arjuna, (), false, rfl, rfl, rfl⟩⟩
 
 /-- Arjuna can do all he is told. Once lost and sinning, he now has the battle before him and
-fights: in karma-yoga, unattached, following 3.30, with steady wisdom and Knowledge. This is
-also an instance of 4.36. -/
+fights: in karma-yoga, unattached, following 3.30, with steady wisdom and Knowledge, all actions
+mentally renounced. This is also an instance of 4.36. -/
 theorem obedient_arjuna_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
     let now := @Ch04.now W R.knowledge
     (∃ s, W.le s now ∧ W.IncursSin W.arjuna s) ∧
       W.Occasion W.arjuna W.battle now ∧ W.Performs W.arjuna W.battle now ∧
       @Ch02.KarmaYoga W W.arjuna now ∧ @Ch03.Unattached W W.arjuna now ∧
       @Ch03.Teaching W R.action W.arjuna now ∧ W.Steady W.arjuna now ∧
-      @Ch04.HasKnowledge W R.knowledge W.arjuna now :=
+      @Ch04.HasKnowledge W R.knowledge W.arjuna now ∧
+      @Ch05.RenouncesMentally W R.renunciation W.arjuna now :=
   have h : ¬ (twoEras Pers id).lost .arjuna (true, false) := nofun
   ⟨world (twoEras Pers id), reading _, all_hold _,
     ⟨(false, false), fun _ => rfl, ⟨rfl, rfl⟩, rfl⟩, .inr ⟨rfl, rfl⟩,
     .inr (.inr ⟨rfl, rfl, fun l => absurd l h⟩), karma_yoga (twoEras Pers id) _ _ h,
-    (unattached_iff (twoEras Pers id) _ _).2 h, follows_teaching (twoEras Pers id) _ _ h, h, h⟩
+    (unattached_iff (twoEras Pers id) _ _).2 h, follows_teaching (twoEras Pers id) _ _ h, h, h, h⟩
 
 end Gita.Model
 
-/-- No contradiction follows from the premises of chapters 2 to 4 together. -/
-theorem Gita.Ch04.consistent :
+/-- No contradiction follows from the premises of chapters 2 to 5 together. -/
+theorem Gita.Ch05.consistent :
     ¬ ∀ (W : Gita.World) (R : Gita.Model.Reading W), Gita.Model.AllHold W R → False :=
   fun h => let ⟨W, ⟨R, a⟩, _⟩ := Gita.Model.finite_model
   h W R a
+
+/-- No contradiction follows from the premises of chapters 2 to 4 together. -/
+theorem Gita.Ch04.consistent :
+    ¬ ∀ (W : Gita.World) (G : @Gita.GunaVocab W) (D : @Gita.DevotionVocab W)
+      (V : @Gita.Ch03.ActionVocab W) (K : @Gita.Ch04.KnowledgeVocab W),
+      @Gita.Ch02.Textual W → @Gita.Ch02.Interp W →
+      @Gita.Ch03.Textual W G V → @Gita.Ch03.Interp W G V →
+      @Gita.Ch04.Textual W D V K → @Gita.Ch04.Interp W K → False :=
+  fun h => let ⟨W, ⟨R, a⟩, _⟩ := Gita.Model.finite_model
+  h W R.guna R.devotion R.action R.knowledge a.textual₂ a.interp₂ a.textual₃ a.interp₃
+    a.textual₄ a.interp₄
 
 /-- No contradiction follows from the premises of chapters 2 and 3 together. -/
 theorem Gita.Ch03.consistent :

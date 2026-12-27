@@ -5,4 +5,5 @@ import Gita.Ch04
 import Gita.Ch05
 import Gita.Ch06
 import Gita.Ch07
+import Gita.Ch08
 import Gita.Model

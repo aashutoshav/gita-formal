@@ -10,7 +10,8 @@ Source: Swami Gambirananda's translation in `data/gita.json`.
 | 5 | 29 | 28 | 1 | Complete |
 | 6 | 47 | 34 | 13 | Complete |
 | 7 | 30 | 24 | 6 | Complete |
-| 1, 8–18 | 438 | 0 | 0 | Not started |
+| 8 | 28 | 22 | 6 | Complete |
+| 1, 9–18 | 410 | 0 | 0 | Not started |
 
 "Formalized" means at least one premise, definition or theorem encodes the verse. It does not
 mean that every phrase is encoded; the Notes column says what was left out.
@@ -19,14 +20,15 @@ mean that every phrase is encoded; the Notes column says what was left out.
 
 - 61 textual premises (`Ch02.Textual`)
 - 12 interpretive bridges (`Ch02.Interp`)
-- 46 theorems in `Ch02.lean`
-- Consistency: `Ch02.consistent`; jointly with chapters 3 to 7, `Ch07.consistent`
+- 47 theorems in `Ch02.lean`
+- `bg_2_22` was corrected while working on chapter 8 (decision 51)
+- Consistency: `Ch02.consistent`; jointly with chapters 3 to 8, `Ch08.consistent`
 
 The premises are fields of the classes `Textual` and `Interp`, not Lean `axiom`s. That is what
 makes consistency provable inside Lean. `#print axioms` on any theorem shows at most Lean's
 own `propext`, `Classical.choice` and `Quot.sound`.
 
-No theorem in chapters 2 to 7 uses these 2 premises yet: `bg_2_23`, `bg_2_34`.
+No theorem in chapters 2 to 8 uses these 2 premises yet: `bg_2_23`, `bg_2_34`.
 Chapter 3 put five more to use that chapter 2 had left idle: `bg_2_49`, `bg_2_55`, `bg_2_57`,
 `bg_2_59_vision` and `bg_2_61`. Chapter 4 did the same for `bg_2_56`,
 and chapter 6 for `bg_2_15`, `bg_2_25_unmanifest` and `bg_2_52`.
@@ -47,7 +49,7 @@ and chapter 6 for `bg_2_15`, `bg_2_25_unmanifest` and `bg_2_52`.
 | 2.10 | – | – | – | Data. Narrative frame |
 | 2.11 | – | `interp_learned_grieve_rightly`<br>`interp_grief_needs_loss` | `bg_2_11` | Proved from the argument that follows it |
 | 2.12 | `bg_2_12` | `interp_2_12_generalizes` | – | Axiom covers only those the verse names |
-| 2.13 | – | – | `bg_2_13` | Ages-of-life comparison not encoded |
+| 2.13 | – | – | `bg_2_13` | At life's end, like 2.22. Ages-of-life comparison not encoded |
 | 2.14 | `bg_2_14_produce`<br>`bg_2_14_transient` | – | `bg_2_14` | "Bear them" not encoded |
 | 2.15 | `bg_2_15` | – | – |  |
 | 2.16 | `bg_2_16_unreal`<br>`bg_2_16_real` | – | `being_is_constant`<br>`nothing_comes_to_be`<br>`nothing_ceases_to_be`<br>`self_is_real`<br>`being_is_not_manifestation` | "Seers of truth" not encoded |
@@ -56,7 +58,7 @@ and chapter 6 for `bg_2_15`, `bg_2_25_unmanifest` and `bg_2_52`.
 | 2.19 | `bg_2_19_not_killer` | – | `bg_2_19` |  |
 | 2.20 | – | – | `bg_2_20`<br>`bg_2_20_eternal`<br>`bg_2_20_not_killed` |  |
 | 2.21 | – | – | `bg_2_21` | "That person" read as the person's Self; the knowledge condition is dropped as unnecessary |
-| 2.22 | `bg_2_22` | – | `unrestricted_rebirth_contradicts_release` | Restricted to the unreleased; clothes simile not encoded |
+| 2.22 | `bg_2_22` | – | `unrestricted_rebirth_contradicts_release`<br>`rebirth_from_any_moment_excludes_freedom_in_this_life` | Restricted to the unreleased, at life's end; clothes simile not encoded. See decisions 3 and 51 |
 | 2.23 | `bg_2_23` | – | – |  |
 | 2.24 | `bg_2_24_omnipresent` | – | `bg_2_20_eternal` | Restates 2.23; "stationary, unmoving" not encoded |
 | 2.25 | `bg_2_25_unmanifest` | `interp_grief_needs_loss` | `bg_2_30` | "Inconceivable, unchangeable" not encoded |
@@ -116,7 +118,7 @@ and chapter 6 for `bg_2_15`, `bg_2_25_unmanifest` and `bg_2_52`.
 - Consistency of chapters 2 and 3 together: `Ch03.consistent`, from `Model.finite_model`
 - `Core.lean` and `Ch02.lean` were not changed
 
-No theorem in chapters 3 to 7 uses these 2 premises yet: `bg_3_7`, `bg_3_32`.
+No theorem in chapters 3 to 8 uses these 2 premises yet: `bg_3_7`, `bg_3_32`.
 Chapter 5 put `bg_3_5_gunas` and `bg_3_31` to use, and chapter 6 `bg_3_4`.
 
 ### Forward references
@@ -188,14 +190,14 @@ Bridges that a later chapter may turn into a derived result. The cited verses we
 - Consistency of chapters 2 to 4 together: `Ch04.consistent`, from `Model.finite_model`
 - `Core.lean`, `Ch02.lean` and `Ch03.lean` were not changed
 
-No theorem in chapters 4 to 7 uses these 7 premises yet: `bg_4_5_krishna`, `bg_4_5_arjuna`, `bg_4_7`, `bg_4_9_attains`, `bg_4_14_knower`, `bg_4_23`, `bg_4_35_sees`.
+No theorem in chapters 4 to 8 uses these 7 premises yet: `bg_4_5_krishna`, `bg_4_5_arjuna`, `bg_4_7`, `bg_4_9_attains`, `bg_4_14_knower`, `bg_4_23`, `bg_4_35_sees`.
 Chapter 7 put `bg_4_3` to use.
 
 ### Forward references
 
-| Bridge | Assumes | Possibly discharged by |
+| Bridge | Assumes | Status |
 |---|---|---|
-| `interp_bg_4_attaining_releases` | Attaining Krishna frees from rebirth | 8.16: there is no return after reaching Me |
+| `interp_bg_4_attaining_releases` | Attaining Krishna frees from rebirth | Partly proved in chapter 8, from 8.16: at life's end or without a body (`Ch08.attaining_releases_at_lifes_end`). Still needed in the middle of a life (decision 50) |
 
 `interp_bg_4_burned_does_not_bind` (burned actions do not bind) is not a forward reference. It
 gives a meaning to the image of 4.37, in line with 4.41. Both bridges are accepted by the
@@ -258,7 +260,7 @@ project author.
 - Consistency of chapters 2 to 5 together: `Ch05.consistent`, from `Model.finite_model`
 - `Core.lean` and chapters 2 to 4 were not changed
 
-No theorem in chapters 5 to 7 uses these 2 premises yet: `bg_5_4_fools`, `bg_5_12_peace`.
+No theorem in chapters 5 to 8 uses these 2 premises yet: `bg_5_4_fools`, `bg_5_12_peace`.
 Chapter 6 put `bg_5_21_self` to use.
 
 **A gap in the source, found while working on chapter 6.** The English of 5.3 in `data/gita.json`
@@ -315,12 +317,14 @@ chapter 6 and kept apart from its monk (decision 28). Still to compare: 18.2 (re
 
 - 32 textual premises (`Ch06.Textual`)
 - 4 interpretive bridges (`Ch06.Interp`), one of them a forward reference
-- 30 theorems in `Ch06.lean`
+- 31 theorems in `Ch06.lean`
+- `bg_6_41` and `bg_6_43` were corrected after chapter 8 (decisions 61 and 62)
 - Consistency of chapters 2 to 6 together: `Ch06.consistent`, from `Model.finite_model`.
-  `Model.fallen_yogi_model` shows that someone can really fall from yoga and later be released.
+  `Model.fallen_yogi_model` shows that someone can really die fallen from yoga and later be released.
+  `Model.freed_in_this_life_model` shows someone who falls and recovers in the same life.
 - `Core.lean` and chapters 2 to 5 were not changed
 
-No theorem in chapters 6 or 7 uses these 3 premises yet: `bg_6_30`, `bg_6_31`, `bg_6_32`.
+No theorem in chapters 6 to 8 uses these 3 premises yet: `bg_6_30`, `bg_6_31`, `bg_6_32`.
 Chapter 7 put `bg_6_46` to use.
 
 The four bridges and decisions 28 to 38 are accepted by the project author.
@@ -332,7 +336,7 @@ The four bridges and decisions 28 to 38 are accepted by the project author.
 | `interp_bg_6_constant_renouncer_is_monk` | The constant renouncer of 5.3 is a monk in the sense of 6.1 | – |
 | `interp_bg_6_seeking_is_expecting` | Whoever seeks the result of an act has expectations | – |
 | `interp_bg_6_yoga_is_good` | The one who falls from yoga was engaged in good | – |
-| `interp_bg_6_highest_goal_releases` | The highest Goal is release | 8.21: the supreme Goal, from which they do not return |
+| `interp_bg_6_highest_goal_releases` | The highest Goal is release | Partly proved in chapter 8, from 8.21: at life's end or without a body (`Ch08.attaining_releases_at_lifes_end`). Still needed in the middle of a life (decision 50) |
 
 ### Flaws in the English of the data
 
@@ -389,9 +393,9 @@ The four bridges and decisions 28 to 38 are accepted by the project author.
 | 6.38 | – | – | `deplorable_end_is_not_ruin` | – | Data. Arjuna's question |
 | 6.39 | – | – | – | – | Data. Arjuna's question |
 | 6.40 | `bg_6_40` | `interp_bg_6_yoga_is_good` | `bg_6_40`<br>`deplorable_end_is_not_ruin` | `bg_2_62_anger`<br>`bg_2_63_memory`<br>`bg_2_63_understanding`<br>`bg_2_63_ruin`<br>`anger_ruins` | The general rule is the premise; the claim about the fallen yogi is derived. See decision 36 |
-| 6.41 | `bg_6_41` | – | `fallen_is_born_again`<br>`fallen_did_not_have_yoga` | `bg_2_51_unborn` | "Eternal years" cannot be endless, since a birth follows |
+| 6.41 | `bg_6_41` | – | `fallen_is_born_again`<br>`fallen_did_not_have_yoga`<br>`rebirth_from_any_fall_excludes_recovery` | `bg_2_51_unborn` | Applies at life's end. See decision 61. "Eternal years" cannot be endless, since a birth follows |
 | 6.42 | `bg_6_41` | – | `fallen_is_born_again` | – | One premise with 6.41. "More difficult to come by" not encoded |
-| 6.43 | `bg_6_43` | – | `fallen_is_freed_in_the_end` | – |  |
+| 6.43 | `bg_6_43` | – | `fallen_is_freed_in_the_end` | – | "There" is the new birth after dying fallen. See decision 62 |
 | 6.44 | – | – | – | – | Data. The seeker's transcending Vedic rituals is not encoded; compare 2.42–46 |
 | 6.45 | `bg_6_45` | `interp_bg_6_highest_goal_releases` | `fallen_is_freed_in_the_end` | – | See decision 37 |
 | 6.46 | `bg_6_46` | – | `bg_6_47_arjuna` | `bg_2_31`<br>`interp_arjuna_kshatriya`<br>`interp_bg_3_own_duty_obligatory` | "Those of knowledge" are not the men of Knowledge of 4.38 and 7.17; proved in chapter 7, see decision 41 |
@@ -469,6 +473,89 @@ No line is missing and no clause is garbled. Points where the wording matters:
 | 7.29 | `bg_7_29` | – | `bg_7_29` | `bg_6_45`<br>`interp_bg_6_highest_goal_releases` | Its bracketed sentences are the translator's commentary and are not used |
 | 7.30 | `bg_7_30` | – | `bg_7_30` | – | Compare 2.72 and 8.5 |
 
+## Chapter 8 totals
+
+- 18 textual premises (`Ch08.Textual`)
+- 1 interpretive bridge (`Ch08.Interp`)
+- 29 theorems in `Ch08.lean`
+- Consistency of chapters 2 to 8 together: `Ch08.consistent`, from `Model.finite_model`.
+  `Model.dark_course_model` shows that a practicing yogi can really go by the dark course, return, and
+  later be released. `Model.freed_in_this_life_model` shows someone who sinned and is freed in the same
+  body. `Model.no_return_alone_is_not_release` shows that 8.16 and 8.21 do not prove the two bridges.
+- `Core.lean` and chapters 3, 4, 5 and 7 were not changed. At the project author's decision, `bg_2_22`
+  (with `bg_2_13`) was corrected in chapter 2, and `bg_6_41` and `bg_6_43` in chapter 6. `Model.lean` changed too: bodies are now manifest
+  only in one of the two phases (the other is Brahma's night), the lost can also be at life's end and
+  are reborn only then, and `Practices` holds of whoever will be freed.
+
+No theorem uses `bg_8_20` yet.
+
+The bridge and decisions 50 to 60 are accepted by the project author.
+
+### Bridge
+
+| Bridge | Assumes | Possibly discharged by |
+|---|---|---|
+| `interp_bg_8_knowing_all_three` | Whoever knows Brahman, the individual Self and all about actions (7.29) is a knower of Brahman (8.24) | – (it only unpacks what chapter 7 bundled) |
+
+### Forward references
+
+| Premise | What is ours | Compare |
+|---|---|---|
+| `bg_8_19` | The exception for the released | 14.2: those who attain identity with Krishna "are not born even during creation" |
+
+### Flaws in the English of the data
+
+No whole line is missing. Six places differ from the Sanskrit:
+
+| Verse | In the data | Sanskrit | What was done |
+|---|---|---|---|
+| 8.16 | "no *return* after reaching Me" | *punar janma na vidyate*, "no *rebirth*", as in 8.15. The other translators have "rebirth" | `Returns` is defined as having a new birth ahead, so nothing is lost |
+| 8.19 | The beings dissolve "of its own accord" | *avaśaḥ*, "helplessly", nearly the opposite | Not encoded |
+| 8.25 | Scrambled: "returns, smoke, night, as also the dark fortnight …" | Smoke, night and the rest are the stations of the path | Encoded in the Sanskrit order (`bg_8_24_stations`) |
+| 8.11 | Those who enter the Goal "aspire for it" | It is those who practice celibacy who aspire for it | Not encoded |
+| 8.9 | "he attains the Supreme Person" | Supplied from 8.10; the two verses are one sentence | 8.9 kept as data |
+| 8.20 | "*distinct from* that Unmanifested" | *paraḥ*, "higher than", "beyond" | The two are kept apart; no ranking is encoded |
+
+**A gap in the comparison.** In `data/translation.json` the text given for Swami Adidevananda in this
+chapter is nearly word for word Swami Gambirananda's, in 26 of 28 verses. In the other chapters this
+happens once in all. So for chapter 8 he is no independent witness, and the data has no translation
+from Ramanuja's school. `data/` was not changed.
+
+## Chapter 8 verse by verse
+
+"Reused" lists earlier declarations that the row's theorems use directly.
+
+| Verse | Textual premise | Bridge | Theorem or definition | Reused from Ch 2–7 | Notes |
+|---|---|---|---|---|---|
+| 8.1 | – | – | `Topic` | – | Data. Arjuna's questions, about the terms of 7.29–30 |
+| 8.2 | – | – | `Topic` | – | Data. How Krishna is known at death is answered by 7.30 and 8.5 |
+| 8.3 | – | – | `bg_8_3_answers` | – | Data. "Action" is narrower than `Act`. See decision 59 |
+| 8.4 | – | – | `bg_8_3_answers` | – | Data. "I Myself am … within this body" may bear on one Self or many |
+| 8.5 | – | – | `bg_8_5`<br>`bg_8_5_if_straight` | `MindOnKrishna`<br>`AttainsKrishna`<br>`bg_2_22` | Derived from 8.6. See decision 52 |
+| 8.6 | `bg_8_6` | – | `ThinksOf`<br>`GoesTo`<br>`last_thought_is_not_the_last_word`<br>`attaining_an_entity_is_not_rebirth` | `bg_7_23_devotees` | See decisions 52 and 53 |
+| 8.7 | – | – | `bg_8_7` | `MindOnKrishna` | Derived from 8.5. "And fight": `Model.obedient_arjuna_model` |
+| 8.8 | `bg_8_8` | – | `bg_8_14` | `Practices`<br>`MindOnKrishna` | "Existing in the effulgent region" not encoded. See decision 57 |
+| 8.9 | – | – | `bg_8_9_titles` | – | Data. Description of the supreme Person |
+| 8.10 | – | – | `bg_8_5`<br>`bg_8_12_practice` | – | Derived: a case of 8.5. The practice is data |
+| 8.11 | – | – | `bg_8_11` | `bg_6_45` | Derived; no new premise. Freedom from attachment is not needed |
+| 8.12 | – | – | `bg_8_12_practice` | – | Data. Practice; one sentence with 8.13 in the Sanskrit |
+| 8.13 | `bg_8_13` | – | `bg_8_13` | `AtHighestGoal` | The disciplines of 8.12 are not made conditions |
+| 8.14 | `bg_8_14` | – | `bg_8_14` | `Disciplined`<br>`MindOnKrishna` | "Easily" not encoded |
+| 8.15 | `bg_8_16` | – | `attaining_releases_at_lifes_end` | – | Says the same as 8.16. "Abode of sorrows" not encoded |
+| 8.16 | `bg_8_16`<br>`bg_8_16_worlds` | – | `Returns`<br>`no_return_is_release`<br>`released_do_not_return`<br>`attaining_releases_at_lifes_end`<br>`desire_excludes_release`<br>`bg_8_16` | `bg_2_22`<br>`bg_2_51_unborn`<br>`InRighteousWorlds`<br>`WithGods` | See decisions 50 and 60 |
+| 8.17 | `bg_8_17` | – | – | – | Only that day and night alternate without end. Their length is not encoded |
+| 8.18 | `bg_8_18_emerge`<br>`bg_8_18_dissolve` | – | `bg_8_18`<br>`two_unmanifests` | `bg_7_6_origin` | See decision 56 |
+| 8.19 | `bg_8_19` | – | `no_return_is_release`<br>`dissolution_needs_an_exception` | – | See decision 50 |
+| 8.20 | `bg_8_20` | – | `dissolution_is_not_ceasing_to_be`<br>`bg_8_20_fits_every_self` | `nothing_ceases_to_be`<br>`something_is_manifest`<br>`bg_2_18_self`<br>`bg_2_20_eternal`<br>`bg_2_25_unmanifest` | See decision 56 |
+| 8.21 | `bg_8_21` | – | `attaining_releases_at_lifes_end`<br>`highest_goal_if_krishnas_abode` | `AtHighestGoal`<br>`bg_6_45` | "My supreme abode" not encoded. See decision 58 |
+| 8.22 | – | – | `bg_8_22`<br>`bg_8_22_one_self` | `bg_2_24_omnipresent`<br>`bg_7_7_strung`<br>`bg_7_23_devotees`<br>`SoleDevotion` | Derived; no new premise. Bears on decision 2 |
+| 8.23 | – | – | `Returns` | `NewBodyAt` | Definitional, with 8.26. "Time" read as the course taken |
+| 8.24 | `bg_8_24` | `interp_bg_8_knowing_all_three` | `bg_8_24`<br>`the_established_need_no_course`<br>`bg_8_24_stations` | `bg_2_72_end`<br>`in_brahman_is_released` | See decision 55 |
+| 8.25 | `bg_8_25` | – | `dark_course_yogi_does_not_have_yoga`<br>`dark_course_is_not_the_end` | `yogi_is_released`<br>`bg_6_45` | See decision 54 |
+| 8.26 | `bg_8_26_bright`<br>`bg_8_26_dark` | – | `bg_8_26` | – | "Eternal" not encoded |
+| 8.27 | `bg_8_27` | – | `bg_8_27`<br>`bg_8_27_therefore` | `bg_3_29`<br>`yogi_is_released` | See decision 54 |
+| 8.28 | `bg_8_28` | – | `bg_8_28` | `bg_3_39`<br>`bg_3_40` | "This" read as the two courses. Transcending the results of righteous deeds not encoded |
+
 ## Interpretive decisions
 
 1. **Two notions of existence.** `HasBeing` (2.16) and `ManifestAt` (2.14, 2.28) are separate.
@@ -476,7 +563,8 @@ No line is missing and no clause is garbled. Points where the wording matters:
 2. **One Self or many.** Not decided. `one_self_model` and `many_selves_model` show that the
    premises allow both.
 3. **Rebirth is restricted to the unreleased.** 2.22 and 2.27 state no exception, but 2.51
-   promises freedom from birth. `unrestricted_rebirth_contradicts_release` shows the clash.
+   promises freedom from birth. `unrestricted_rebirth_contradicts_release` shows the clash. Since
+   chapter 8 the rule also looks only to life's end (decision 51).
 4. **"One perishes" (2.63) is about the person,** never the Self, which 2.17 calls
    indestructible.
 5. **"Therefore fight" needs an is-to-ought step,** `interp_ought`. Accepted by the
@@ -583,8 +671,8 @@ From chapter 6. All are accepted by the project author.
     or is deluded could be a fallen yogi (`deplorable_end_is_not_ruin`).
     `interp_bg_6_yoga_is_good` supplies the step from "no one engaged in good" to him.
 37. **Striving succeeds in the end (6.45),** over however many births, for everyone who strives.
-    Through `interp_bg_6_highest_goal_releases` the highest Goal is release. When he falls, the
-    fallen yogi does not have yoga (`fallen_did_not_have_yoga`).
+    Through `interp_bg_6_highest_goal_releases` the highest Goal is release. Whoever dies
+    fallen from yoga does not have yoga then (`fallen_did_not_have_yoga`).
 38. **"Best of yogis" (6.32, 6.47) does not single out one kind of person,** since the two verses
     describe it differently.
 
@@ -625,6 +713,59 @@ From chapter 7. All are accepted by the project author.
     saying that people of virtuous deeds whose sin has ended for good do adore Krishna. So Knowledge
     brings devotion (`knowledge_brings_devotion`).
 
+From chapter 8. All are accepted by the project author. Decisions 50 to 52 are as they stand after
+2.22 was corrected.
+
+50. **"No return" is release at life's end, or without a body, but not in the middle of a life**
+    (`no_return_is_release`). 8.16 and 8.21 speak of rebirth only. At life's end 2.22 closes the gap;
+    for someone without a body it is 8.19, read as: *the unreleased* come to life again. That verse
+    states no exception; we except the released, as in 2.22 (decision 3), because some exception is
+    forced (`dissolution_needs_an_exception`). In the middle of a life someone may have no further
+    birth ahead and still not be free yet, so the bridges of chapters 4 and 6 stay
+    (`Model.no_return_alone_is_not_release`).
+51. **Rebirth (2.22) is decided at life's end.** The first encoding gave another body to whoever was
+    unreleased at *any* moment, so nobody who had ever desired or sinned in this life could be freed in
+    it (`Ch02.rebirth_from_any_moment_excludes_freedom_in_this_life`). The text does not say so. The
+    project author judged the encoding flawed and had it corrected. Now one can be freed in the same
+    life (`Model.freed_in_this_life_model`).
+52. **The last thought decides where one goes next, not where one ends.** "Attains" is "then or later", as
+    everywhere, so 8.5–6 and 7.23 agree (`last_thought_is_not_the_last_word`). The stronger reading,
+    straight to Krishna with no birth in between, was not adopted. The original reason was that, with
+    the old 2.22, it would have excluded everyone who had sinned in that life. That reason is gone
+    (`bg_8_5_if_straight`), so the stronger reading can be reconsidered.
+53. **Attaining the entity one thinks of (8.6) need not be a birth.** Otherwise someone released while
+    living could not die thinking of anything but Krishna (`attaining_an_entity_is_not_rebirth`).
+54. **The "yogi" of 8.25, 8.27 and 8.28 is one who practices, not one who has yoga.** Whoever has yoga is
+    released and could not return (`dark_course_yogi_does_not_have_yoga`), and 8.27 would say nothing
+    new of him (`bg_8_27`).
+55. **8.24 does not say that everyone needs the bright course.** One established in Brahman is released
+    already and is one with Brahman at life's end without it (`the_established_need_no_course`). Hence
+    `KnowsBrahman` is not identified with `InBrahman`, although 5.20 calls the latter a knower of
+    Brahman.
+56. **There are two Unmanifests,** the source of things (8.18) and the supreme Goal (8.20–21). If merging
+    into the first were reaching the second, the next night would release everyone
+    (`two_unmanifests`). "Destroyed" means no longer manifest (`dissolution_is_not_ceasing_to_be`).
+    Which Reality the second one is stays open: its marks fit every Self (`bg_8_20_fits_every_self`).
+57. **"The supreme Person" (8.8, 8.10, 8.22) is Krishna.** Arjuna calls him so in 8.1.
+58. **The supreme Goal and attaining Krishna are not linked,** although 8.21 calls the Goal "My supreme
+    abode". `highest_goal_if_krishnas_abode` shows what the link would give. `TakesRefuge` and
+    `AbidesInKrishna` do not occur in this chapter and are not linked either.
+59. **`KnowsBrahmanAndAction` is split only as far as 8.24 needs,** through
+    `interp_bg_8_knowing_all_three`. `KnowsInAllPlanes` is not split. The definitions of 8.3–4 are data.
+60. **"All the worlds are subject to return" (8.16)** is read as: being in one does not secure one against
+    return. It does not say that everyone in Brahma's world returns.
+61. **The fallen yogi is reborn if he is still fallen at life's end (6.41).** The first encoding gave a new
+    birth to whoever fell at *any* moment, so nobody who once fell could recover in the same life
+    (`Ch06.rebirth_from_any_fall_excludes_recovery`). The project author had it corrected, like 2.22
+    (decision 51). Now one can fall, recover and be freed in one life
+    (`Model.freed_in_this_life_model`). The price: `fallen_did_not_have_yoga` and
+    `fallen_is_freed_in_the_end` now speak of life's end only. 6.40, no deplorable end, still holds for
+    a fall at any moment.
+62. **"There" in 6.43 is the new birth after dying fallen.** The first encoding said only "born into such
+    a family", so someone already born into one would have regained wisdom and been striving at the very
+    moment of falling. It now asks that he died fallen and has a new body, as "the previous body"
+    implies. The project author had it corrected. No theorem lost anything.
+
 ## Where the schools differ
 
 Notes only: nothing here is a premise, and no theorem depends on it. A row is added only when one
@@ -634,13 +775,15 @@ commentaries. Check them against the commentaries before relying on them.
 
 | Question | Verses | Advaita (Shankara) | Vishishtadvaita (Ramanuja) | Dvaita (Madhva) | Our encoding |
 |---|---|---|---|---|---|
-| Is there one Self or many? | 2.12, 4.35, 5.7, 6.29–32, 7.5, 7.18–19; later 13.3, 13.17, 15.7, 18.20–21 | One; plurality is only apparent | Many and real, alike in nature, belonging to God | Many and real, distinct from God and from one another | Open until chapter 13 (decisions 2, 26, 34 and 40). `one_self_model` and `many_selves_model` show that the premises so far fit either answer |
+| Is there one Self or many? | 2.12, 4.35, 5.7, 6.29–32, 7.5, 7.18–19, 8.20–22; later 13.3, 13.17, 15.7, 18.20–21 | One; plurality is only apparent | Many and real, alike in nature, belonging to God | Many and real, distinct from God and from one another | Open until chapter 13 (decisions 2, 26, 34 and 40). `one_self_model` and `many_selves_model` show that the premises so far fit either answer |
 | Is release possible while still living? | 2.51, 2.72, 5.19–20, 5.26, 6.1, 7.17 | Yes | Generally no; only after death | God may be seen directly while living; full release comes after death | Yes (decisions 27 and 41; by 7.17 the man of Knowledge is released at once). **This is not neutral:** it leans toward Advaita |
 | Is one who does his duty without depending on the result literally a renouncer? | 6.1–2; compare 5.2–3 and 18.11 | No; he is called one in praise. Formal renunciation goes with the path of knowledge | Yes; knowledge is contained in his action. (Adidevananda's 6.2 in `data/translation.json` adds "Jnana Yoga" and "Karma Yoga") | Yes, broadly: renunciation is giving up desire | Yes (decision 29). **This is not neutral:** it leans away from Advaita |
 | What is the "inaction" of 6.3? | 6.3; compare 3.5, 4.18 and 18.11 | Withdrawal from all works | Tranquility; works continue until the vision of the self is won | Not looked into | Not performing nothing, given 3.5 (decision 30). **This is not neutral:** it does not fit the Advaita reading if withdrawal is taken literally |
 | In what sense is the man of Knowledge "the Self itself"? | 7.18; compare 7.17 and 7.19 | Literally: he is not different from God | God holds him to be as his own self, his support | As dear as his own self; the difference stays real | Krishna *regards* him so (decision 40). It says less than Advaita would, and excludes no reading. The translation, "the Self itself", leans toward Advaita |
 | Does adoring God suffice for release, or is Knowledge needed in between? | 7.16–19, 7.23; later 12.6–7, 18.55 | Devotion leads to release by way of Knowledge | Devotion, or taking refuge, is itself the means | Devotion, by God's grace | Every devotee is released, then or later (decision 39). Through what is not said, so it fits all three |
 | What mistake does 7.24 describe? | 7.24–25; compare 4.6–9, 9.11 | Taking the formless supreme for one who has just become manifest | Taking the Lord, who descended by his own will, for an ordinary man born of karma | Not looked into | His forms appear, his Self never does (decision 48). **This is not fully neutral:** by 2.28, as encoded, those forms come and go like bodies, which does not suit schools that hold his form to be eternal |
+| Which Reality is the second Unmanifest, "My supreme abode"? | 8.20–21; compare 12.3, 15.6, 15.16–18 | Brahman, which is Krishna's own true nature | The individual self freed from matter; God is spoken of separately in 8.22 | Not looked into | Open (decisions 56 and 58). Reaching it is release, and it is not linked to attaining Krishna |
+| Does everyone who is released go by the bright course? | 8.24, 8.26; compare 2.72, 5.19–20, 5.26 | No. It is for worshippers of the qualified Brahman, who are freed by stages; one with full Knowledge goes nowhere | Yes, it is the path of the released | Broadly yes | Not required (decision 55). **This is not neutral:** by 2.72 and 5.20 as encoded the established are released without it, which leans toward Advaita |
 
 The translation is itself not neutral: Swami Gambirananda follows Shankara, and his wording leans
 that way, for example in 5.7 and 7.18. The two models vary only the number of Selves; they do not represent

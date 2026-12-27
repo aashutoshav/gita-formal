@@ -64,13 +64,18 @@ class Textual : Prop where
   bg_2_17 : ∀ a, Omnipresent a → Indestructible (.atman a)
   /-- 2.19: this One does not kill. (That It is not killed is proved, `bg_2_19`.) -/
   bg_2_19_not_killer : ∀ a x t, ¬ Destroys (.atman a) x t
-  /-- 2.22 (with 2.13 and 2.27, "the rebirth of the dead is certain"): rejecting a body, the
+  /-- 2.22 (with 2.13 and 2.27, "the rebirth of the dead is certain"): rejecting a worn-out body, the
   embodied one takes up another, new one.
 
   **Interpretive restriction.** The verse has no exception for the released. We add
   `¬ Released p t`, because without it the verse contradicts 2.51; see
-  `unrestricted_rebirth_contradicts_release`. -/
-  bg_2_22 : ∀ p b t, Wears p b t → ¬ Released p t →
+  `unrestricted_rebirth_contradicts_release`.
+
+  **When it applies.** "Worn-out" and "the dead" are read as life's end, `AtLifesEnd`. An earlier
+  version applied to anyone unreleased at *any* moment of a life, and so ruled out being freed
+  within that life; see `rebirth_from_any_moment_excludes_freedom_in_this_life`. Corrected at the
+  project author's decision. -/
+  bg_2_22 : ∀ p b t, AtLifesEnd p t → Wears p b t → ¬ Released p t →
     ∃ t' b', t ≼ t' ∧ ¬ Wears p b t' ∧ Wears p b' t' ∧ ¬ Wears p b' t
   /-- 2.23: weapons, fire, water and air do not affect It. -/
   bg_2_23 : ∀ i a, ¬ Affects i (.atman a)
@@ -342,6 +347,21 @@ theorem unrestricted_rebirth_contradicts_release
   obtain ⟨t', b', le, _, w', n⟩ := unrestricted p b t w
   exact n (bg_2_51_unborn p t r t' b' le w')
 
+/-- Why 2.22 speaks of life's end. Suppose instead that whoever is unreleased at *any* moment gets
+another body. Then, if time is linear, someone unreleased is never freed within the same life: a new
+birth comes first. The text does not say so, and 4.36 and 5.23 suggest otherwise. Uses
+`bg_2_51_unborn`. -/
+theorem rebirth_from_any_moment_excludes_freedom_in_this_life
+    (any_moment : ∀ p b t, Wears p b t → ¬ Released p t →
+      ∃ t' b', t ≼ t' ∧ ¬ Wears p b t' ∧ Wears p b' t' ∧ ¬ Wears p b' t)
+    (linear : ∀ a b : Time, a ≼ b ∨ b ≼ a) (p : Person) (b : Body) (t u : Time)
+    (w : Wears p b t) (n : ¬ Released p t) (l : t ≼ u) (r : Released p u) :
+    ∃ v b', t ≼ v ∧ v ≼ u ∧ Wears p b' v ∧ ¬ Wears p b' t := by
+  obtain ⟨t', b', l', _, w', n'⟩ := any_moment p b t w n
+  rcases linear t' u with h | h
+  · exact ⟨t', b', l', h, w', n'⟩
+  · exact ⟨u, b', l, Sorts.le_refl u, bg_2_51_unborn p u r t' b' h w', n'⟩
+
 variable [Interp]
 
 /-- 2.20, 2.24: the Self is eternal. Bridge: `interp_2_12_generalizes`. -/
@@ -359,13 +379,14 @@ theorem bg_2_20 (a : Atman) :
     ¬ ComesToBe (.atman a) ∧ ¬ CeasesToBe (.atman a) ∧ Eternal (.atman a) :=
   ⟨nothing_comes_to_be _, nothing_ceases_to_be _, bg_2_20_eternal a⟩
 
-/-- 2.13: the embodied one passes to another body, and the Self has being on both sides of
+/-- 2.13: at life's end the embodied one, unless released, passes to another body, and the Self has being on both sides of
 the change. The verse's comparison with boyhood, youth and old age is an illustration and is
 not encoded. Bridge: `interp_2_12_generalizes`. -/
-theorem bg_2_13 (p : Person) (b : Body) (t : Time) (w : Wears p b t) (r : ¬ Released p t) :
+theorem bg_2_13 (p : Person) (b : Body) (t : Time) (e : AtLifesEnd p t) (w : Wears p b t)
+    (r : ¬ Released p t) :
     ∃ t' b', t ≼ t' ∧ b' ≠ b ∧ Wears p b' t' ∧
       HasBeing (.atman (selfOf p)) t ∧ HasBeing (.atman (selfOf p)) t' := by
-  obtain ⟨t', b', le, _, w', n⟩ := bg_2_22 p b t w r
+  obtain ⟨t', b', le, _, w', n⟩ := bg_2_22 p b t e w r
   exact ⟨t', b', le, fun e => n (e ▸ w), w', bg_2_20_eternal _ t, bg_2_20_eternal _ t'⟩
 
 /-- 2.16 and the grief bridge together imply more than the text says: *nothing whatever* is a

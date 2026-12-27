@@ -21,7 +21,7 @@ both sides at the same time. "Attains", "comes to" and "achieves" are read as "t
 **"Yogi" has two uses here.** One who *has* yoga is *yukta*, `Disciplined`, as in 2.66, 4.18 and
 5.23. One who is still working at it `Practices` (6.10–15) or `Strives` (6.36, 6.43, 6.45). They
 must differ: whoever has yoga is released (`yogi_is_released`), while the one who falls from yoga
-is born again (6.41).
+is born again if he dies so (6.41).
 
 **Flaws in the source.**
 
@@ -284,15 +284,23 @@ class Textual : Prop where
   bg_6_40 : ∀ p t, EngagedInGood p t → ∀ t', t ≼ t' → ¬ DeplorableEnd p t'
   /-- 6.41–42: the one fallen from yoga is born in the house of the pious and prosperous, after
   residing in the worlds of the righteous, or else in a family of wise yogis. Birth is in a new
-  body (6.43, "the previous body"). "Eternal years" cannot be endless, since a birth follows. -/
-  bg_6_41 : ∀ p t, FallenFromYoga p t →
+  body (6.43, "the previous body"). "Eternal years" cannot be endless, since a birth follows.
+
+  **When it applies.** To one who is fallen at life's end (`AtLifesEnd`), like 2.22: 6.37 asks about
+  the one who has *failed* to achieve perfection, and the answer describes what follows death. An
+  earlier version applied to a fall at *any* moment, and so ruled out recovering within the same
+  life; see `rebirth_from_any_fall_excludes_recovery`. Corrected at the project author's decision. -/
+  bg_6_41 : ∀ p t, AtLifesEnd p t → FallenFromYoga p t →
     (∃ u t', t ≼ u ∧ u ≼ t' ∧ InRighteousWorlds p u ∧ BornInto p .piousAndProsperous t' ∧
       NewBodyAt p t t') ∨
     ∃ t', t ≼ t' ∧ BornInto p .wiseYogis t' ∧ NewBodyAt p t t'
   /-- 6.43: there he regains the wisdom acquired in the previous body, and strives for
-  perfection. -/
-  bg_6_43 : ∀ p t f t', FallenFromYoga p t → t ≼ t' → BornInto p f t' →
-    RegainsWisdom p t' ∧ Strives p t'
+  perfection. "There" is the birth of 6.41–42: `t` is the end of the life in which he fell, and at
+  `t'` he has a new body. An earlier version left both out, so that someone already born into such a
+  family would have been striving at the very moment of falling. Corrected at the project author's
+  decision. -/
+  bg_6_43 : ∀ p t f t', AtLifesEnd p t → FallenFromYoga p t → t ≼ t' → BornInto p f t' →
+    NewBodyAt p t t' → RegainsWisdom p t' ∧ Strives p t'
   /-- 6.45: the assiduous yogi, purified from sin and perfected through many births, achieves the
   highest Goal. Read as: whoever strives comes to it in the end, however many births it takes.
 
@@ -576,34 +584,48 @@ theorem deplorable_end_is_not_ruin [Ch02.Textual]
     obtain ⟨t₃, l₃, r⟩ := bg_2_63_ruin p t₂ u
     exact misreading p t f t₃ (Sorts.le_trans l₁ (Sorts.le_trans l₂ l₃)) r
 
-/-- 6.41–42 in short: the fallen yogi is born, then or later, into a good family, in a new body. -/
-theorem fallen_is_born_again [Textual] (p : Person) (t : Time) (f : FallenFromYoga p t) :
+/-- 6.41–42 in short: whoever dies fallen from yoga is born, then or later, into a good family, in a new body. -/
+theorem fallen_is_born_again [Textual] (p : Person) (t : Time) (e : AtLifesEnd p t)
+    (f : FallenFromYoga p t) :
     ∃ t' h, t ≼ t' ∧ BornInto p h t' ∧ NewBodyAt p t t' :=
-  (bg_6_41 p t f).elim
+  (bg_6_41 p t e f).elim
     (fun ⟨_, t', l, l', _, b, n⟩ => ⟨t', _, Sorts.le_trans l l', b, n⟩)
     (fun ⟨t', l, b, n⟩ => ⟨t', _, l, b, n⟩)
 
-/-- 6.41 with 2.51: when he falls, the fallen yogi does not have yoga and is not released, since
-the released take no new body. So he falls on the way to yoga and not out of it. This speaks of the
-moment of falling and not of earlier times. Uses `bg_2_51_unborn`.
+/-- Why 6.41 speaks of life's end. Suppose instead that a fall at *any* moment leads to a new birth.
+Then, if time is linear, nobody who once falls from yoga can recover and be freed within the same
+life. The text does not say so. Uses `bg_2_51_unborn`. -/
+theorem rebirth_from_any_fall_excludes_recovery [Ch02.Textual]
+    (any_moment : ∀ p t, FallenFromYoga p t → ∃ t', t ≼ t' ∧ NewBodyAt p t t')
+    (linear : ∀ a b : Time, a ≼ b ∨ b ≼ a) (p : Person) (t u : Time)
+    (f : FallenFromYoga p t) (l : t ≼ u) (r : Released p u) :
+    ∃ v, t ≼ v ∧ v ≼ u ∧ NewBodyAt p t v := by
+  obtain ⟨t', l', b, w, n⟩ := any_moment p t f
+  rcases linear t' u with h | h
+  · exact ⟨t', l', h, b, w, n⟩
+  · exact ⟨u, l, Sorts.le_refl u, b, bg_2_51_unborn p u r t' b h w, n⟩
+
+/-- 6.41 with 2.51: whoever dies fallen from yoga does not have yoga then and is not released, since
+the released take no new body. So he fell on the way to yoga and did not have it at the end. This
+speaks of life's end only and not of earlier times. Uses `bg_2_51_unborn`.
 Bridges: those of `yogi_is_released`. -/
 theorem fallen_did_not_have_yoga [Ch02.Textual] [Ch02.Interp] [Textual] [Interp] (p : Person)
-    (t : Time) (f : FallenFromYoga p t) : ¬ Released p t ∧ ¬ Disciplined p t :=
+    (t : Time) (e : AtLifesEnd p t) (f : FallenFromYoga p t) : ¬ Released p t ∧ ¬ Disciplined p t :=
   have n : ¬ Released p t := fun r =>
-    let ⟨t', _, l, _, b, w, w'⟩ := fallen_is_born_again p t f
+    let ⟨t', _, l, _, b, w, w'⟩ := fallen_is_born_again p t e f
     w' (bg_2_51_unborn p t r t' b l w)
   ⟨n, fun d => n (yogi_is_released p t d).2.2.2.1⟩
 
-/-- 6.40–45, the whole answer to 6.37: the one who falls from yoga meets no deplorable end, is born
+/-- 6.40–45, the whole answer to 6.37: whoever dies fallen from yoga meets no deplorable end, is born
 again with his wisdom restored, strives, and in the end is released. This also makes good 2.40's
 "no effort is wasted", which chapter 2 kept as data.
 Bridges: `interp_bg_6_yoga_is_good`, `interp_bg_6_highest_goal_releases`. -/
-theorem fallen_is_freed_in_the_end [Textual] [Interp] (p : Person) (t : Time)
+theorem fallen_is_freed_in_the_end [Textual] [Interp] (p : Person) (t : Time) (e : AtLifesEnd p t)
     (f : FallenFromYoga p t) : (∀ t', t ≼ t' → ¬ DeplorableEnd p t') ∧
       ∃ t', t ≼ t' ∧ NewBodyAt p t t' ∧ RegainsWisdom p t' ∧ Strives p t' ∧
         ∃ u, t' ≼ u ∧ ¬ IncursSin p u ∧ Released p u :=
-  let ⟨t', h, l, b, n⟩ := fallen_is_born_again p t f
-  have ⟨w, s⟩ := bg_6_43 p t h t' f l b
+  let ⟨t', h, l, b, n⟩ := fallen_is_born_again p t e f
+  have ⟨w, s⟩ := bg_6_43 p t h t' e f l b n
   let ⟨u, lu, i, g⟩ := bg_6_45 p t' s
   ⟨bg_6_40 p t f, t', l, n, w, s, u, lu, i, interp_bg_6_highest_goal_releases p u g⟩
 

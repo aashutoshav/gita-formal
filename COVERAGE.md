@@ -13,7 +13,8 @@ Source: Swami Gambirananda's translation in `data/gita.json`.
 | 8 | 28 | 22 | 6 | Complete |
 | 9 | 34 | 29 | 5 | Complete |
 | 10 | 42 | 17 | 25 | Complete |
-| 1, 11–18 | 334 | 0 | 0 | Not started |
+| 11 | 55 | 19 | 36 | Complete |
+| 1, 12–18 | 279 | 0 | 0 | Not started |
 
 "Formalized" means at least one premise, definition or theorem encodes the verse. It does not
 mean that every phrase is encoded; the Notes column says what was left out.
@@ -24,13 +25,13 @@ mean that every phrase is encoded; the Notes column says what was left out.
 - 12 interpretive bridges (`Ch02.Interp`)
 - 47 theorems in `Ch02.lean`
 - `bg_2_22` was corrected while working on chapter 8 (decision 51)
-- Consistency: `Ch02.consistent`; jointly with chapters 3 to 10, `Ch10.consistent`
+- Consistency: `Ch02.consistent`; jointly with chapters 3 to 11, `Ch11.consistent`
 
 The premises are fields of the classes `Textual` and `Interp`, not Lean `axiom`s. That is what
 makes consistency provable inside Lean. `#print axioms` on any theorem shows at most Lean's
 own `propext`, `Classical.choice` and `Quot.sound`.
 
-No theorem in chapters 2 to 10 uses these 2 premises yet: `bg_2_23`, `bg_2_34`.
+No theorem in chapters 2 to 11 uses these 2 premises yet: `bg_2_23`, `bg_2_34`.
 Chapter 3 put five more to use that chapter 2 had left idle: `bg_2_49`, `bg_2_55`, `bg_2_57`,
 `bg_2_59_vision` and `bg_2_61`. Chapter 4 did the same for `bg_2_56`,
 and chapter 6 for `bg_2_15`, `bg_2_25_unmanifest` and `bg_2_52`.
@@ -120,7 +121,7 @@ and chapter 6 for `bg_2_15`, `bg_2_25_unmanifest` and `bg_2_52`.
 - Consistency of chapters 2 and 3 together: `Ch03.consistent`, from `Model.finite_model`
 - `Core.lean` and `Ch02.lean` were not changed
 
-No theorem in chapters 3 to 10 uses these 2 premises yet: `bg_3_7`, `bg_3_32`.
+No theorem in chapters 3 to 11 uses these 2 premises yet: `bg_3_7`, `bg_3_32`.
 Chapter 5 put `bg_3_5_gunas` and `bg_3_31` to use, and chapter 6 `bg_3_4`.
 
 ### Forward references
@@ -192,7 +193,7 @@ Bridges that a later chapter may turn into a derived result. The cited verses we
 - Consistency of chapters 2 to 4 together: `Ch04.consistent`, from `Model.finite_model`
 - `Core.lean`, `Ch02.lean` and `Ch03.lean` were not changed
 
-No theorem in chapters 4 to 10 uses these 7 premises yet: `bg_4_5_krishna`, `bg_4_5_arjuna`, `bg_4_7`, `bg_4_9_attains`, `bg_4_14_knower`, `bg_4_23`, `bg_4_35_sees`.
+No theorem in chapters 4 to 11 uses these 7 premises yet: `bg_4_5_krishna`, `bg_4_5_arjuna`, `bg_4_7`, `bg_4_9_attains`, `bg_4_14_knower`, `bg_4_23`, `bg_4_35_sees`.
 Chapter 7 put `bg_4_3` to use.
 
 ### Forward references
@@ -262,7 +263,7 @@ project author.
 - Consistency of chapters 2 to 5 together: `Ch05.consistent`, from `Model.finite_model`
 - `Core.lean` and chapters 2 to 4 were not changed
 
-No theorem in chapters 5 to 10 uses these 2 premises yet: `bg_5_4_fools`, `bg_5_12_peace`.
+No theorem in chapters 5 to 11 uses these 2 premises yet: `bg_5_4_fools`, `bg_5_12_peace`.
 Chapter 6 put `bg_5_21_self` to use.
 
 **A gap in the source, found while working on chapter 6.** The English of 5.3 in `data/gita.json`
@@ -326,7 +327,7 @@ chapter 6 and kept apart from its monk (decision 28). Still to compare: 18.2 (re
   `Model.freed_in_this_life_model` shows someone who falls and recovers in the same life.
 - `Core.lean` and chapters 2 to 5 were not changed
 
-No theorem in chapters 6 to 10 uses these 3 premises yet: `bg_6_30`, `bg_6_31`, `bg_6_32`.
+No theorem in chapters 6 to 11 uses these 3 premises yet: `bg_6_30`, `bg_6_31`, `bg_6_32`.
 Chapter 7 put `bg_6_46` to use.
 
 The four bridges and decisions 28 to 38 are accepted by the project author.
@@ -415,7 +416,7 @@ The four bridges and decisions 28 to 38 are accepted by the project author.
   be released at some time (`arjuna_will_be_released`), so the models in which he is lost forever
   were replaced.
 
-No theorem in chapters 7 to 10 uses these 4 premises yet: `bg_7_5`, `bg_7_7_highest`, `bg_7_24`, `bg_7_25`.
+No theorem in chapters 7 to 11 uses these 3 premises yet: `bg_7_5`, `bg_7_24`, `bg_7_25`.
 Chapter 9 put `bg_7_6_source`, `bg_7_17_dear` and `bg_7_23_gods` to use.
 
 Both bridges and decisions 39 to 49 are accepted by the project author.
@@ -489,7 +490,7 @@ No line is missing and no clause is garbled. Points where the wording matters:
   only in one of the two phases (the other is Brahma's night), the lost can also be at life's end and
   are reborn only then, and `Practices` holds of whoever will be freed.
 
-No theorem in chapters 8 to 10 uses `bg_8_20` yet.
+No theorem in chapters 8 to 11 uses `bg_8_20` yet.
 
 The bridge and decisions 50 to 60 are accepted by the project author.
 
@@ -569,7 +570,7 @@ from Ramanuja's school. `data/` was not changed.
 - `Core.lean` and chapters 2 to 8 were not changed. In `Model.lean`, `AbidesInKrishna` now holds of whoever
   will be freed, since 9.29 says it of every devotee.
 
-No theorem in chapters 9 and 10 uses these 3 premises yet: `bg_9_21`, `bg_9_22`, `bg_9_31_devotee`.
+No theorem in chapters 9 to 11 uses these 3 premises yet: `bg_9_21`, `bg_9_22`, `bg_9_31_devotee`.
 Chapter 10 put `bg_9_29_impartial` to use.
 
 Decisions 63 to 73 are accepted by the project author.
@@ -718,6 +719,105 @@ chapter 8.
 | 10.40 | – | – | – | Data. "No limit": see decision 85 |
 | 10.41 | `bg_10_41` | `bg_10_41` | – | See decision 83 |
 | 10.42 | `bg_10_42` | `a_part_is_not_a_piece_of_the_self`<br>`bg_10_42` | `bg_2_24_omnipresent`<br>`something_is_manifest`<br>`bg_9_4`<br>`bg_9_5_sustain` | "In a special way" not encoded. See decision 83 |
+
+## Chapter 11 totals
+
+- 8 textual premises (`Ch11.Textual`)
+- No interpretive bridge
+- 24 theorems in `Ch11.lean`
+- Consistency of chapters 2 to 11 together: `Ch11.consistent`, from `Model.finite_model`.
+  `Model.vision_model` shows that 11.24, 11.32–34 and 11.54 can really happen together.
+- `Core.lean` and chapters 2 to 10 were not changed. In `Model.lean`, a warrior other than Arjuna now falls in the
+  battle, and Arjuna is destined to be freed from the earlier moment on, not only from `now`.
+
+Every premise of this chapter is used by some theorem. It also put `bg_7_7_highest` to use, which chapter 7 had
+left idle.
+
+Decisions 86 to 98 are accepted by the project author.
+
+### Flaws in the English of the data
+
+| Verse | In the data | Sanskrit | What was done |
+|---|---|---|---|
+| 11.30 | "flaming mouths that fill the entire world with heat" | Two clauses: he devours all with flaming mouths; *bhāsas tavogrāḥ pratapanti*, "Your fierce rays scorch" the world, filling it with brilliance. "O Vishnu" is missing too | Followed in the paraphrase |
+| 11.43 | "to You, the Teacher, are they worthy of worship" | *tvam asya pūjyaś ca gurur garīyān*, "You are worthy of its worship and its greatest teacher" | "The greatest Teacher" in the titles |
+| 11.48 | "who has not received My grace" | Not there, nor in any other translator | Not used |
+| 11.40 | "in the East" | *purastāt*, "in front"; all the others have it | Data only |
+| 11.41 | Not a complete sentence | It is completed by 11.42 | Data only |
+
+`data/gita.json` also has nearly all of the transliteration of 11.19 missing, and that of 11.27 repeated in 11.26. The
+Devanagari in `data/verse.json` is complete.
+
+Not flaws, but the wording matters:
+
+| Verse | In the data | Remark |
+|---|---|---|
+| 11.4 | "Your eternal Self" | *ātmānam avyayam*, also "Yourself, the undecaying". Decision 93 |
+| 11.32 | "will cease to exist" | *na bhaviṣyanti*, the verb that 2.12 denies of "us all". Decision 87 |
+| 11.38 | "the supreme Abode" | *paraṁ dhāma*, as in 8.21 and 10.12. Decision 97 |
+| 11.47 | "the power of My own Yoga" | *ātma-yogāt*. Others: "My own free will", "your concentration on the Self" |
+
+## Chapter 11 verse by verse
+
+"Reused" lists earlier declarations that the row's theorems use directly.
+
+| Verse | Textual premise | Theorem or definition | Reused from Ch 2–10 | Notes |
+|---|---|---|---|---|
+| 11.1 | – | `bg_11_1_if_all_delusion` | `bg_3_39`<br>`bg_3_40`<br>`no_desire_no_sin` | Data, except that the theorem shows what "all delusion" would mean. Compare 18.73. See decision 92 |
+| 11.2 | – | – | – | Data. Repeats 7.6 and 10.7 |
+| 11.3 | – | – | – | Data. Arjuna's request |
+| 11.4 | – | `showing_himself_is_not_manifesting_the_self` | `bg_2_25_unmanifest` | The request itself is data. See decision 93 |
+| 11.5 | – | – | – | Data |
+| 11.6 | – | `bg_11_22_hosts` | – | Data |
+| 11.7 | – | `bg_11_13` | `bg_7_7_strung`<br>`bg_9_4` | Derived, with 11.13 |
+| 11.8 | `bg_11_8` | `bg_11_8`<br>`HasDivineEye` | – | That Krishna grants the eye is in the docstring only |
+| 11.9 | – | – | – | Data. Narrative frame |
+| 11.10 | – | `bg_11_10_form` | – | Data |
+| 11.11 | – | `bg_11_10_form` | – | Data |
+| 11.12 | – | `bg_11_10_form` | – | Data. Simile |
+| 11.13 | – | `bg_11_13` | `bg_7_7_strung`<br>`bg_9_4` | Derived. "In the body" is read as being in him |
+| 11.14 | – | – | – | Data. Narrative frame |
+| 11.15 | – | `bg_11_22_hosts` | – | Data |
+| 11.16 | – | `bg_11_10_form` | – | Data |
+| 11.17 | – | `bg_11_10_form` | – | Data |
+| 11.18 | – | `bg_11_38`<br>`bg_11_18_titles` | `bg_2_12` | Derived for "eternal"; the other titles are data |
+| 11.19 | – | `bg_11_10_form` | – | Data |
+| 11.20 | – | `bg_11_38` | `bg_2_24_omnipresent` | Derived for the pervading. That the three worlds tremble is data: see decision 94 |
+| 11.21 | – | `bg_11_22_hosts` | – | Data |
+| 11.22 | – | `bg_11_22_hosts`<br>`if_all_creatures_saw_the_form` | `devotee_is_released` | Data. See decision 94 |
+| 11.23 | – | `bg_11_10_form` | – | Data. Its "so am I" belongs to `bg_11_24` |
+| 11.24 | `bg_11_24` | `bg_11_24` | `Peaceful`<br>`bg_2_71`<br>`bg_2_66_happiness` | An event, used as a premise. See decision 92 |
+| 11.25 | – | – | – | Data. Repeats 11.24 |
+| 11.26 | – | `bg_11_26_warriors` | – | Data |
+| 11.27 | – | – | – | Data |
+| 11.28 | – | – | – | Data. Simile |
+| 11.29 | – | – | – | Data. Simile |
+| 11.30 | – | – | – | Data. Second half restored from the Sanskrit in the paraphrase |
+| 11.31 | – | – | – | Data. Arjuna's question |
+| 11.32 | `bg_11_32` | `ceasing_to_exist_is_not_of_the_self`<br>`settled_death_leaves_the_duty` | `Ch02.bg_2_20_eternal`<br>`bg_2_33_sin`<br>`Ch02.bg_2_37_therefore_fight` | "I am Time" is not encoded; compare 10.30 and 10.33. See decisions 86 and 87 |
+| 11.33 | – | `bg_11_33`<br>`bg_11_33_instrument`<br>`already_killed_is_not_yet_dead`<br>`killed_by_me_is_not_by_his_self` | `bg_2_37_wins`<br>`bg_4_20`<br>`bg_2_19_not_killer` | Derived from 11.34. See decisions 86, 87 and 89 |
+| 11.34 | `bg_11_34_slain`<br>`bg_11_34_conquers` | `bg_11_33`<br>`two_outcomes_from_11_34` | – | See decision 88 |
+| 11.35 | – | – | – | Data. Narrative frame |
+| 11.36 | – | – | – | Data |
+| 11.37 | – | `bg_11_18_titles` | – | Data. "Being and non-being" as in 9.19 |
+| 11.38 | – | `bg_11_38`<br>`bg_11_18_titles` | `bg_2_24_omnipresent`<br>`bg_7_6_origin`<br>`bg_7_7_strung` | Derived for the pervading and the refuge. "Supreme Abode": see decision 97 |
+| 11.39 | – | `bg_11_18_titles` | – | Data |
+| 11.40 | – | `bg_11_40`<br>`bg_11_40_one_self` | `bg_2_24_omnipresent`<br>`bg_2_25_unmanifest`<br>`something_is_manifest` | **"Thus You are all" is left out.** See decision 96 |
+| 11.41 | – | – | – | Data. Half of a sentence |
+| 11.42 | – | – | – | Data. The other half |
+| 11.43 | – | `bg_11_43` | `bg_7_7_highest`<br>`bg_10_15` | Derived. "No equal" only in comprehending him; Father and Teacher are data |
+| 11.44 | – | – | – | Data. Apology |
+| 11.45 | – | – | – | Data. Delight and fear together; see `bg_11_24` |
+| 11.46 | – | – | – | Data. Arjuna's request |
+| 11.47 | – | `showing_the_form_is_not_partiality`<br>`no_body_is_always_there`<br>`no_one_but_you_is_not_forever` | `bg_9_29_impartial`<br>`bg_2_28` | "No one other than you has seen before" is not a premise. See decisions 93 to 95 |
+| 11.48 | `bg_11_53` | `no_one_but_you_is_not_forever`<br>`bg_11_48_insufficient` | `SoleDevotion` | One premise with 11.53. The clause on grace is not in the Sanskrit |
+| 11.49 | – | – | – | Data. Reassurance |
+| 11.50 | – | – | – | Data. Narrative frame |
+| 11.51 | – | – | – | Data. The fear is over |
+| 11.52 | – | – | – | Data. What the gods long for |
+| 11.53 | `bg_11_53` | `arjuna_will_know_but_not_comprehend`<br>`if_all_creatures_saw_the_form` | `SoleDevotion` | See decision 91 |
+| 11.54 | `bg_11_53`<br>`bg_11_54_known`<br>`bg_11_54_seen` | `bg_11_54`<br>`sole_devotion_brings_knowledge`<br>`arjuna_will_know_but_not_comprehend` | `KnowsKrishna`<br>`devotee_is_released`<br>`bg_4_35_undeluded`<br>`interp_bg_7_knowing_krishna_is_knowledge` | "Entered into" is derived from 7.23. See decision 90 |
+| 11.55 | – | `bg_11_55` | `devotee_is_released` | Derived from devotion alone. See decision 98 |
 
 ## Interpretive decisions
 
@@ -1007,6 +1107,45 @@ From chapter 10. All are accepted by the project author.
 85. **"No end to My manifestations" (10.19, 10.40) is data.** Read as infinitely many things, it would rule out
     the finite model, and nothing would depend on it.
 
+From chapter 11. All are accepted by the project author.
+
+86. **"Killed by Me even earlier" (11.33–34) means that their death is settled, not that they are dead.** Otherwise
+    nobody would be left to fall (`already_killed_is_not_yet_dead`). They fall in this battle whether or not Arjuna
+    fights. "All the warriors" (11.32) is narrowed to those whom Krishna has "killed", since 11.34 says that Arjuna
+    will conquer.
+87. **"Will cease to exist" (11.32) is not about the Self,** for 2.12 denies the very same of the rulers on the field
+    (`ceasing_to_exist_is_not_of_the_self`). And "killed by Me" is not killing by his Self, which 2.19 denies
+    (`killed_by_me_is_not_by_his_self`).
+88. **"You will conquer" (11.34) is read as: if he fights, he wins, then or later.** So the bridge
+    `interp_battle_two_outcomes` (2.37) now follows from the text (`two_outcomes_from_11_34`). Chapter 2 is not
+    changed; it goes on using the bridge.
+89. **"Be merely an instrument" (11.33) is 4.20 applied to the battle** (`bg_11_33_instrument`): he fights and wins but
+    does not really do anything, if he seeks no result and is content in the Self. The verse states no condition. That
+    the deaths are settled does not remove his duty (`settled_death_leaves_the_duty`).
+90. **"Known in reality" (11.54) is the knowing "in truth" of 7.3,** so with the accepted bridge
+    `interp_bg_7_knowing_krishna_is_knowledge` single-minded devotion brings the Knowledge of 4.34–39
+    (`sole_devotion_brings_knowledge`). Decision 77 left open whether the lamp of 10.11 is that Knowledge. That release
+    comes *by way of* it is still not said, nor the order of knowing, seeing and entering. "Entered into" is
+    `AttainsKrishna`.
+91. **"By single-minded devotion" (11.53–54) is read both ways:** it suffices, then or later, and nobody sees the form
+    without having had it. So Arjuna had it before the vision.
+92. **Seeing the form is not yet the goal.** Arjuna's fear and lack of peace (11.24) are an event of the story, but a
+    premise here, because they show this. "This delusion of mine has departed" (11.1) is data: taken as all delusion it
+    would leave him without desire already (`bg_11_1_if_all_delusion`).
+93. **What Arjuna sees is a form, not Krishna's Self,** which by 2.25 is never manifest. What the form is, is left open.
+    No body of 2.28 can be "infinite, primeval" (`no_body_is_always_there`).
+94. **The creatures who gaze at the form (11.20–23) are part of what Arjuna saw.** If they all saw it in the sense of
+    11.53, everyone would be released at some time (`if_all_creatures_saw_the_form`). "No one other than you" (11.47–48)
+    is about the past and about study, gifts and rites, not about ever (`no_one_but_you_is_not_forever`).
+95. **Showing the form to Arjuna is not partiality** (`showing_the_form_is_not_partiality`), as with decision 77 and 9.29.
+96. **"You pervade everything; thus You are all" (11.40) is left out.** It cannot mean being the same thing as what is
+    pervaded (`bg_11_40`), and applied to Selves only it would give one Self (`bg_11_40_one_self`). Open until chapter
+    13, like decision 78.
+97. **"The supreme Abode" (*paraṁ dhāma*, 11.38) still does not link `AtHighestGoal` and `AttainsKrishna`** (decisions 58
+    and 78). It is the third verse that speaks for the link: here Krishna *is* the abode. To be decided at 15.6.
+98. **11.55 is proved from devotion alone,** as 9.34 was. Working for Krishna and being free from enmity are not
+    encoded. Freedom from enmity cannot mean not fighting, since 11.34 says "Fight!". Compare 12.13.
+
 ## Where the schools differ
 
 Notes only: nothing here is a premise, and no theorem depends on it. A row is added only when one
@@ -1016,19 +1155,21 @@ commentaries. Check them against the commentaries before relying on them.
 
 | Question | Verses | Advaita (Shankara) | Vishishtadvaita (Ramanuja) | Dvaita (Madhva) | Our encoding |
 |---|---|---|---|---|---|
-| Is there one Self or many? | 2.12, 4.35, 5.7, 6.29–32, 7.5, 7.18–19, 8.20–22, 9.15, 9.22, 10.20; later 13.3, 13.17, 15.7, 18.20–21 | One; plurality is only apparent | Many and real, alike in nature, belonging to God | Many and real, distinct from God and from one another | Open until chapter 13 (decisions 2, 26, 34, 40, 69 and 78). `one_self_model` and `many_selves_model` show that the premises so far fit either answer |
+| Is there one Self or many? | 2.12, 4.35, 5.7, 6.29–32, 7.5, 7.18–19, 8.20–22, 9.15, 9.22, 10.20, 11.40; later 13.3, 13.17, 15.7, 18.20–21 | One; plurality is only apparent | Many and real, alike in nature, belonging to God | Many and real, distinct from God and from one another | Open until chapter 13 (decisions 2, 26, 34, 40, 69, 78 and 96). `one_self_model` and `many_selves_model` show that the premises so far fit either answer |
 | Is release possible while still living? | 2.51, 2.72, 5.19–20, 5.26, 6.1, 7.17 | Yes | Generally no; only after death | God may be seen directly while living; full release comes after death | Yes (decisions 27 and 41; by 7.17 the man of Knowledge is released at once). **This is not neutral:** it leans toward Advaita |
 | Is one who does his duty without depending on the result literally a renouncer? | 6.1–2; compare 5.2–3 and 18.11 | No; he is called one in praise. Formal renunciation goes with the path of knowledge | Yes; knowledge is contained in his action. (Adidevananda's 6.2 in `data/translation.json` adds "Jnana Yoga" and "Karma Yoga") | Yes, broadly: renunciation is giving up desire | Yes (decision 29). **This is not neutral:** it leans away from Advaita |
 | What is the "inaction" of 6.3? | 6.3; compare 3.5, 4.18 and 18.11 | Withdrawal from all works | Tranquility; works continue until the vision of the self is won | Not looked into | Not performing nothing, given 3.5 (decision 30). **This is not neutral:** it does not fit the Advaita reading if withdrawal is taken literally |
 | In what sense is the man of Knowledge "the Self itself"? | 7.18; compare 7.17 and 7.19 | Literally: he is not different from God | God holds him to be as his own self, his support | As dear as his own self; the difference stays real | Krishna *regards* him so (decision 40). It says less than Advaita would, and excludes no reading. The translation, "the Self itself", leans toward Advaita |
-| Does adoring God suffice for release, or is Knowledge needed in between? | 7.16–19, 7.23, 9.30–34, 10.10–11; later 12.6–7, 18.55 | Devotion leads to release by way of Knowledge | Devotion, or taking refuge, is itself the means | Devotion, by God's grace | Every devotee is released, then or later (decision 39), and so is whoever takes refuge (decision 64). For the ever devoted, 10.10–11 add that wisdom given by Krishna leads them to him; whether it is the Knowledge of 4.34–39 is left open (decision 77). So it fits all three |
-| What mistake does 7.24 describe? | 7.24–25; compare 4.6–9, 9.11 | Taking the formless supreme for one who has just become manifest | Taking the Lord, who descended by his own will, for an ordinary man born of karma | Not looked into | His forms appear, his Self never does (decision 48). **This is not fully neutral:** by 2.28, as encoded, those forms come and go like bodies, which does not suit schools that hold his form to be eternal |
-| Which Reality is the second Unmanifest, "My supreme abode"? | 8.20–21; compare 10.12, 12.3, 15.6, 15.16–18 | Brahman, which is Krishna's own true nature | The individual self freed from matter; God is spoken of separately in 8.22 | Not looked into | Open (decisions 56 and 58). Reaching it is release, and it is not linked to attaining Krishna |
+| Does adoring God suffice for release, or is Knowledge needed in between? | 7.16–19, 7.23, 9.30–34, 10.10–11, 11.54; later 12.6–7, 18.55 | Devotion leads to release by way of Knowledge | Devotion, or taking refuge, is itself the means | Devotion, by God's grace | Every devotee is released, then or later (decision 39), and so is whoever takes refuge (decision 64). For the ever devoted, 10.10–11 add that wisdom given by Krishna leads them to him; whether it is the Knowledge of 4.34–39 is left open (decision 77). By 11.54 single-minded devotion also brings Knowledge, then or later, but release is not said to come by way of it (decision 90). So it fits all three |
+| What mistake does 7.24 describe? | 7.24–25; compare 4.6–9, 9.11, 11.47 | Taking the formless supreme for one who has just become manifest | Taking the Lord, who descended by his own will, for an ordinary man born of karma | Not looked into | His forms appear, his Self never does (decision 48). **This is not fully neutral:** by 2.28, as encoded, those forms come and go like bodies, which does not suit schools that hold his form to be eternal |
+| Which Reality is the second Unmanifest, "My supreme abode"? | 8.20–21; compare 10.12, 11.38, 12.3, 15.6, 15.16–18 | Brahman, which is Krishna's own true nature | The individual self freed from matter; God is spoken of separately in 8.22 | Not looked into | Open (decisions 56 and 58). Reaching it is release, and it is not linked to attaining Krishna |
 | Does everyone who is released go by the bright course? | 8.24, 8.26; compare 2.72, 5.19–20, 5.26 | No. It is for worshippers of the qualified Brahman, who are freed by stages; one with full Knowledge goes nowhere | Yes, it is the path of the released | Broadly yes | Not required (decision 55). **This is not neutral:** by 2.72 and 5.20 as encoded the established are released without it, which leans toward Advaita |
 | How can all beings be in Krishna and yet not dwell in him? | 9.4–6; compare 7.12 | He has no real contact with them; in the highest truth there is nothing to be contained | They depend on him, but he does not need them, and he supports them by his will alone, not as a pot holds water | Not looked into | Two words, with the difference left open (decision 63), so it fits these readings |
 | What is the "unwavering yoga" of 10.7? | 10.7 | Steadiness in full realization | The yoga of devotion. (Adidevananda's 10.7 in `data/translation.json` has "Yoga of Bhakti") | Not looked into | The *yukta* state of 2.66 and 6.2, then or later (decision 76). **This is not fully neutral:** it does not call that yoga devotion. Either way the end is release |
 | In what sense does a "part" of Krishna sustain the world? | 10.41–42; compare 2.24, 15.7 | He has no real parts; it is said for our understanding | A fraction of his *power*. (Adidevananda has "a fragment of My power" where the others have "Myself") | Not looked into | Open, except that it is not a piece of his Self (decision 83) |
 | Can anyone but Krishna know him fully? | 10.2, 10.14–15; compare 7.3, 7.26, 11.54, 18.55 | Not as a limited knower; in realization knower and known are one | No; he can be known truly, but not exhausted | No; only God knows himself fully | No other *person* can (decision 74). **This is not fully neutral:** it fits Vishishtadvaita and Dvaita more easily. It says nothing about Selves |
+| What is it to "enter into" Krishna? | 11.54; compare 8.11, 12.8, 18.55 | Release: becoming one with him | Reaching him and living in communion with him | Entering his presence; the difference remains | `AttainsKrishna`, with nothing said about becoming one (decision 90). It excludes no reading |
+| Is Krishna's cosmic form real and lasting? | 11.4, 11.47; compare 2.28, 7.24 | A form taken through Maya; in the highest truth he is formless | Real, his own divine form | Real and eternal | Open (decision 93) |
 
 The translation is itself not neutral: Swami Gambirananda follows Shankara, and his wording leans
 that way, for example in 5.7 and 7.18. The two models vary only the number of Selves; they do not represent

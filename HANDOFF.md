@@ -4,10 +4,10 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 
 ## Where things stand
 
-- Chapters 2 to 10 are formalized, accepted by the user, build cleanly, and are pushed to `main` at
+- Chapters 2 to 11 are formalized, accepted by the user, build cleanly, and are pushed to `main` at
   https://github.com/aashutoshav/gita-formal.
 - With chapter 8 the user had 2.22 in `Ch02.lean` and 6.41 and 6.43 in `Ch06.lean` corrected.
-- **Next: Chapter 11.** Chapters 1 and 11–18 are untouched.
+- **Next: Chapter 12.** Chapters 1 and 12–18 are untouched.
 
 | Chapter | Encoded | Data | Textual premises | Bridges | Theorems |
 |---|---|---|---|---|---|
@@ -20,6 +20,7 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 | 8 | 22 of 28 | 6 | 18 | 1 | 29 |
 | 9 | 29 of 34 | 5 | 22 | 0 | 27 |
 | 10 | 17 of 42 | 25 | 12 | 0 | 23 |
+| 11 | 19 of 55 | 36 | 8 | 0 | 24 |
 
 ## Working with the user
 
@@ -71,7 +72,8 @@ The grep must print nothing. The first one must end in "Build completed successf
    in"; 9.25, "the Beings" are spirits; 9.32, a bracketed note. In chapter 10: 10.4, "fear" missing; 10.23, eleven
    names for "Shankara"; 10.25, two clauses run together; 10.36, "end" for "splendor" and "excellence" for
    "victory"; 10.41, a misplaced bracket. The same English word can stand for two Sanskrit ones ("majesty",
-   10.2 and 10.7), and one Sanskrit word for two English ones (*dhāma*, "abode" in 8.21, "Light" in 10.12).
+   10.2 and 10.7), and one Sanskrit word for two English ones (*dhāma*, "abode" in 8.21, "Light" in 10.12). In chapter 11:
+   11.30, two clauses merged; 11.43, scrambled; 11.48, an added clause on grace; 11.40, "East" for "in front".
 
 ## How the code is organized
 
@@ -81,9 +83,9 @@ The grep must print nothing. The first one must end in "Build completed successf
 - **`Gita/ChNN.lean`**, each with the same parts:
   - a vocabulary class for new words (`ActionVocab` in Ch 3, `KnowledgeVocab` in Ch 4,
     `RenunciationVocab` in Ch 5, `MeditationVocab` in Ch 6, `SeekerVocab` in Ch 7, `DepartureVocab` in Ch 8,
-    `ImmanenceVocab` in Ch 9, `VibhutiVocab` in Ch 10);
+    `ImmanenceVocab` in Ch 9, `VibhutiVocab` in Ch 10, `VisionVocab` in Ch 11);
   - `class Textual`: premises named `bg_N_verse`;
-  - `class Interp` (none in Ch 9 and 10): bridges, named `interp_…` in Ch 2 and `interp_bg_N_…` from Ch 3 on;
+  - `class Interp` (none in Ch 9 to 11): bridges, named `interp_…` in Ch 2 and `interp_bg_N_…` from Ch 3 on;
   - theorems whose signatures list exactly the premise classes they use, for example
     `[Ch02.Textual] [Ch02.Interp] [Textual]`, and whose docstrings name reused premises and
     bridges;
@@ -97,12 +99,12 @@ The grep must print nothing. The first one must end in "Build completed successf
   bundles the added vocabularies and `AllHold` all premises. Main results: `finite_model`,
   `linear_time_model`, `one_self_model`, `many_selves_model`, `held_as_self_model` (7.18 with many
   Selves), `not_degenerate`, `obedient_arjuna_model`, `fallen_yogi_model` (6.37–45 really happen to
-  someone who dies fallen), `never_freed_model`, `sinner_devotee_model` (9.30–31), `dark_course_model` (8.25 really happens to someone), `grace_model` (10.7–11 really happen to someone ignorant and desiring), `freed_in_this_life_model` (sinned and fell from yoga, then freed in
+  someone who dies fallen), `never_freed_model`, `sinner_devotee_model` (9.30–31), `dark_course_model` (8.25 really happens to someone), `grace_model` (10.7–11 really happen to someone ignorant and desiring), `vision_model` (11.24, 11.32–34 and 11.54 together), `freed_in_this_life_model` (sinned and fell from yoga, then freed in
   the same body), and `ChNN.consistent`. `Destined p t` says that a time when `p` is
   not lost always lies ahead; it interprets `Devoted`, `TakesRefuge`, `Strives`, `Practices`,
   `AbidesInKrishna` and, since chapter 10, `MindOnKrishna`.
 - **`COVERAGE.md`**: totals, one row per verse, forward references, and the numbered
-  interpretive decisions (1–85 so far). Edit it directly.
+  interpretive decisions (1–98 so far). Edit it directly.
 
 ## Steps for a new chapter
 
@@ -111,7 +113,7 @@ The grep must print nothing. The first one must end in "Build completed successf
 3. In `Model.lean`: interpret the new vocabulary, prove `textualₙ` and `interpₙ`, add fields to
    `Reading` and `AllHold`, extend `reading` and `all_hold`, and add `ChNN.consistent` (the last
    chapter's version quantifies over `Reading`, so rewrite the previous one to list its
-   vocabularies, as `Ch09.consistent` does). Keep
+   vocabularies, as `Ch10.consistent` does). Keep
    `obedient_arjuna_model` true: it shows that the teaching can be followed.
 4. Build, grep, and run the audit below.
 5. Update `COVERAGE.md`: a row for every verse, and the lists of unused premises in the
@@ -164,6 +166,11 @@ a verse of content:
 | `GivenWisdom` / `Favored` | 10.10 against 9.29 | `Ch10.grace_is_not_partiality` |
 | `SustainedByPart` / partly pervaded by his Self | 10.42 against 2.24 | `Ch10.a_part_is_not_a_piece_of_the_self` |
 | the "I am" of 10.21–38 / being the same person | 10.37 against 4.5 | `Ch10.i_am_is_not_identity` |
+| `SlainByKrishna` / being dead already | 11.33 against 11.32, 11.34 | `Ch11.already_killed_is_not_yet_dead` |
+| `SlainByKrishna` / `Destroys` by his Self | 11.33 against 2.19 | `Ch11.killed_by_me_is_not_by_his_self` |
+| falling in battle / the Self's ceasing | 11.32 against 2.12 | `Ch11.ceasing_to_exist_is_not_of_the_self` |
+| `SeesCosmicForm` / `ManifestAt` of his Self | 11.4 against 2.25 | `Ch11.showing_himself_is_not_manifesting_the_self` |
+| `SeesCosmicForm` / `Favored` | 11.47 against 9.29 | `Ch11.showing_the_form_is_not_partiality` |
 
 Rebirth (2.22) applies only to those not `Released` *at life's end* (`AtLifesEnd`), corrected in
 Chapter 8. One Self or many is deliberately
@@ -176,7 +183,9 @@ was left out for this reason (`Ch05.bg_5_7_one_self`), and 6.29–32 were encode
 statement so far, and here no translator offers a weaker wording. It decides the question only if "the
 Self" is each one's own Self; it can also mean that Krishna is the inner Self within each self.
 
-If one Self is chosen at Chapter 13: the premises of Chapters 2–10 allow it (`one_self_model`), but
+11.40, "You pervade everything; thus You are all", was left out as well (`Ch11.bg_11_40_one_self`).
+
+If one Self is chosen at Chapter 13: the premises of Chapters 2–11 allow it (`one_self_model`), but
 `many_selves_model` and `held_as_self_model` would have to go. Persons must stay distinct from their Selves:
 with one Self, "a person is nothing but the Self" would make Krishna and Arjuna one person, against 4.5. And
 `bg_7_5`, which leaves Krishna out, would then hold of his Self too.
@@ -185,7 +194,7 @@ with one Self, "a person is nothing but the Self" would make Krishna and Arjuna 
 at Chapter 13, not before; raise it with them there.** Verses to weigh, checked in the data:
 
 - toward one Self: 7.18 ("the Self itself"), 7.19 ("Vasudeva is all"), 9.22 ("non-different from
-  Me", but the Sanskrit is ambiguous), 10.20, 13.3 (one knower in all the fields), 13.17 ("undivided, appears
+  Me", but the Sanskrit is ambiguous), 10.20, 11.40, 13.3 (one knower in all the fields), 13.17 ("undivided, appears
   divided"), 13.31, 13.34 (one sun), 18.20–21 (seeing one entity is sattvic, seeing distinct
   selves rajasic);
 - toward many, or a real difference: 2.12 ("I … you … these rulers"), 15.7 (the soul is "a part
@@ -203,6 +212,10 @@ top of the finished base, with no chapter depending on them.
 
 ## Results worth reusing
 
+- `Ch11.bg_11_54`: `SoleDevotion` gives `KnowsKrishna`, `SeesCosmicForm`, `AttainsKrishna` and `Released`, each then or
+  later. `Ch11.sole_devotion_brings_knowledge`: and `HasKnowledge`.
+- `Ch11.bg_11_33`: if Arjuna fights, he wins and enjoys the earth. `Ch11.two_outcomes_from_11_34` proves what the
+  bridge `interp_battle_two_outcomes` assumed.
 - `Ch10.bg_10_3`: `KnowsBirthless` gives no delusion, desire or sin, at once.
 - `Ch10.bg_10_7`: `KnowsMajesty` gives lasting `Disciplined` and `Released`, then or later.
 - `Ch10.bg_10_8`: `KnowsAsSource` gives `Devoted`, `MindOnKrishna` and `AbidesInKrishna` at once, and release
@@ -249,6 +262,8 @@ top of the finished base, with no chapter depending on them.
 - **Also accepted (Ch 9):** decisions 63–73, including reading 9.22 as "single-minded" and 9.32 without
   any condition of birth.
 - **Also accepted (Ch 10):** decisions 74–85, including that 10.20 stays open until Chapter 13.
+- **Also accepted (Ch 11):** decisions 86–98, including that single-minded devotion brings Knowledge (11.54), that
+  11.40 stays open until Chapter 13, and that the "supreme Abode" (11.38) waits for 15.6.
 - **Rule of thumb from 2.22, 6.41 and 6.43:** a premise about rebirth should apply at life's end, not at
   any moment, and should say that the body is new (decisions 51, 61 and 62).
 - **Presented without objection, not explicitly accepted:** the other seven Ch 2 bridges.
@@ -287,8 +302,11 @@ Chapter 11 has not been read in full yet.
 - 15.16–18 has "the immutable" and a Person above it; compare the second Unmanifest of 8.20–21.
 - `DearToKrishna` returns in 12.13–20 and 18.64–69; the list in
   `bg_7_8_manifestations` ends in `Ch10.bg_10_21_manifestations`.
-- `AtHighestGoal` and `AttainsKrishna`: 10.12 calls Krishna *paraṁ dhāma*, the words of 8.21. 11.38 and 15.6
-  have *dhāma* again. Raise it with the user there (decisions 58 and 78).
+- `AtHighestGoal` and `AttainsKrishna`: 10.12 calls Krishna *paraṁ dhāma*, the words of 8.21. 11.38 calls him
+  that again, still left open. 15.6 has *dhāma* too: raise it with the user there (decisions 58, 78 and 97).
+- Freedom from enmity (11.55) is not encoded; 12.13 has it again. Whatever word is used, it must not exclude
+  fighting (11.34).
+- 18.73, "my delusion is destroyed": compare 11.1, kept as data (decision 92).
 - `GivenWisdom` (*buddhi-yoga*, 10.10) returns in 18.57. `Illumined` (10.11) is not linked to `HasKnowledge`;
   look at 18.55 and 12.6–7.
 - 15.7 has "a part of Mine"; compare `SustainedByPart` (10.42).
@@ -330,7 +348,7 @@ import Gita
 open Lean Elab Command
 
 def chapters := [`Gita.Ch02, `Gita.Ch03, `Gita.Ch04, `Gita.Ch05, `Gita.Ch06, `Gita.Ch07, `Gita.Ch08,
-  `Gita.Ch09, `Gita.Ch10]
+  `Gita.Ch09, `Gita.Ch10, `Gita.Ch11]
 def classes := chapters.flatMap fun c => [c ++ `Textual, c ++ `Interp]
 
 /-- Premises used by `n`, directly or through other project declarations. -/

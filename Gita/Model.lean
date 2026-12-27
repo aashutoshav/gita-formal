@@ -5,12 +5,13 @@ import Gita.Ch05
 import Gita.Ch06
 import Gita.Ch07
 import Gita.Ch08
+import Gita.Ch09
 
 /-!
-# Consistency of the premises of chapters 2 to 8
+# Consistency of the premises of chapters 2 to 9
 
-Every premise of `Ch02` to `Ch08`, textual and interpretive, holds in the concrete worlds built
-here, so no contradiction follows from them (`Ch08.consistent`).
+Every premise of `Ch02` to `Ch09`, textual and interpretive, holds in the concrete worlds built
+here, so no contradiction follows from them (`Ch09.consistent`).
 
 The world has four persons: Krishna, Arjuna, an unnamed sage, and a stranger who worships other
 deities. At any time a person may be *lost*: ruled by rajas, desiring, deluded and subject to
@@ -40,12 +41,15 @@ The construction takes time, the Selves, and who is lost when as parameters, whi
   can be followed without contradiction.
 * `fallen_yogi_model`: in the same world, Arjuna once died fallen from yoga (6.37), was reborn, and is
   now released. So 6.40–45 are not true merely because nobody falls.
-* `never_freed_model`: someone worships other deities, never adores Krishna and is never released.
+* `never_freed_model`: someone worships other deities, and so, by the wrong method, Krishna (9.23), but
+  never adores him and is never released.
+* `sinner_devotee_model`: Arjuna, standing for anyone, was once of very bad conduct and sinning while he
+  worshipped Krishna alone (9.30). Now he is at peace, sinless and released, as 9.31 promises.
 * `dark_course_model`: Arjuna, a practicing yogi, once died by the dark course (8.25), was reborn, and
   is now released. So 8.25 is not true merely because nobody goes that way.
 * `freed_in_this_life_model`: Arjuna sins, desires and falls from yoga, and is freed later in the same
   body. Before 2.22 and 6.41 were limited to life's end, the premises ruled this out when time is linear.
-* `no_return_alone_is_not_release`: a world where every premise of chapters 2 to 8 holds except the two
+* `no_return_alone_is_not_release`: a world where every premise of chapters 2 to 9 holds except the two
   bridges "attaining Krishna releases" and "the highest Goal is release", and where someone in the
   middle of a life has attained both and is not released yet. So 8.16 and 8.21 do not prove those
   bridges.
@@ -337,7 +341,7 @@ theorem not_destined_lost {p : Pers} {t : P.T} (h : ¬ Destined P p t) : P.lost 
     (SelfRevealed := fun p t => ¬ P.lost p t)
     (Practices := Destined P)
     (MindControlled := fun p t => ¬ P.lost p t)
-    (AbidesInKrishna := fun p t => ¬ P.lost p t)
+    (AbidesInKrishna := Destined P)
     (GivenTo := fun p _ t => P.lost p t)
     (SeesSelf := fun p t => ¬ P.lost p t)
     (AbsoluteBliss := fun p t => ¬ P.lost p t)
@@ -407,6 +411,31 @@ theorem not_destined_lost {p : Pers} {t : P.T} (h : ¬ Destined P p t) : P.lost 
       (c = .bright ∧ ¬ P.lost p t) ∨ (c = .dark ∧ P.lost p t ∧ P.dying p t))
     (InLunarLight := fun p t => P.lost p t)
     (KnowsCourses := fun p t => ¬ P.lost p t)
+
+/-- The vocabulary of chapter 9. Projecting the world is here the same deed as creating the castes. -/
+@[reducible] def immanence : @Ch09.ImmanenceVocab (world P) :=
+  @Ch09.ImmanenceVocab.mk (world P)
+    (DisregardsDharma := fun p t => ¬ Destined P p t)
+    (DwellsInKrishna := fun _ => False)
+    (SustainedByKrishna := fun _ => True)
+    (InPrakriti := fun _ t => P.phase t = false)
+    (projection := .classification)
+    (DisregardsKrishna := fun p t => ¬ Destined P p t)
+    (Noble := Destined P)
+    (KnowsAsSource := Destined P)
+    (WorshipsAs := fun p _ t => Destined P p t)
+    (CaredFor := Destined P)
+    (WorshipsWrongly := fun p t => ¬ Destined P p t)
+    (WorshipsLesser := fun p _ t => ¬ Destined P p t)
+    (WithLesser := fun _ _ _ => True)
+    (Offers := fun p _ t => Destined P p t)
+    (AcceptsGift := fun p _ t => Destined P p t)
+    (Detested := fun _ _ => False)
+    (Favored := fun _ _ => False)
+    (KrishnaIn := Destined P)
+    (BadConduct := fun p t => P.lost p t ∧ P.phase t = false)
+    (HeldGood := Destined P)
+    (VirtuousMind := fun p t => ¬ P.lost p t)
 
 /-- Off, on, off: the phases realize every transient thing. -/
 theorem off_on_off (b : Bool) : ∃ t₁ t₂ t₃, P.le t₁ t₂ ∧ P.le t₂ t₃ ∧
@@ -657,7 +686,7 @@ theorem textual₆ : @Ch06.Textual (world P) (devotion P) (gunas P) (action P) (
   case bg_6_7_revealed => exact fun _ _ h _ => h
   case bg_6_7_poised => exact fun _ _ h _ _ => h
   case bg_6_9 => exact fun _ _ h => h
-  case bg_6_15 => exact fun _ t h _ => ⟨t, P.le_refl t, h, h, t, P.le_refl t, h⟩
+  case bg_6_15 => exact fun _ t h _ => ⟨t, P.le_refl t, h, .of_freed h, t, P.le_refl t, h⟩
   case bg_6_16 => exact fun _ _ _ h n => n h
   case bg_6_18 => exact fun _ _ _ h _ => h
   case bg_6_21_happy => exact fun _ _ h => h
@@ -672,7 +701,7 @@ theorem textual₆ : @Ch06.Textual (world P) (devotion P) (gunas P) (action P) (
   case bg_6_28 => exact fun _ t h _ => h t (P.le_refl t) t (P.le_refl t)
   case bg_6_29 => exact fun _ _ h _ => h
   case bg_6_30 => exact fun _ _ h => h
-  case bg_6_31 => exact fun _ _ h _ => h
+  case bg_6_31 => exact fun _ _ _ d => d
   case bg_6_32 => exact fun _ _ h _ => h
   case bg_6_35 => exact fun _ t _ h => ⟨t, P.le_refl t, h⟩
   case bg_6_36 => exact fun _ t _ h => ⟨t, P.le_refl t, h⟩
@@ -815,6 +844,54 @@ theorem textual₈ : @Ch08.Textual (world P) (knowledge P) (meditation P) (seeke
 theorem interp₈ : @Ch08.Interp (world P) (seeker P) (departure P) :=
   @Ch08.Interp.mk (world P) (seeker P) (departure P) (fun _ _ h => h)
 
+/-- At life's end the lost are born again. -/
+theorem dying_returns {p : Pers} {t : P.T} (h : P.lost p t) (e : (world P).AtLifesEnd p t) :
+    @Ch08.Returns (world P) p t :=
+  (returns_iff P p t).2 ⟨P.lost_embodied h, P.lost_reborn h (e.resolve_left fun n => n h)⟩
+
+theorem textual₉ : @Ch09.Textual (world P) (devotion P) (action P) (knowledge P) (meditation P)
+    (seeker P) (departure P) (immanence P) := by
+  apply @Ch09.Textual.mk (world P) (devotion P) (action P) (knowledge P) (meditation P) (seeker P)
+    (departure P) (immanence P)
+  case bg_9_3 => exact fun _ _ e h => dying_returns P (not_destined_lost P h) e
+  case bg_9_4 => exact fun _ h => h
+  case bg_9_5_dwell => exact fun _ h => h
+  case bg_9_5_sustain => exact fun _ => trivial
+  case bg_9_7_return => exact fun _ _ n => n
+  case bg_9_7_project =>
+    exact fun t _ => let ⟨t', l, h⟩ := P.recurs t true
+      ⟨t', l, (fun h' : P.phase t' = false => nomatch h.symm.trans h'), .inr (.inl ⟨rfl, rfl⟩)⟩
+  case bg_9_12 => exact fun _ _ h => h
+  case bg_9_13 =>
+    exact fun _ _ d => ⟨@Ch07.SoleDevotion.mk (world P) (devotion P) (seeker P) _ _ d fun n => n d, d⟩
+  case bg_9_14 => exact fun _ _ d => d
+  case bg_9_15 => exact fun _ _ _ d => d
+  case bg_9_21 =>
+    intro p t e h
+    have ⟨t', l, n⟩ := dying_returns P h e
+    exact ⟨t, t', P.le_refl t, l, trivial, n⟩
+  case bg_9_22 =>
+    exact fun _ _ h t' l => @Ch07.SoleDevotion.devoted (world P) (devotion P) (seeker P) _ _ (h t' l).1
+  case bg_9_23 => exact fun _ _ h _ => h
+  case bg_9_25 => exact fun _ _ t _ => ⟨t, P.le_refl t, trivial⟩
+  case bg_9_26 => exact fun _ _ _ d _ => d
+  case bg_9_28 =>
+    intro t o
+    have h : ¬ P.lost .arjuna t := o .work (.inl rfl)
+    exact ⟨t, P.le_refl t, h, t, P.le_refl t, P.arrived_of_free h⟩
+  case bg_9_29_impartial => exact fun _ _ => ⟨id, id⟩
+  case bg_9_29_mutual => exact fun _ _ d => ⟨d, d⟩
+  case bg_9_30 =>
+    exact fun _ _ _ d => @Ch07.SoleDevotion.devoted (world P) (devotion P) (seeker P) _ _ d
+  case bg_9_31_peace =>
+    intro p t _ d
+    obtain ⟨u, l, n⟩ :=
+      @Ch07.SoleDevotion.devoted (world P) (devotion P) (seeker P) _ _ d t (P.le_refl t)
+    exact ⟨u, l, n, fun _ l' => P.freed_for_good n l'⟩
+  case bg_9_31_devotee => exact fun _ _ d _ l n => n (d.later l)
+  case bg_9_32 =>
+    exact fun _ t h => let ⟨u, l, n⟩ := h t (P.le_refl t); ⟨u, l, P.arrived_of_free n⟩
+
 /-! ## Instances -/
 
 theorem parity_recurs (n : Nat) (b : Bool) : ∃ m, n ≤ m ∧ (m % 2 == 1) = b := by
@@ -951,7 +1028,7 @@ theorem twoEras_regular (A : Type) (s : Pers → A) : (twoEras A s).Regular := i
 /-- Finite: some list contains every element. -/
 def Listable (α : Type) : Prop := ∃ l : List α, ∀ a, a ∈ l
 
-/-- A reading, over `W`, of the words that chapters 3 to 8 add. -/
+/-- A reading, over `W`, of the words that chapters 3 to 9 add. -/
 structure Reading (W : World) where
   guna : @GunaVocab W
   devotion : @DevotionVocab W
@@ -961,8 +1038,9 @@ structure Reading (W : World) where
   meditation : @Ch06.MeditationVocab W
   seeker : @Ch07.SeekerVocab W
   departure : @Ch08.DepartureVocab W
+  immanence : @Ch09.ImmanenceVocab W
 
-/-- All premises of chapters 2 to 8, textual and interpretive, together. -/
+/-- All premises of chapters 2 to 9, textual and interpretive, together. -/
 structure AllHold (W : World) (R : Reading W) : Prop where
   textual₂ : @Ch02.Textual W
   interp₂ : @Ch02.Interp W
@@ -978,17 +1056,20 @@ structure AllHold (W : World) (R : Reading W) : Prop where
   interp₇ : @Ch07.Interp W R.knowledge R.seeker
   textual₈ : @Ch08.Textual W R.knowledge R.meditation R.seeker R.departure
   interp₈ : @Ch08.Interp W R.seeker R.departure
+  textual₉ : @Ch09.Textual W R.devotion R.action R.knowledge R.meditation R.seeker R.departure
+    R.immanence
 
 /-- Some reading of the added words makes everything hold in `W`. -/
 def Holds (W : World) : Prop := ∃ R, AllHold W R
 
 @[reducible] def reading : Reading (world P) :=
   ⟨gunas P, devotion P, action P, knowledge P, renunciation P, meditation P, seeker P,
-    departure P⟩
+    departure P, immanence P⟩
 
 theorem all_hold (r : P.Regular) : AllHold (world P) (reading P) :=
   ⟨textual P, interp P, textual₃ P, interp₃ P, textual₄ P, interp₄ P r,
-    textual₅ P, interp₅ P, textual₆ P, interp₆ P r, textual₇ P, interp₇ P, textual₈ P, interp₈ P⟩
+    textual₅ P, interp₅ P, textual₆ P, interp₆ P r, textual₇ P, interp₇ P, textual₈ P, interp₈ P,
+    textual₉ P⟩
 
 theorem holds (r : P.Regular) : Holds (world P) := ⟨_, all_hold P r⟩
 
@@ -1110,11 +1191,31 @@ theorem held_as_self_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
 adores Krishna or takes refuge in him, and is never released. -/
 theorem never_freed_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
     ∃ p, ∀ t, @Ch07.ResortsToOthers W R.seeker p t ∧ ¬ @DevotionVocab.Devoted W R.devotion p t ∧
-      ¬ @Ch07.TakesRefuge W R.seeker p t ∧ ¬ W.Released p t :=
+      ¬ @Ch07.TakesRefuge W R.seeker p t ∧ ¬ W.Released p t ∧
+      @Ch09.WorshipsWrongly W R.immanence p t :=
   have n : ∀ t, ¬ Destined (twoEras Pers id) .stranger t :=
     fun t d => let ⟨_, _, h⟩ := d t id; h (.inr rfl)
   ⟨world (twoEras Pers id), reading _, all_hold _ (twoEras_regular _ _), Pers.stranger,
-    fun t => ⟨n t, n t, n t, fun h => h (.inr rfl)⟩⟩
+    fun t => ⟨n t, n t, n t, fun h => h (.inr rfl), n t⟩⟩
+
+/-- 9.30–31 are not empty. Arjuna, who here stands for anyone, was once of very bad conduct, sinning and
+desiring, while he worshipped Krishna alone. Now he has a virtuous mind and peace, no longer sins, and is
+released. -/
+theorem sinner_devotee_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
+    let now := @Ch04.now W R.knowledge
+    (∃ s, W.le s now ∧ @Ch09.BadConduct W R.immanence W.arjuna s ∧ W.IncursSin W.arjuna s ∧
+      (∃ o, W.Desires W.arjuna o s) ∧ @Ch07.SoleDevotion W R.devotion R.seeker W.arjuna s ∧
+      @Ch09.HeldGood W R.immanence W.arjuna s) ∧
+    @Ch09.VirtuousMind W R.immanence W.arjuna now ∧ W.Peaceful W.arjuna now ∧
+      ¬ W.IncursSin W.arjuna now ∧ W.Released W.arjuna now :=
+  have l : (twoEras Pers id).lost .arjuna (false, false) := .inl ⟨rfl, rfl⟩
+  have h : ¬ (twoEras Pers id).lost .arjuna (true, false) := by simp
+  have d : Destined (twoEras Pers id) .arjuna (false, false) :=
+    fun _ _ => ⟨(true, false), fun _ => rfl, h⟩
+  ⟨world (twoEras Pers id), reading _, all_hold _ (twoEras_regular _ _),
+    ⟨(false, false), fun _ => rfl, ⟨l, rfl⟩, ⟨l, rfl⟩, ⟨(), l⟩,
+      @Ch07.SoleDevotion.mk (world (twoEras Pers id)) (devotion _) (seeker _) _ _ d (fun n => n d), d⟩,
+    h, h, fun x => h x.1, h⟩
 
 /-- 8.25 is not empty. Arjuna once died as a practicing yogi and by the dark course, was born in a new
 body, and is now released, as 6.45 promises to those who strive. Brahma's night, when nothing is
@@ -1169,7 +1270,7 @@ moment before he is freed. -/
       · exact (line Pers id).freed_not_reborn h l
       · exact decide_eq_true (Nat.le_trans (by decide) l) }
 
-/-- 8.16 and 8.21 do not prove that attaining releases. Here every textual premise of chapters 2 to 8
+/-- 8.16 and 8.21 do not prove that attaining releases. Here every textual premise of chapters 2 to 9
 holds, and every bridge of chapters 2, 3, 5, 7 and 8; and yet someone, in the middle of a life, has
 attained Krishna and the highest Goal, will never be born again, and is not released yet. At life's
 end this cannot happen: see `Ch08.attaining_releases_at_lifes_end`. -/
@@ -1179,13 +1280,15 @@ theorem no_return_alone_is_not_release : ∃ (W : World) (R : Reading W),
       @Ch05.Textual W R.action R.knowledge R.renunciation ∧
       @Ch06.Textual W R.devotion R.guna R.action R.knowledge R.renunciation R.meditation ∧
       @Ch07.Textual W R.devotion R.action R.knowledge R.meditation R.seeker ∧
-      @Ch08.Textual W R.knowledge R.meditation R.seeker R.departure) ∧
+      @Ch08.Textual W R.knowledge R.meditation R.seeker R.departure ∧
+      @Ch09.Textual W R.devotion R.action R.knowledge R.meditation R.seeker R.departure R.immanence) ∧
     (@Ch02.Interp W ∧ @Ch03.Interp W R.guna R.action ∧ @Ch05.Interp W R.renunciation ∧
       @Ch07.Interp W R.knowledge R.seeker ∧ @Ch08.Interp W R.seeker R.departure) ∧
     ∃ p t, @Ch04.AttainsKrishna W R.knowledge p t ∧ @Ch06.AtHighestGoal W R.meditation p t ∧
       (∃ b, W.Wears p b t) ∧ ¬ W.AtLifesEnd p t ∧ ¬ @Ch08.Returns W p t ∧ ¬ W.Released p t :=
   ⟨world attainedEarly, reading _,
-    ⟨textual _, textual₃ _, textual₄ _, textual₅ _, textual₆ _, textual₇ _, textual₈ _⟩,
+    ⟨textual _, textual₃ _, textual₄ _, textual₅ _, textual₆ _, textual₇ _, textual₈ _,
+      textual₉ _⟩,
     ⟨interp _, interp₃ _, interp₅ _, interp₇ _, interp₈ _⟩,
     Pers.arjuna, (2 : Nat), .inr ⟨rfl, rfl⟩, .inr ⟨rfl, rfl⟩, ⟨true, nofun, rfl⟩,
     (by simp : ¬ (¬ attainedEarly.lost .arjuna 2 ∨ attainedEarly.dying .arjuna 2)),
@@ -1193,11 +1296,29 @@ theorem no_return_alone_is_not_release : ∃ (W : World) (R : Reading W),
 
 end Gita.Model
 
-/-- No contradiction follows from the premises of chapters 2 to 8 together. -/
-theorem Gita.Ch08.consistent :
+/-- No contradiction follows from the premises of chapters 2 to 9 together. -/
+theorem Gita.Ch09.consistent :
     ¬ ∀ (W : Gita.World) (R : Gita.Model.Reading W), Gita.Model.AllHold W R → False :=
   fun h => let ⟨W, ⟨R, a⟩, _⟩ := Gita.Model.finite_model
   h W R a
+
+/-- No contradiction follows from the premises of chapters 2 to 8 together. -/
+theorem Gita.Ch08.consistent :
+    ¬ ∀ (W : Gita.World) (G : @Gita.GunaVocab W) (D : @Gita.DevotionVocab W)
+      (V : @Gita.Ch03.ActionVocab W) (K : @Gita.Ch04.KnowledgeVocab W)
+      (N : @Gita.Ch05.RenunciationVocab W) (M : @Gita.Ch06.MeditationVocab W)
+      (S : @Gita.Ch07.SeekerVocab W) (E : @Gita.Ch08.DepartureVocab W),
+      @Gita.Ch02.Textual W → @Gita.Ch02.Interp W →
+      @Gita.Ch03.Textual W G V → @Gita.Ch03.Interp W G V →
+      @Gita.Ch04.Textual W D V K → @Gita.Ch04.Interp W K →
+      @Gita.Ch05.Textual W V K N → @Gita.Ch05.Interp W N →
+      @Gita.Ch06.Textual W D G V K N M → @Gita.Ch06.Interp W K M →
+      @Gita.Ch07.Textual W D V K M S → @Gita.Ch07.Interp W K S →
+      @Gita.Ch08.Textual W K M S E → @Gita.Ch08.Interp W S E → False :=
+  fun h => let ⟨W, ⟨R, a⟩, _⟩ := Gita.Model.finite_model
+  h W R.guna R.devotion R.action R.knowledge R.renunciation R.meditation R.seeker R.departure
+    a.textual₂ a.interp₂ a.textual₃ a.interp₃ a.textual₄ a.interp₄ a.textual₅ a.interp₅ a.textual₆
+    a.interp₆ a.textual₇ a.interp₇ a.textual₈ a.interp₈
 
 /-- No contradiction follows from the premises of chapters 2 to 7 together. -/
 theorem Gita.Ch07.consistent :

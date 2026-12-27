@@ -4,10 +4,10 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 
 ## Where things stand
 
-- Chapters 2 to 5 are formalized, build cleanly, and are pushed to `main` at
+- Chapters 2 to 6 are formalized, build cleanly, and are pushed to `main` at
   https://github.com/aashutoshav/gita-formal.
-- The user accepted all of Chapter 5's interpretive choices.
-- **Next: Chapter 6.** The user has not said "start" yet. Chapters 1 and 6–18 are untouched.
+- The user accepted all of Chapter 6's interpretive choices.
+- **Next: Chapter 7.** The user has not said "start" yet. Chapters 1 and 7–18 are untouched.
 
 | Chapter | Encoded | Data | Textual premises | Bridges | Theorems |
 |---|---|---|---|---|---|
@@ -15,6 +15,7 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 | 3 | 29 of 43 | 14 | 38 | 3 | 27 |
 | 4 | 28 of 42 | 14 | 29 | 2 | 24 |
 | 5 | 28 of 29 | 1 | 29 | 1 | 32 |
+| 6 | 34 of 47 | 13 | 32 | 4 | 30 |
 
 ## Working with the user
 
@@ -50,13 +51,14 @@ The grep must print nothing. The first one must end in "Build completed successf
    explain it to the user first.
 4. Reuse earlier declarations. Do not duplicate them.
 5. Prefer proving a verse from earlier premises to adding a new one (4.21, 4.22, 4.36, 5.5,
-   5.7, 5.8–9 and 5.27–28 were proved this way).
+   5.7, 5.8–9, 5.27–28, 6.5, 6.8 and 6.17 were proved this way).
 6. If a bridge looks like something a later chapter states, check that verse in the data, then
    mark it `-- forward-ref: possibly discharged in Ch N` and list it in `COVERAGE.md`.
 7. Do not claim more in a docstring than the theorem proves.
 8. The English in the data can be corrupted. If a verse reads oddly, compare `data/verse.json`
    (Sanskrit) and the other translators in `data/translation.json`, and tell the user. Known
-   case: 5.19, "mirth" for "birth".
+   cases: 5.19, "mirth" for "birth"; 5.3, second line missing; 6.30, first clause garbled; 6.35,
+   "untamable" for "hard to restrain"; 6.1, "afire" for "a fire".
 
 ## How the code is organized
 
@@ -65,7 +67,7 @@ The grep must print nothing. The first one must end in "Build completed successf
   Ch 13). It asserts nothing except that time is preordered.
 - **`Gita/ChNN.lean`**, each with the same parts:
   - a vocabulary class for new words (`ActionVocab` in Ch 3, `KnowledgeVocab` in Ch 4,
-    `RenunciationVocab` in Ch 5);
+    `RenunciationVocab` in Ch 5, `MeditationVocab` in Ch 6);
   - `class Textual`: premises named `bg_N_verse`;
   - `class Interp`: bridges, named `interp_…` in Ch 2 and `interp_bg_N_…` from Ch 3 on;
   - theorems whose signatures list exactly the premise classes they use, for example
@@ -76,16 +78,19 @@ The grep must print nothing. The first one must end in "Build completed successf
   Selves, and who is `lost` when. Instances: `wheel` (finite), `line` (time is `Nat`),
   `twoEras` (Arjuna is lost, then freed). `Reading` bundles the added vocabularies and `AllHold`
   all premises. Main results: `finite_model`, `linear_time_model`, `one_self_model`,
-  `many_selves_model`, `not_degenerate`, `obedient_arjuna_model`, and `ChNN.consistent`.
+  `many_selves_model`, `not_degenerate`, `obedient_arjuna_model`, `fallen_yogi_model` (6.37–45 really happen to someone), and
+  `ChNN.consistent`. `Destined p t` says that a time when `p` is not lost always lies ahead.
 - **`COVERAGE.md`**: totals, one row per verse, forward references, and the numbered
-  interpretive decisions (1–27 so far). Edit it directly.
+  interpretive decisions (1–38 so far). Edit it directly.
 
 ## Steps for a new chapter
 
 1. Read the verses and look for clashes with accepted premises.
 2. Write `Gita/ChNN.lean` and import it in `Gita.lean`, before `Gita.Model`.
 3. In `Model.lean`: interpret the new vocabulary, prove `textualₙ` and `interpₙ`, add fields to
-   `Reading` and `AllHold`, extend `reading` and `all_hold`, and add `ChNN.consistent`. Keep
+   `Reading` and `AllHold`, extend `reading` and `all_hold`, and add `ChNN.consistent` (the last
+   chapter's version quantifies over `Reading`, so rewrite the previous one to list its
+   vocabularies, as `Ch05.consistent` does). Keep
    `obedient_arjuna_model` true: it shows that the teaching can be followed.
 4. Build, grep, and run the audit below.
 5. Update `COVERAGE.md`: a row for every verse, and the lists of unused premises in the
@@ -105,11 +110,18 @@ a verse of content:
 | `RenouncesActions` / performing no act | 5.2 against 3.5 | `Ch05.renunciation_is_not_inaction` |
 | `ForPurification` / `SeeksResult` | 5.11 against 2.47 | `Ch05.purification_is_not_a_sought_result` |
 | `Ignorant` / lacking `HasKnowledge` | 5.15 against 4.38 | `Ch05.ignorance_is_not_lack_of_knowledge` |
+| `Monk` / `RenouncesActions` | 6.2 against 5.2, 5.6 (empties them; not a contradiction) | `Ch06.monk_is_not_the_renouncer_of_5_2` |
+| `.inaction` as the means / performing no act | 6.3 against 3.5 | `Ch06.inaction_is_not_performing_nothing` |
+| `SelfRevealed` / `ManifestAt` | 6.7 against 2.25 | `Ch06.revealed_is_not_manifest` |
+| `DeplorableEnd` / `Ruined` | 6.40 against 2.62–63 | `Ch06.deplorable_end_is_not_ruin` |
+| `Disciplined` / `Practices`, `Strives` | having yoga releases, but 6.41 has the fallen reborn | `Ch06.fallen_did_not_have_yoga` |
+| `MindControlled` / `SensesControlled` | 2.61 is immediate, 6.35 takes practice | see decision 35 |
 | `Withdrawn` / `Abstinent` / `OrgansRestrained` | 2.58, 2.59, 3.6 | see `Ch02.bg_2_59` |
 
 Rebirth (2.22) applies only to those not `Released`. One Self or many is deliberately
 undecided; do not settle it without asking the user. 5.7's "the Self of the selves of all beings"
-was left out for this reason (`Ch05.bg_5_7_one_self`). **The user decided to settle the question
+was left out for this reason (`Ch05.bg_5_7_one_self`), and 6.29–32 were encoded as ways of seeing
+(`Ch06.bg_6_29_one_self`). **The user decided to settle the question
 at Chapter 13, not before; raise it with them there.** Verses to weigh, checked in the data:
 
 - toward one Self: 10.20, 13.3 (one knower in all the fields), 13.17 ("undivided, appears
@@ -129,6 +141,9 @@ top of the finished base, with no chapter depending on them.
 
 ## Results worth reusing
 
+- `Ch06.yogi_is_released`: `Disciplined` (*yukta*) gives no desire, no result sought, enlightened,
+  released and unbound. `Ch06.bg_6_1`: doing one's duty without seeking results gives all of that.
+- `Ch06.fallen_is_freed_in_the_end`: the whole answer to 6.37.
 - `Ch05.in_brahman_is_released`: `InBrahman` gives steady, enlightened, released and unbound, at
   once. Any later verse that ends in "established in Brahman" now gets release for free.
 - `Ch05.bg_5_26`: controlled senses and Knowledge give `OneWithBrahman`.
@@ -144,6 +159,8 @@ top of the finished base, with no chapter depending on them.
   `Performs` / `ReallyDoes`.
 - **Also accepted (Ch 5):** decisions 20–27, including `interp_bg_5_sankhya_renounces`, and
   waiting for Ch 13 on "the Self of the selves of all beings" (5.7).
+- **Also accepted (Ch 6):** the four `interp_bg_6_…` bridges and decisions 28–38, including the
+  literal reading of 6.1–2.
 - **Presented without objection, not explicitly accepted:** the other seven Ch 2 bridges.
 
 ## Open forward references
@@ -155,21 +172,22 @@ top of the finished base, with no chapter depending on them.
 | `interp_bg_3_alms_not_kshatriya` | 18.43 |
 | `interp_bg_3_own_duty_obligatory` | 18.48 |
 | `interp_bg_5_sankhya_renounces` | 18.49 |
+| `interp_bg_6_highest_goal_releases` | 8.21 |
 
 Also left for later: the renunciation half of 3.4 (Ch 18; Ch 5 did not take it up), 3.33
-(compare 18.59), and what `RenouncesActions` amounts to (6.1–2, 18.2).
+(compare 18.59), and what `RenouncesActions` amounts to (18.2, 18.11; Ch 6 kept it apart from the
+monk of 6.1–2).
 
-## First look at Chapter 6
+## Points to carry into later chapters
 
-Only 6.1–4 have been read. These are points noticed, not decisions:
+Chapter 7 has not been read yet. From Chapter 6:
 
-- **6.1–2 call the karma-yogi a monk** and say that what is called monasticism *is* yoga, while
-  5.2 ranks karma-yoga above renunciation. Compare `RenouncesActions`, `ConstantRenouncer` and
-  `RenouncesMentally` before adding a word. 6.1 also denies that the "actionless" one is a monk,
-  which agrees with `Ch05.renunciation_is_not_inaction`.
-- **6.3 may clash with 3.5:** once one has ascended to yoga, "inaction alone" is the means, but
-  nobody is ever without action.
-- **The practice of 5.27** is kept as data (`Ch05.bg_5_27_practice`), for Chapter 6 to develop.
+- `DevotionVocab.Devoted`, `MindOnKrishna`, `AbidesInKrishna` (Ch 6) and `AttainsKrishna` (Ch 4)
+  are ready for chapters 7–12. The last two are not linked; 8.14–16 may do it.
+- Not encoded, and likely to return: honor and dishonor (6.7; see 12.18, 14.25), treating stone and
+  gold alike (6.8), transcending Vedic rituals (6.44).
+- 6.46 ranks the yogi above "those of knowledge", while 4.38 praises Knowledge most. The two
+  "knowledges" are not linked. Compare 7.17–18 and 12.12.
 
 ## Lean pitfalls met so far
 
@@ -200,7 +218,7 @@ import Lean
 import Gita
 open Lean Elab Command
 
-def chapters := [`Gita.Ch02, `Gita.Ch03, `Gita.Ch04, `Gita.Ch05]
+def chapters := [`Gita.Ch02, `Gita.Ch03, `Gita.Ch04, `Gita.Ch05, `Gita.Ch06]
 def classes := chapters.flatMap fun c => [c ++ `Textual, c ++ `Interp]
 
 /-- Premises used by `n`, directly or through other project declarations. -/

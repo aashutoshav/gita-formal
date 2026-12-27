@@ -8,7 +8,8 @@ Source: Swami Gambirananda's translation in `data/gita.json`.
 | 3 | 43 | 29 | 14 | Complete |
 | 4 | 42 | 28 | 14 | Complete |
 | 5 | 29 | 28 | 1 | Complete |
-| 1, 6–18 | 515 | 0 | 0 | Not started |
+| 6 | 47 | 34 | 13 | Complete |
+| 1, 7–18 | 468 | 0 | 0 | Not started |
 
 "Formalized" means at least one premise, definition or theorem encodes the verse. It does not
 mean that every phrase is encoded; the Notes column says what was left out.
@@ -18,15 +19,16 @@ mean that every phrase is encoded; the Notes column says what was left out.
 - 61 textual premises (`Ch02.Textual`)
 - 12 interpretive bridges (`Ch02.Interp`)
 - 46 theorems in `Ch02.lean`
-- Consistency: `Ch02.consistent`; jointly with chapters 3 to 5, `Ch05.consistent`
+- Consistency: `Ch02.consistent`; jointly with chapters 3 to 6, `Ch06.consistent`
 
 The premises are fields of the classes `Textual` and `Interp`, not Lean `axiom`s. That is what
 makes consistency provable inside Lean. `#print axioms` on any theorem shows at most Lean's
 own `propext`, `Classical.choice` and `Quot.sound`.
 
-No theorem in chapters 2 to 5 uses these 5 premises yet: `bg_2_15`, `bg_2_23`, `bg_2_25_unmanifest`, `bg_2_34`, `bg_2_52`.
+No theorem in chapters 2 to 6 uses these 2 premises yet: `bg_2_23`, `bg_2_34`.
 Chapter 3 put five more to use that chapter 2 had left idle: `bg_2_49`, `bg_2_55`, `bg_2_57`,
-`bg_2_59_vision` and `bg_2_61`. Chapter 4 did the same for `bg_2_56`.
+`bg_2_59_vision` and `bg_2_61`. Chapter 4 did the same for `bg_2_56`,
+and chapter 6 for `bg_2_15`, `bg_2_25_unmanifest` and `bg_2_52`.
 
 ## Chapter 2 verse by verse
 
@@ -113,8 +115,8 @@ Chapter 3 put five more to use that chapter 2 had left idle: `bg_2_49`, `bg_2_55
 - Consistency of chapters 2 and 3 together: `Ch03.consistent`, from `Model.finite_model`
 - `Core.lean` and `Ch02.lean` were not changed
 
-No theorem in chapters 3 to 5 uses these 3 premises yet: `bg_3_4`, `bg_3_7`, `bg_3_32`.
-Chapter 5 put `bg_3_5_gunas` and `bg_3_31` to use.
+No theorem in chapters 3 to 6 uses these 2 premises yet: `bg_3_7`, `bg_3_32`.
+Chapter 5 put `bg_3_5_gunas` and `bg_3_31` to use, and chapter 6 `bg_3_4`.
 
 ### Forward references
 
@@ -185,7 +187,7 @@ Bridges that a later chapter may turn into a derived result. The cited verses we
 - Consistency of chapters 2 to 4 together: `Ch04.consistent`, from `Model.finite_model`
 - `Core.lean`, `Ch02.lean` and `Ch03.lean` were not changed
 
-No theorem in chapters 4 or 5 uses these 8 premises yet: `bg_4_3`, `bg_4_5_krishna`, `bg_4_5_arjuna`, `bg_4_7`, `bg_4_9_attains`, `bg_4_14_knower`, `bg_4_23`, `bg_4_35_sees`.
+No theorem in chapters 4 to 6 uses these 8 premises yet: `bg_4_3`, `bg_4_5_krishna`, `bg_4_5_arjuna`, `bg_4_7`, `bg_4_9_attains`, `bg_4_14_knower`, `bg_4_23`, `bg_4_35_sees`.
 
 ### Forward references
 
@@ -254,7 +256,13 @@ project author.
 - Consistency of chapters 2 to 5 together: `Ch05.consistent`, from `Model.finite_model`
 - `Core.lean` and chapters 2 to 4 were not changed
 
-No theorem uses these 3 premises yet: `bg_5_4_fools`, `bg_5_12_peace`, `bg_5_21_self`.
+No theorem in chapters 5 or 6 uses these 2 premises yet: `bg_5_4_fools`, `bg_5_12_peace`.
+Chapter 6 put `bg_5_21_self` to use.
+
+**A gap in the source, found while working on chapter 6.** The English of 5.3 in `data/gita.json`
+lacks the verse's second line. The Sanskrit continues: "free from the pairs of opposites, he is
+easily freed from bondage". Chapter 5 was not changed; the missing line is now a theorem,
+`Ch06.constant_renouncer_is_released`.
 
 ### Forward references
 
@@ -262,9 +270,8 @@ No theorem uses these 3 premises yet: `bg_5_4_fools`, `bg_5_12_peace`, `bg_5_21_
 |---|---|---|
 | `interp_bg_5_sankhya_renounces` | Those who follow Sankhya are the ones who renounce actions | 18.49: supreme perfection is attained through monasticism |
 
-The bridge is accepted by the project author. What `RenouncesActions` means should also be
-compared with 6.1–2 (what is called monasticism is yoga, and the actionless one is no monk) and
-18.2 (renunciation is giving up actions done with a desire for reward).
+The bridge is accepted by the project author. `RenouncesActions` was compared with 6.1–2 in
+chapter 6 and kept apart from its monk (decision 28). Still to compare: 18.2 (renunciation is giving up actions done with a desire for reward).
 
 ## Chapter 5 verse by verse
 
@@ -301,6 +308,91 @@ compared with 6.1–2 (what is called monasticism is yoga, and the actionless on
 | 5.27 | – | – | `bg_5_28`<br>`bg_5_27_practice` | `bg_2_61`<br>`steady_is_released` | Practice kept as data; compare Ch 6 |
 | 5.28 | – | – | `bg_5_28` | `bg_2_61`<br>`steady_is_released` | Derived; no new premise. Shares its translation with 5.27 |
 | 5.29 | `bg_5_29` | – | `bg_5_29` | `bg_2_70` | The three titles are one predicate |
+
+## Chapter 6 totals
+
+- 32 textual premises (`Ch06.Textual`)
+- 4 interpretive bridges (`Ch06.Interp`), one of them a forward reference
+- 30 theorems in `Ch06.lean`
+- Consistency of chapters 2 to 6 together: `Ch06.consistent`, from `Model.finite_model`.
+  `Model.fallen_yogi_model` shows that someone can really fall from yoga and later be released.
+- `Core.lean` and chapters 2 to 5 were not changed
+
+No theorem uses these 4 premises yet: `bg_6_30`, `bg_6_31`, `bg_6_32`, `bg_6_46`.
+
+The four bridges and decisions 28 to 38 are accepted by the project author.
+
+### Bridges
+
+| Bridge | Assumes | Possibly discharged by |
+|---|---|---|
+| `interp_bg_6_constant_renouncer_is_monk` | The constant renouncer of 5.3 is a monk in the sense of 6.1 | – |
+| `interp_bg_6_seeking_is_expecting` | Whoever seeks the result of an act has expectations | – |
+| `interp_bg_6_yoga_is_good` | The one who falls from yoga was engaged in good | – |
+| `interp_bg_6_highest_goal_releases` | The highest Goal is release | 8.21: the supreme Goal, from which they do not return |
+
+### Flaws in the English of the data
+
+| Verse | In the data | Sanskrit | What was done |
+|---|---|---|---|
+| 6.30 | "I do not lose sight of him, and he also is not lost to My vision" (the same thing twice) | "I am not lost to him, and he is not lost to Me" | Only the second clause is a premise |
+| 6.35 | The mind is "untamable", yet "can be brought under control" | *durnigraha*, "hard to restrain" | "Untamable" is not encoded |
+| 6.1 | "does not keep afire" | *niragni*, "without a fire" | Not encoded |
+| 5.3 | The second line is missing | "free from the pairs of opposites, he is easily freed from bondage" | Proved: `Ch06.constant_renouncer_is_released` |
+
+## Chapter 6 verse by verse
+
+"Reused" lists earlier declarations that the row's theorems use directly.
+
+| Verse | Textual premise | Bridge | Theorem or definition | Reused from Ch 2–5 | Notes |
+|---|---|---|---|---|---|
+| 6.1 | `bg_6_1` | `interp_bg_6_seeking_is_expecting` | `bg_6_1`<br>`bg_6_1_not_by_restraint` | `bg_2_51`<br>`bg_3_4` | See decisions 28 and 29. That the actionless one is no monk is derived. "Does not keep [a] fire" not encoded; the data has "afire" |
+| 6.2 | `bg_6_2_same`<br>`bg_6_2_expectations` | `interp_bg_6_seeking_is_expecting`<br>`interp_bg_6_constant_renouncer_is_monk` | `yogi_is_released`<br>`constant_renouncer_is_released`<br>`monk_is_not_the_renouncer_of_5_2` | `bg_2_51`<br>`ConstantRenouncer` | See decisions 28 and 31 |
+| 6.3 | `bg_6_3_wishes`<br>`bg_6_3_ascended` | – | `inaction_is_not_performing_nothing`<br>`bg_6_3_inaction`<br>`ascended_comes_to_inaction`<br>`bg_6_3_stages` | `bg_3_5`<br>`bg_5_21_self`<br>`steady_inaction_in_action` | See decision 30 |
+| 6.4 | – | – | `Ascended` | `Unattached` | Definitional verse |
+| 6.5 | – | – | `bg_6_5` | – | Derived from 6.6. "One should save oneself by oneself" not encoded. See decision 32 |
+| 6.6 | `bg_6_6_friend`<br>`bg_6_6_enemy` | – | `bg_6_5` | – | "Conquered" read as 6.7's control of body and organs |
+| 6.7 | `bg_6_7_revealed`<br>`bg_6_7_poised` | – | `bg_6_7`<br>`revealed_is_not_manifest` | `bg_2_15`<br>`bg_2_25_unmanifest`<br>`bg_2_61`<br>`steady_has_yoga` | "Honor and dishonor" not encoded. See decision 33 |
+| 6.8 | – | – | `bg_6_8` | `bg_2_61`<br>`bg_2_66_wisdom`<br>`interp_2_55_marks` | Derived; no new premise. Treating gold and stone alike is read as desiring neither |
+| 6.9 | `bg_6_9` | – | `bg_6_9_learned`<br>`bg_6_9_persons` | `bg_5_18` | The persons are listed as data |
+| 6.10 | – | – | `bg_6_10_practice` | – | Data. Practice; the word `Practices` stands for 6.10–14 |
+| 6.11 | – | – | `bg_6_10_practice` | – | Data. Practice |
+| 6.12 | – | – | `bg_6_10_practice` | – | Data. Practice |
+| 6.13 | – | – | `bg_6_10_practice` | – | Data. Practice |
+| 6.14 | – | – | `bg_6_10_practice` | – | Data. Practice |
+| 6.15 | `bg_6_15` | – | `bg_6_15_arjuna` | `bg_2_52` |  |
+| 6.16 | `bg_6_16` | – | `bg_6_17` | – |  |
+| 6.17 | – | – | `Moderate`<br>`bg_6_17` | – | Derived from 6.16 and 6.23. Moderate effort in works not encoded |
+| 6.18 | `bg_6_18` | – | `bg_6_18_knower` | `bg_3_43` | "Rests in the Self" reuses 2.53's `SteadfastInSelf` |
+| 6.19 | – | – | – | – | Data. Simile |
+| 6.20 | – | – | `Absorption`<br>`bg_6_20` | `bg_2_66` | Definitional, with 6.21 |
+| 6.21 | `bg_6_21_happy`<br>`bg_6_21_unswerving` | – | `Absorption`<br>`bg_6_20` | `bg_2_66`<br>`bg_2_70_happy` | "Does not swerve from Reality" read as: goes on seeing the Self |
+| 6.22 | `bg_6_22` | – | `bg_6_20` | `bg_2_70_happy` | No other acquisition being superior is derived, read as desiring no object |
+| 6.23 | `bg_6_23` | – | `bg_6_20`<br>`bg_6_17` | – | Read in one direction only. "Should be practiced with perseverance" not encoded |
+| 6.24 | `bg_6_24` | – | `yogi_is_released`<br>`bg_6_3_inaction` | – | Only "desires that arise from thoughts" is encoded; the rest is exhortation. See decision 31 |
+| 6.25 | – | – | – | – | Data. Practice |
+| 6.26 | – | – | – | – | Data. Practice |
+| 6.27 | `bg_6_27` | – | `bg_6_27` | `bg_2_72_no_relapse`<br>`no_desire_no_sin` | "Untainted" is redundant. "Alone" not encoded |
+| 6.28 | `bg_6_28` | – | `bg_6_28` | `bg_2_66` | "Easily" not encoded |
+| 6.29 | `bg_6_29` | – | `bg_6_29`<br>`bg_6_29_either_way`<br>`bg_6_29_one_self` | `bg_2_24_omnipresent`<br>`bg_2_66_wisdom`<br>`bg_5_19`<br>`Ch05.bg_5_20` | See decision 34 |
+| 6.30 | `bg_6_30` | – | – | – | The data garbles the first clause, "I am not lost to him"; it is left out. See decision 34 |
+| 6.31 | `bg_6_31` | – | – | – | "Unity" not analyzed. See decision 34 |
+| 6.32 | `bg_6_32` | – | – | – | See decision 38 |
+| 6.33 | – | – | `bg_6_35_answer` | – | Data. Arjuna's objection; answered at 6.35–36 |
+| 6.34 | – | – | – | – | Data. Arjuna's objection |
+| 6.35 | `bg_6_35` | – | `bg_6_35_answer`<br>`bg_6_15_arjuna` | `bg_2_52` | "Detachment" reuses `Dispassionate`. The data's "untamable" is *durnigraha*, "hard to restrain". See decision 35 |
+| 6.36 | `bg_6_36` | – | `bg_6_35_answer` | – | "Difficult" not encoded. See decision 35 |
+| 6.37 | – | – | `FallenFromYoga`<br>`fallen_did_not_have_yoga` | `bg_2_51_unborn` | Arjuna's question, encoded as a definition; answered by `fallen_is_freed_in_the_end` |
+| 6.38 | – | – | `deplorable_end_is_not_ruin` | – | Data. Arjuna's question |
+| 6.39 | – | – | – | – | Data. Arjuna's question |
+| 6.40 | `bg_6_40` | `interp_bg_6_yoga_is_good` | `bg_6_40`<br>`deplorable_end_is_not_ruin` | `bg_2_62_anger`<br>`bg_2_63_memory`<br>`bg_2_63_understanding`<br>`bg_2_63_ruin`<br>`anger_ruins` | The general rule is the premise; the claim about the fallen yogi is derived. See decision 36 |
+| 6.41 | `bg_6_41` | – | `fallen_is_born_again`<br>`fallen_did_not_have_yoga` | `bg_2_51_unborn` | "Eternal years" cannot be endless, since a birth follows |
+| 6.42 | `bg_6_41` | – | `fallen_is_born_again` | – | One premise with 6.41. "More difficult to come by" not encoded |
+| 6.43 | `bg_6_43` | – | `fallen_is_freed_in_the_end` | – |  |
+| 6.44 | – | – | – | – | Data. The seeker's transcending Vedic rituals is not encoded; compare 2.42–46 |
+| 6.45 | `bg_6_45` | `interp_bg_6_highest_goal_releases` | `fallen_is_freed_in_the_end` | – | See decision 37 |
+| 6.46 | `bg_6_46` | – | `bg_6_47_arjuna` | `bg_2_31`<br>`interp_arjuna_kshatriya`<br>`interp_bg_3_own_duty_obligatory` | The premise itself is not used yet. "Those of knowledge" is not linked to `HasKnowledge`, which 4.38 praises |
+| 6.47 | `bg_6_47` | – | `bg_6_47_arjuna` | – | See decision 38 |
 
 ## Interpretive decisions
 
@@ -387,6 +479,40 @@ From chapter 5. All are accepted by the project author.
     sufficient for release (`in_brahman_is_released`), and 5.26 drops 2.72's condition of life's
     end (`bg_5_26`).
 
+From chapter 6. All are accepted by the project author.
+
+28. **The monk of 6.1–2 is not the renouncer of 5.2.** Of chapter 5's three notions, only
+    constant renunciation (5.3) is linked to him, and in one direction, through
+    `interp_bg_6_constant_renouncer_is_monk`. If the *path* of renunciation (5.2) were joined too,
+    5.2 would rank yoga above itself (`monk_is_not_the_renouncer_of_5_2`). Giving up actions
+    mentally (5.13) stays apart, since neither chapter says that it is the same.
+29. **6.1–2 are taken literally.** Whoever does his duty without depending on the result *is* a
+    monk and a yogi, now, and so by 2.51 is released (`bg_6_1`). 3.19 promised the highest only
+    "then or later". The alternative is to hear 6.1 as praise.
+30. **The "inaction" of 6.3 is not performing nothing.** Given 3.5, that reading would leave nobody
+    who has ascended to yoga (`inaction_is_not_performing_nothing`). It can be the "inaction in
+    action" of 4.18 (`bg_6_3_inaction`).
+31. **"Expectations" (6.2), "thought" (6.4) and "thoughts" (6.24) are one predicate,** because all
+    three translate *saṅkalpa*. Seeking a result counts as having expectations, through
+    `interp_bg_6_seeking_is_expecting`.
+32. **"Self" in 6.5–6 is the person's body, mind and organs,** as 6.7 says, and not the *atman*.
+33. **The supreme Self "becomes manifest" (6.7) to the yogi, not in the world.** Otherwise it
+    clashes with 2.25 (`revealed_is_not_manifest`).
+34. **6.29–31 are about how the yogi sees.** Whether there is one Self stays open (decisions 2
+    and 26). By 2.24 every Self is in everything in any case (`bg_6_29_either_way`), and
+    `bg_6_29_one_self` shows which stronger reading would decide the question.
+35. **Control of the mind (6.35–36) is not control of the senses (2.61).** 2.61 gives steady wisdom
+    at once, while Arjuna is told that the mind takes long practice. "Can" is read as "then or
+    later does", since the logic has no modality.
+36. **The "ruin" that 6.40 denies is not the ruin of 2.63.** Otherwise nobody who desires anything
+    or is deluded could be a fallen yogi (`deplorable_end_is_not_ruin`).
+    `interp_bg_6_yoga_is_good` supplies the step from "no one engaged in good" to him.
+37. **Striving succeeds in the end (6.45),** over however many births, for everyone who strives.
+    Through `interp_bg_6_highest_goal_releases` the highest Goal is release. When he falls, the
+    fallen yogi does not have yoga (`fallen_did_not_have_yoga`).
+38. **"Best of yogis" (6.32, 6.47) does not single out one kind of person,** since the two verses
+    describe it differently.
+
 ## Where the schools differ
 
 Notes only: nothing here is a premise, and no theorem depends on it. A row is added only when one
@@ -396,8 +522,10 @@ commentaries. Check them against the commentaries before relying on them.
 
 | Question | Verses | Advaita (Shankara) | Vishishtadvaita (Ramanuja) | Dvaita (Madhva) | Our encoding |
 |---|---|---|---|---|---|
-| Is there one Self or many? | 2.12, 4.35, 5.7; later 13.3, 13.17, 15.7, 18.20–21 | One; plurality is only apparent | Many and real, alike in nature, belonging to God | Many and real, distinct from God and from one another | Open until chapter 13 (decisions 2 and 26). `one_self_model` and `many_selves_model` show that the premises so far fit either answer |
-| Is release possible while still living? | 2.51, 2.72, 5.19–20, 5.26 | Yes | Generally no; only after death | God may be seen directly while living; full release comes after death | Yes (decision 27). **This is not neutral:** it leans toward Advaita |
+| Is there one Self or many? | 2.12, 4.35, 5.7, 6.29–32; later 13.3, 13.17, 15.7, 18.20–21 | One; plurality is only apparent | Many and real, alike in nature, belonging to God | Many and real, distinct from God and from one another | Open until chapter 13 (decisions 2, 26 and 34). `one_self_model` and `many_selves_model` show that the premises so far fit either answer |
+| Is release possible while still living? | 2.51, 2.72, 5.19–20, 5.26, 6.1 | Yes | Generally no; only after death | God may be seen directly while living; full release comes after death | Yes (decision 27). **This is not neutral:** it leans toward Advaita |
+| Is one who does his duty without depending on the result literally a renouncer? | 6.1–2; compare 5.2–3 and 18.11 | No; he is called one in praise. Formal renunciation goes with the path of knowledge | Yes; knowledge is contained in his action. (Adidevananda's 6.2 in `data/translation.json` adds "Jnana Yoga" and "Karma Yoga") | Yes, broadly: renunciation is giving up desire | Yes (decision 29). **This is not neutral:** it leans away from Advaita |
+| What is the "inaction" of 6.3? | 6.3; compare 3.5, 4.18 and 18.11 | Withdrawal from all works | Tranquility; works continue until the vision of the self is won | Not looked into | Not performing nothing, given 3.5 (decision 30). **This is not neutral:** it does not fit the Advaita reading if withdrawal is taken literally |
 
 The translation is itself not neutral: Swami Gambirananda follows Shankara, and his wording leans
 that way, for example in 5.7. The two models vary only the number of Selves; they do not represent

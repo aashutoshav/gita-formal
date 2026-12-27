@@ -4,7 +4,7 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 
 ## Where things stand
 
-- Chapters 2 to 16 are formalized, build cleanly, and are pushed to `main`. Chapters 2 to 15 are accepted by the user. In Chapter 16 only decision 160 is.
+- Chapters 2 to 16 are formalized, accepted by the user, build cleanly, and are pushed to `main`.
   Repository: https://github.com/aashutoshav/gita-formal.
 - With chapter 8 the user had 2.22 in `Ch02.lean` and 6.41 and 6.43 in `Ch06.lean` corrected.
 - At Chapter 13 the user decided that **one Self or many stays open** (decision 114).
@@ -14,7 +14,7 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 - At Chapter 15 the user decided that **reaching the highest Goal is the same as attaining Krishna** (decision 145,
   bridge `interp_bg_15_goal_is_attaining_krishna`). Decisions 146–159 are accepted too.
 - At Chapter 16 the user decided that **whether the demoniac are lost forever stays open** (decision 160): keep `demoniac_later_freed_model` and `lost_forever_model` true.
-- **Pending: the user's verdict on the bridge of Chapter 16 and decisions 161–171.** They asked for the commit before reviewing them. On a yes, add "Accepted by the project author" as in the other chapters.
+  The bridge `interp_bg_16_demoniac_is_evildoer` and decisions 161–171 are accepted too.
 - **Next: Chapter 17.** Chapters 1, 17 and 18 are untouched.
 
 | Chapter | Encoded | Data | Textual premises | Bridges | Theorems |
@@ -371,7 +371,7 @@ top of the finished base, with no chapter depending on them.
 - **Decided after Ch 14:** the corrections of 3.43, 3.31 and 3.20 (decisions 142–144). The translator's readings in 2.51, 2.53, 3.9, 3.15 and
   3.42 were pointed out and left as they are, with no explicit verdict.
 - **Decided (Ch 15):** reaching the highest Goal is attaining Krishna (decision 145). **Also accepted:** decisions 146–159.
-- **Decided (Ch 16):** whether the demoniac are lost forever stays open (decision 160). **Not yet reviewed:** `interp_bg_16_demoniac_is_evildoer` and decisions 161–171.
+- **Decided (Ch 16):** whether the demoniac are lost forever stays open (decision 160). **Also accepted:** `interp_bg_16_demoniac_is_evildoer` and decisions 161–171.
 - **Rule of thumb from 2.22, 6.41 and 6.43:** a premise about rebirth should apply at life's end, not at
   any moment, and should say that the body is new (decisions 51, 61 and 62).
 - **Presented without objection, not explicitly accepted:** the other seven Ch 2 bridges.

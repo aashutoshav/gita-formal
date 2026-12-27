@@ -99,7 +99,9 @@ inductive Gate | desire | anger | greed
   deriving DecidableEq, Repr
 
 class NatureVocab [World] where
-  /-- Is born to that nature (*abhijāta*, 16.3–5), in the birth the person has at that time. -/
+  /-- Is born to that nature (*abhijāta*, 16.3–5), in the birth the person has at that time.
+
+  **Accepted by the project author.** -/
   BornTo : Nature → Person → Time → Prop
   /-- Has that nature now. `HasNature .demoniac` is said of "the demoniacal persons" of 16.7–18. -/
   HasNature : Nature → Person → Time → Prop
@@ -115,7 +117,9 @@ class NatureVocab [World] where
   HoldsFalseNotions : Person → Time → Prop
   /-- Hates Krishna (16.18). -/
   HatesKrishna : Person → Time → Prop
-  /-- Falls into hell from there (*naraka*, 16.16, 16.21). Not identified with `DeplorableEnd` (6.40). How long it lasts is not said. -/
+  /-- Falls into hell from there (*naraka*, 16.16, 16.21). Not identified with `DeplorableEnd` (6.40). How long it lasts is not said.
+
+  **Accepted by the project author.** -/
   EntersHell : Person → Time → Prop
   /-- Is cast by Krishna into demoniac wombs, from the life then ending (16.19). No act of his in the sense of 4.13; see `casting_is_not_hating`.
 
@@ -176,7 +180,9 @@ def GateOpen (p : Person) (t : Time) : Gate → Prop
   | .greed => Greedy p t
 
 /-- 16.22, "freed from these three gates" (*vimukta*). Read as: from now on none of them is open. A single moment without desire is not enough, since
-one may have that by dying in sattva and still be born again (14.14). -/
+one may have that by dying in sattva and still be born again (14.14).
+
+**Accepted by the project author.** -/
 def FreedFromGates (p : Person) (t : Time) : Prop := ∀ t', t ≼ t' → ∀ g, ¬ GateOpen p t' g
 
 /-! ## Textual premises -/
@@ -184,19 +190,27 @@ def FreedFromGates (p : Person) (t : Time) : Prop := ∀ t', t ≼ t' → ∀ g,
 class Textual : Prop where
   -- The two natures
   /-- 16.1–3: these arise in one born to the divine nature. Read of each quality by itself, then or later. The verse does not say that one must have
-  them all, or all at once. -/
+  them all, or all at once.
+
+  **Accepted by the project author.** -/
   bg_16_3 : ∀ p t, BornTo .divine p t → ∀ q, ∃ t', t ≼ t' ∧ ShowsDivine p t' q
-  /-- 16.4: and these in one born to the demoniac nature. -/
+  /-- 16.4: and these in one born to the demoniac nature.
+
+  **Accepted by the project author.** -/
   bg_16_4 : ∀ p t, BornTo .demoniac p t → ∀ v, ∃ t', t ≼ t' ∧ ShowsDemoniac p t' v
   /-- 16.5: the divine nature is *for* liberation. Read as: whoever has it is released, then or later. (That the demoniac is for bondage is proved in
-  `bg_16_5_bondage`.) -/
+  `bg_16_5_bondage`.)
+
+  **Accepted by the project author.** -/
   bg_16_5 : ∀ p t, HasNature .divine p t → ∃ t', t ≼ t' ∧ Released p t'
   /-- 16.5: "you are born to the divine nature". -/
   bg_16_5_arjuna : BornTo .divine arjuna now
   -- The demoniac, as long as they are so
   /-- 16.7: they do not understand what should be done and what should not. -/
   bg_16_7_knows : ∀ p t, HasNature .demoniac p t → ¬ KnowsWhatToDo p t
-  /-- 16.7: neither purity, nor good conduct, nor truth is found in them. -/
+  /-- 16.7: neither purity, nor good conduct, nor truth is found in them.
+
+  **Accepted by the project author.** -/
   bg_16_7_lacks : ∀ p t, HasNature .demoniac p t → ¬ ShowsDivine p t .purity ∧ ¬ GoodConduct p t ∧ ¬ ShowsDivine p t .truthful
   /-- 16.10: they give themselves up to insatiable desire. -/
   bg_16_10_desire : ∀ p t, HasNature .demoniac p t → ∃ o, Desires p o t
@@ -207,11 +221,15 @@ class Textual : Prop where
   bg_16_15 : ∀ p t, HasNature .demoniac p t → ShowsDemoniac p t .ignorance
   /-- 16.16: they are engrossed in enjoyments. -/
   bg_16_16_engrossed : ∀ p t, HasNature .demoniac p t → DelightsInEnjoyment p t
-  /-- 16.16: they fall into a foul hell. Read of life's end. -/
+  /-- 16.16: they fall into a foul hell. Read of life's end.
+
+  **Accepted by the project author.** -/
   bg_16_16_hell : ∀ p t, AtLifesEnd p t → HasNature .demoniac p t → EntersHell p t
   /-- 16.18: they resort to arrogance and anger. -/
   bg_16_18_resort : ∀ p t, HasNature .demoniac p t → ShowsDemoniac p t .arrogance ∧ ShowsDemoniac p t .anger
-  /-- 16.18: they hate Me in their own and others' bodies, and find fault. Whose Self he is there is not said. -/
+  /-- 16.18: they hate Me in their own and others' bodies, and find fault. Whose Self he is there is not said.
+
+  **Accepted by the project author.** -/
   bg_16_18_hate : ∀ p t, HasNature .demoniac p t → HatesKrishna p t ∧ FaultFinder p t
   /-- 16.19: those hateful, cruel ones I unceasingly cast, in the cycles of birth, into demoniac wombs. Read of life's end: at *every* such death of one who is
   then demoniac (that is "unceasingly"), another birth follows, of a demoniac womb. It does not say that one stays demoniac.
@@ -226,21 +244,33 @@ class Textual : Prop where
   bg_16_20 : ∀ p t, AtLifesEnd p t → InDemoniacWomb p t → Deluded p t → ¬ AttainsKrishna p t → ∃ t', t ≼ t' ∧ InLowerState p t'
   -- The three gates
   /-- 16.21: the gate of hell is threefold: desire, anger, greed. Read as: whoever falls into hell does so through one of them. It does not say that
-  everyone in whom one of them is found falls into hell. -/
+  everyone in whom one of them is found falls into hell.
+
+  **Accepted by the project author.** -/
   bg_16_21_gate : ∀ p t, EntersHell p t → ∃ g, GateOpen p t g
   /-- 16.21: it is ruinous to oneself. For desire and anger this is 2.62–63; what is new is greed. -/
   bg_16_21_greed : ∀ p t, Greedy p t → ∃ t', t ≼ t' ∧ Ruined p t'
-  /-- 16.21: therefore one should forsake these three. Said of everyone but Krishna, the demoniac included. -/
+  /-- 16.21: therefore one should forsake these three. Said of everyone but Krishna, the demoniac included.
+
+  **Accepted by the project author.** -/
   bg_16_21_ought : ∀ p t g, p ≠ krishna → OughtToForsake p g t
-  /-- 16.22: one freed from these practices what is good for oneself. -/
+  /-- 16.22: one freed from these practices what is good for oneself.
+
+  **Accepted by the project author.** -/
   bg_16_22_good : ∀ p t, FreedFromGates p t → PracticesOwnGood p t
-  /-- 16.22: and thereby reaches the highest Goal. -/
+  /-- 16.22: and thereby reaches the highest Goal.
+
+  **Accepted by the project author.** -/
   bg_16_22_goal : ∀ p t, FreedFromGates p t → PracticesOwnGood p t → ∃ t', t ≼ t' ∧ AtHighestGoal p t'
   -- Scripture
   /-- 16.23: whoever casts aside the injunctions of scripture and acts from desire does not attain perfection. Read as: not while doing so. (That happiness
-  and the highest Goal are not attained either is proved in `bg_16_23`.) -/
+  and the highest Goal are not attained either is proved in `bg_16_23`.)
+
+  **Accepted by the project author.** -/
   bg_16_23 : ∀ p t, CastsAsideScripture p t → (∃ o, Desires p o t) → ¬ Perfected p t
-  /-- 16.24: scripture is your authority; what it enjoins you ought to do. Said to Arjuna, of acts that fall to him. -/
+  /-- 16.24: scripture is your authority; what it enjoins you ought to do. Said to Arjuna, of acts that fall to him.
+
+  **Accepted by the project author.** -/
   bg_16_24_enjoined : ∀ a t, ScriptureEnjoins arjuna a → Occasion arjuna a t → Ought arjuna a t
   /-- 16.24: scripture is your authority also for what is not to be done. -/
   bg_16_24_forbidden : ∀ a t, ScriptureForbids arjuna a → ¬ Ought arjuna a t
@@ -250,7 +280,9 @@ class Textual : Prop where
 class Interp : Prop where
   /-- The demoniac of this chapter are the evildoers of 7.15. 7.15 says that those have "resorted to the demoniac disposition" (*āsuraṁ bhāvam*) and calls them
   "the vilest of men" (*narādhama*) and "deluded" (*mūḍha*), the words of 16.19–20. No verse says outright that the two are the same people. Without it chapter
-  7's "they do not take refuge in Me" would not be known of the demoniac. -/
+  7's "they do not take refuge in Me" would not be known of the demoniac.
+
+  **Accepted by the project author.** -/
   interp_bg_16_demoniac_is_evildoer : ∀ p t, HasNature .demoniac p t ↔ EvilDoer p t
 
 open Ch02.Textual Ch02.Interp Ch03.Textual Ch04.Textual Ch05.Textual Ch06.Textual Ch07.Textual Ch08.Textual Ch09.Textual

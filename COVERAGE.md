@@ -18,7 +18,7 @@ Source: Swami Gambirananda's translation in `data/gita.json`.
 | 13 | 35 | 30 | 5 | Complete |
 | 14 | 27 | 24 | 3 | Complete |
 | 15 | 20 | 18 | 2 | Complete |
-| 16 | 24 | 18 | 6 | Complete; most choices not yet reviewed by the project author |
+| 16 | 24 | 18 | 6 | Complete |
 | 1, 17–18 | 153 | 0 | 0 | Not started |
 
 "Formalized" means at least one premise, definition or theorem encodes the verse. It does not
@@ -1230,7 +1230,7 @@ in 15.16 Sankaranarayan has "the one that *speaks*" for the unchanging; in 15.15
 
 No theorem in chapter 16 uses these 4 premises yet: `bg_16_4`, `bg_16_5`, `bg_16_7_knows`, `bg_16_21_ought`.
 
-Decision 160 was decided by the project author. **Decisions 161 to 171 and the bridge are not yet reviewed by the project author.**
+Decision 160 was decided by the project author; the bridge and decisions 161 to 171 are accepted by the project author.
 
 ### Bridge
 
@@ -1788,8 +1788,6 @@ Corrections in chapter 3 after chapter 14, from comparing chapters 2 to 4 with t
      neither says "never". Encoded are the demoniac births at every demoniac death, and going lower; that one does not reach Krishna *while one is demoniac* is proved
      (`bg_16_20_not_reaching`). "Never" would shut such a person out from devotion, refuge, Knowledge and 16.22 for good (`if_lost_forever`). Both readings fit
      (`Model.demoniac_later_freed_model`, `Model.lost_forever_model`).
-
-Decisions 161 to 171 are not yet reviewed by the project author.
 
 161. **Being born to a nature (16.3–6) does not settle one's end.** `BornTo` is kept apart from having the nature now, and no premise ties birth to the end. If it did, nobody born to the
      demoniac nature could ever turn (`if_birth_settled_the_end`).

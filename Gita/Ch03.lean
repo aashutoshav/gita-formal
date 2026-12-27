@@ -40,7 +40,10 @@ class ActionVocab [World] where
   Obligatory : Person → Act → Prop
   /-- A duty still outstanding *for the person's own sake* (*kārya*, 3.17, 3.22). Distinct from
   `Ought`, which covers what one should do for any reason, including the good of the world
-  (3.20, 3.25). `no_need_is_not_no_ought` shows why the two must differ. -/
+  (3.20, 3.25). `no_need_is_not_no_ought` shows why the two must differ.
+
+  **Accepted by the project author:** the sage has nothing left to do for his own sake, and
+  still ought to act for the world. -/
   NeedsToDo : Person → Act → Time → Prop
   /-- Done for God (3.9, 3.30). The Sanskrit of 3.9 has *yajña*, "sacrifice"; "God" is the
   translator's reading. -/
@@ -137,7 +140,8 @@ class Textual : Prop where
   /-- 3.16: one who does not follow the wheel lives in vain, sinfully, indulging the senses.
 
   **Interpretive restriction.** We exempt the person content in the Self, because 3.17 goes on
-  "*But* that man who … is content only in the Self—for him there is no duty". -/
+  "*But* that man who … is content only in the Self—for him there is no duty".
+  **Accepted by the project author.** -/
   bg_3_16 : ∀ p t, ¬ FollowsWheel p t → ¬ ContentInSelf p t →
     LivesInVain p t ∧ IncursSin p t ∧ DelightsInEnjoyment p t
   -- The person content in the Self, and the good of the world
@@ -201,15 +205,21 @@ class Textual : Prop where
 
 class Interp : Prop where
   /-- 3.8 speaks of *obligatory* duty (*niyata*), 2.31 and 3.35 of one's *own* duty
-  (*svadharma*). To apply 3.8 to the battle, one's own duty must be obligatory. -/
+  (*svadharma*). To apply 3.8 to the battle, one's own duty must be obligatory.
+
+  **Accepted by the project author.** -/
   -- forward-ref: possibly discharged in Ch 18 (18.48, one should not give up one's own duty)
   interp_bg_3_own_duty_obligatory : ∀ p a, Svadharma p a → Obligatory p a
   /-- To hold 3.35 against Arjuna's wish in 2.5 to live on alms, living on alms must not be a
-  kshatriya's own duty. Chapter 3 leaves this unsaid. -/
+  kshatriya's own duty. Chapter 3 leaves this unsaid.
+
+  **Accepted by the project author.** -/
   -- forward-ref: possibly discharged in Ch 18 (18.43, the natural duties of kshatriyas)
   interp_bg_3_alms_not_kshatriya : ∀ p, OfVarna p .kshatriya → ¬ Svadharma p alms
   /-- 3.37 traces desire to rajas. To conclude that sattva is free of it (cf. 2.45,
-  "ever-poised in the quality of sattva"), the two must not predominate together. -/
+  "ever-poised in the quality of sattva"), the two must not predominate together.
+
+  **Accepted by the project author.** -/
   -- forward-ref: possibly discharged in Ch 14 (14.10, sattva increases by subduing rajas)
   interp_bg_3_sattva_excludes_rajas : ∀ p t, GunaVocab.Predominates p .sattva t → ¬ GunaVocab.Predominates p .rajas t
 

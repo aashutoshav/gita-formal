@@ -116,7 +116,7 @@ No theorem uses these 7 premises yet: `bg_3_4`, `bg_3_5_gunas`, `bg_3_7`, `bg_3_
 ### Forward references
 
 Bridges that a later chapter may turn into a derived result. The cited verses were checked in
-`data/gita.json`.
+`data/gita.json`. All three are accepted by the project author.
 
 | Bridge | Assumes | Possibly discharged by |
 |---|---|---|
@@ -207,9 +207,9 @@ From chapter 3:
     one's own sake; `Ought` also covers acting for the world (3.25). With a single notion,
     Arjuna could not follow the teaching on the battlefield without contradiction
     (`no_need_is_not_no_ought`). The Sanskrit uses *kārya* in both 3.17 and 3.19, so this
-    distinction is ours.
+    distinction is ours. Accepted by the project author.
 12. **The wheel (3.16) exempts the person content in the Self,** because 3.17 continues with
-    "But". The verse itself states no exception.
+    "But". The verse itself states no exception. Accepted by the project author.
 13. **Sin and the desire behind it (3.37) are placed at the same time.**
 14. **"Unattached" means attached neither to objects nor to results.** Chapter 3 does not say
     which it means in each place.

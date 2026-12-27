@@ -9,7 +9,8 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 - With chapter 8 the user had 2.22 in `Ch02.lean` and 6.41 and 6.43 in `Ch06.lean` corrected.
 - At Chapter 13 the user decided that **one Self or many stays open** (decision 114).
 - **The user wants the corrected meaning formalized, never a mistake in the English.** Where the Sanskrit and the English differ, follow
-  the Sanskrit and say so. One deliberate exception so far: 7.19 (decision 46). No list of flaws was made for chapters 2 to 4.
+  the Sanskrit and say so. One deliberate exception so far: 7.19 (decision 46). Chapters 2 to 4 were compared after
+  Chapter 14, and 3.43, 3.31 and 3.20 corrected in `Ch03.lean` (decisions 142–144), with `bg_5_10_teaching` and `bg_6_18_knower` adapted.
 - **Next: Chapter 15.** Chapters 1 and 15–18 are untouched.
 
 | Chapter | Encoded | Data | Textual premises | Bridges | Theorems |
@@ -69,7 +70,8 @@ The grep must print nothing. The first one must end in "Build completed successf
 7. Do not claim more in a docstring than the theorem proves.
 8. The English in the data can be corrupted. If a verse reads oddly, compare `data/verse.json`
    (Sanskrit) and the other translators in `data/translation.json`, and tell the user. Known
-   cases: 5.19, "mirth" for "birth"; 5.3, second line missing; 6.30, first clause garbled; 6.35,
+   cases: 3.43, "vanishes" for the command "slay"; 3.31, "constantly" missing; 3.20, "strove to attain" for "attained"; 2.45, "worldliness"
+   for "the three qualities"; 2.6, "kill" for "live"; 3.7 and 3.28, "organs" misplaced. In chapters 5 to 7: 5.19, "mirth" for "birth"; 5.3, second line missing; 6.30, first clause garbled; 6.35,
    "untamable" for "hard to restrain"; 6.1, "afire" for "a fire". Bracketed sentences, as in 7.29,
    are commentary and not the verse. One Sanskrit verb may get several English ones (7.19). In
    chapter 8: 8.16, "return" for "rebirth"; 8.19, "of its own accord" for "helplessly"; 8.25,
@@ -123,7 +125,7 @@ The grep must print nothing. The first one must end in "Build completed successf
   not lost always lies ahead; it interprets `Devoted`, `TakesRefuge`, `Strives`, `Practices`,
   `AbidesInKrishna` and, since chapter 10, `MindOnKrishna`, and since chapter 12 `ForGod` and `BestYogi`.
 - **`COVERAGE.md`**: totals, one row per verse, forward references, and the numbered
-  interpretive decisions (1–141 so far). Edit it directly.
+  interpretive decisions (1–144 so far). Edit it directly.
 
 ## Steps for a new chapter
 
@@ -332,6 +334,8 @@ top of the finished base, with no chapter depending on them.
 - **Decided (Ch 13):** one Self or many stays open (decision 114). **Also accepted:**
   `interp_bg_13_immortality_releases` and decisions 115–127.
 - **Also accepted (Ch 14):** `interp_bg_14_binding_is_attachment` and decisions 128–141.
+- **Decided after Ch 14:** the corrections of 3.43, 3.31 and 3.20 (decisions 142–144). The translator's readings in 2.51, 2.53, 3.9, 3.15 and
+  3.42 were pointed out and left as they are, with no explicit verdict.
 - **Rule of thumb from 2.22, 6.41 and 6.43:** a premise about rebirth should apply at life's end, not at
   any moment, and should say that the body is new (decisions 51, 61 and 62).
 - **Presented without objection, not explicitly accepted:** the other seven Ch 2 bridges.

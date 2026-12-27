@@ -481,12 +481,13 @@ theorem bg_6_17 [Textual] (p : Person) (t : Time) (d : Disciplined p t) :
     Moderate p t ∧ ¬ Sorrowful p t :=
   ⟨fun e g => bg_6_16 p e t g d, bg_6_23 p t d⟩
 
-/-- 6.18 with 3.43: with the controlled mind at rest in the Self, knowing the Self as beyond the
-intellect is enough to have yoga, since that already ends desire. Uses `bg_3_43`. -/
+/-- 6.18 with 3.43: if from now on the controlled mind rests in the Self, then knowing the Self as beyond
+the intellect is enough to come to yoga, then or later, since that ends desire. Uses `bg_3_43`. -/
 theorem bg_6_18_knower [Ch03.Textual] [Textual] (p : Person) (t : Time)
-    (k : KnowsSelfBeyondIntellect p t) (m : MindControlled p t) (s : SteadfastInSelf p t) :
-    Disciplined p t :=
-  bg_6_18 p t (bg_3_43 p t k s) m s
+    (k : KnowsSelfBeyondIntellect p t) (m : ∀ t', t ≼ t' → MindControlled p t')
+    (s : ∀ t', t ≼ t' → SteadfastInSelf p t') : ∃ t', t ≼ t' ∧ Disciplined p t' :=
+  let ⟨t', l, n⟩ := bg_3_43 p t k (s t (Sorts.le_refl t))
+  ⟨t', l, bg_6_18 p t' n (m t' l) (s t' l)⟩
 
 /-- 6.20–23: the state described there is indeed yoga, "severance of contact with sorrow". In it
 no object is desired, which is our reading of "does not consider any other acquisition to be

@@ -172,8 +172,12 @@ class Textual : Prop where
   /-- 3.29: the deluded become attached to the activities of the gunas. "Attached to work" is
   read as seeking its result, as in 3.25. -/
   bg_3_29 : ∀ p t, Deluded p t → ∃ a, SeeksResult p a t
-  /-- 3.31: those who follow this teaching are freed from their actions. -/
-  bg_3_31 : ∀ p t, Teaching p t → ¬ BoundByAction p t
+  /-- 3.31: those who *constantly* (*nityam*) follow this teaching are freed from their actions. "Constantly" is read as: from
+  that time on.
+
+  The English of the data omits the word, and an earlier version asked for only one moment. Corrected at the project author's
+  decision. -/
+  bg_3_31 : ∀ p t, (∀ t', t ≼ t' → Teaching p t') → ¬ BoundByAction p t
   /-- 3.32: the fault-finders who do not follow it are deluded and gone to ruin. -/
   bg_3_32 : ∀ p t, FaultFinder p t → Deluded p t ∧ Ruined p t
   /-- 3.35: one's own duty, though defective, is better than another's. -/
@@ -197,9 +201,12 @@ class Textual : Prop where
   bg_3_42_intellect : HigherThan .intellect .mind
   /-- 3.42: "He" to the intellect. 3.43 names the Self, so "He" is the Self. -/
   bg_3_42_self : HigherThan .self .intellect
-  /-- 3.43: for one who knows the Self as beyond the intellect and is established in it, the
-  enemy, desire, vanishes. -/
-  bg_3_43 : ∀ p t, KnowsSelfBeyondIntellect p t → SteadfastInSelf p t → ∀ o, ¬ Desires p o t
+  /-- 3.43: knowing the Self as beyond the intellect and steadying oneself, *slay* the enemy, desire. The Sanskrit is a command
+  (*jahi*). Read as: in this way desire can be ended, and for one who has come so far it does end, then or later.
+
+  The English of the data has "the enemy … vanishes", and an earlier version said that desire is gone at once. Corrected at the
+  project author's decision. -/
+  bg_3_43 : ∀ p t, KnowsSelfBeyondIntellect p t → SteadfastInSelf p t → ∃ t', t ≼ t' ∧ ∀ o, ¬ Desires p o t'
 
 /-! ## Interpretive bridges -/
 
@@ -437,13 +444,13 @@ theorem bg_3_42 [Textual] (f : Faculty) (n : f ≠ .self) : Above .self f := by
   · exact absurd rfl n
 
 /-- 3.43 with 3.37 and 2.55: for one who knows the Self beyond the intellect and is established
-in it, desire and sin are gone; if also content in the Self, they are steady. Uses
-`bg_2_55`. -/
+in it, a time comes when desire and sin are gone; if then content in the Self, they are steady.
+Uses `bg_2_55`. -/
 theorem bg_3_43_victory [Ch02.Textual] [Textual] (p : Person) (t : Time)
     (k : KnowsSelfBeyondIntellect p t) (s : SteadfastInSelf p t) :
-    (∀ o, ¬ Desires p o t) ∧ ¬ IncursSin p t ∧ (ContentInSelf p t → Steady p t) :=
-  have n := bg_3_43 p t k s
-  ⟨n, no_desire_no_sin p t n, bg_2_55 p t n⟩
+    ∃ t', t ≼ t' ∧ (∀ o, ¬ Desires p o t') ∧ ¬ IncursSin p t' ∧ (ContentInSelf p t' → Steady p t') :=
+  let ⟨t', l, n⟩ := bg_3_43 p t k s
+  ⟨t', l, n, no_desire_no_sin p t' n, bg_2_55 p t' n⟩
 
 /-! ## Verses recorded as data -/
 
@@ -459,7 +466,7 @@ def recorded : List RecordedVerse := [
   ⟨3, 10, .krishna, "Prajapati created beings together with sacrifice, to prosper by it."⟩,
   ⟨3, 11, .krishna, "Gods and humans nourish one another through sacrifice."⟩,
   ⟨3, 12, .krishna, "Whoever enjoys the gods' gifts without offering in return is a thief."⟩,
-  ⟨3, 20, .krishna, "Janaka and others pursued liberation by action; act for the world's sake."⟩,
+  ⟨3, 20, .krishna, "Janaka and others attained perfection by action; act for the world's sake."⟩,
   ⟨3, 23, .krishna, "Were he ever not to act, people would follow his example."⟩,
   ⟨3, 24, .krishna, "Were he not to act, the worlds would be ruined."⟩,
   ⟨3, 26, .krishna, "The enlightened should not unsettle the ignorant, but set an example."⟩,

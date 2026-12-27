@@ -357,11 +357,12 @@ theorem bg_5_8 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch04.Textual] (p : P
   have s := bg_2_57 p t (bg_3_28 p t k).objects (interp_disciplined_is_yoga p t d _)
   ⟨(bg_3_28_not_doer p t k).2, steady_inaction_in_action p t s⟩
 
-/-- 5.10 with 3.30–31: one who follows the teaching of 3.30 and is attached to no object is
+/-- 5.10 with 3.30–31: one who follows the teaching of 3.30 from now on, and is attached to no object, is
 neither bound nor touched by sin. Uses `bg_3_31`. -/
-theorem bg_5_10_teaching [Ch03.Textual] [Textual] (p : Person) (t : Time) (h : Teaching p t)
-    (n : ∀ o, ¬ AttachedTo p o t) : ¬ IncursSin p t ∧ ¬ BoundByAction p t :=
-  ⟨bg_5_10 p t h.dedicated ⟨n, h.no_expectation⟩, bg_3_31 p t h⟩
+theorem bg_5_10_teaching [Ch03.Textual] [Textual] (p : Person) (t : Time)
+    (h : ∀ t', t ≼ t' → Teaching p t') (n : ∀ o, ¬ AttachedTo p o t) : ¬ IncursSin p t ∧ ¬ BoundByAction p t :=
+  have now := h t (Sorts.le_refl t)
+  ⟨bg_5_10 p t now.dedicated ⟨n, now.no_expectation⟩, bg_3_31 p t h⟩
 
 /-- Why working for purification is not seeking a result. If it were, 5.11's yogis would by 3.5
 always be seeking some result, which karma-yoga excludes, so there would be none. Uses

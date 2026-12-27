@@ -701,7 +701,8 @@ theorem textual₃ : @Ch03.Textual (world P) (gunas P) (action P) := by
   case bg_3_22_nothing_sought => exact fun _ t => P.krishna_never_lost t
   case bg_3_28 => exact fun p t h => (unattached_iff P p t).2 h
   case bg_3_29 => exact fun _ _ h => ⟨.work, h⟩
-  case bg_3_31 => exact fun p t h => @Ch03.Teaching.no_expectation (world P) (action P) p t h .work
+  case bg_3_31 => exact fun p t h => @Ch03.Teaching.no_expectation (world P) (action P) p t (h t (P.le_refl t)) .work
+  case bg_3_43 => exact fun _ t _ s => ⟨t, P.le_refl t, fun _ d => s d.1⟩
   case bg_3_37_sin => exact fun _ _ h => ⟨(), h.1, P.mood_sin h.1 h.2⟩
   case bg_3_37_rajas => exact fun _ _ _ h => h.2.symm
   all_goals (intros; compute₃)

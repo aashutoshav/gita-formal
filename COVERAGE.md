@@ -39,6 +39,27 @@ Chapter 3 put five more to use that chapter 2 had left idle: `bg_2_49`, `bg_2_55
 `bg_2_59_vision` and `bg_2_61`. Chapter 4 did the same for `bg_2_56`,
 chapter 6 for `bg_2_15`, `bg_2_25_unmanifest` and `bg_2_52`, and chapter 12 for `bg_2_23`.
 
+### Flaws in the English of the data
+
+Compared with the Sanskrit after chapter 14. None of them reached a premise.
+
+| Verse | In the data | Sanskrit | What was done |
+|---|---|---|---|
+| 2.6 | "whom we do not wish to *kill*" | *yān eva hatvā na jijīviṣāmaḥ*, "having killed whom we would not wish to *live*" (Sivananda has the same slip) | Data; not in the summary |
+| 2.45 | "free from *worldliness*" | *nistraiguṇya*, "free from the *three qualities*", the theme of 14.19–26 | Data |
+| 2.67 | "carries away his wisdom like a boat on the waters" | *vāyur nāvam iva*, "as the *wind* carries away a boat" | Simile not encoded |
+| 2.68 | "*this* wisdom … all *its* senses are withdrawn" | "*his* wisdom, whose senses are *restrained*" (*nigṛhīta*) | `bg_2_68` is proved for the senses withdrawn (2.58); for controlled senses, 2.61 says it |
+| 2.72 | "in the closing *years* of one's life" | *anta-kāle*, "at the time of *death*" | Sanskrit followed (`AtLifesEnd`) |
+
+Not flaws, but the translator's reading:
+
+| Verse | In the data | Remark |
+|---|---|---|
+| 2.51 | "they *become* enlightened men by giving up the fruits" | *manīṣiṇaḥ*, "the wise", only describes them. `bg_2_51` follows the English and calls them enlightened |
+| 2.53 | "steadfast in the *Self*" | *samādhau*, "in concentration" (Sivananda has "in the Self" too). `bg_2_53` follows the English |
+| 2.71 | "devoid of *pride*" | *nirahaṅkāra*, "without egoism", the word of 3.27 |
+| 2.72 | "*identification* with Brahman" | *brahma-nirvāṇa*. The wording leans toward Advaita |
+
 ## Chapter 2 verse by verse
 
 | Verse | Textual premise | Bridge | Theorem or definition | Notes |
@@ -123,6 +144,7 @@ chapter 6 for `bg_2_15`, `bg_2_25_unmanifest` and `bg_2_52`, and chapter 12 for 
 - 27 theorems in `Ch03.lean`
 - Consistency of chapters 2 and 3 together: `Ch03.consistent`, from `Model.finite_model`
 - `Core.lean` and `Ch02.lean` were not changed
+- `bg_3_31` and `bg_3_43` were corrected from the Sanskrit after chapter 14 (decisions 142 and 143)
 
 No theorem in chapters 3 to 14 uses these 2 premises yet: `bg_3_7`, `bg_3_32`.
 Chapter 5 put `bg_3_5_gunas` and `bg_3_31` to use, and chapter 6 `bg_3_4`.
@@ -137,6 +159,28 @@ Bridges that a later chapter may turn into a derived result. The cited verses we
 | `interp_bg_3_own_duty_obligatory` | One's own duty is obligatory | 18.48: do not give up the duty to which one is born |
 | `interp_bg_3_alms_not_kshatriya` | Living on alms is not a kshatriya's own duty | 18.43: the natural duties of kshatriyas |
 | `interp_bg_3_sattva_excludes_rajas` | Sattva and rajas do not predominate together | **Proved** from 14.10 (`Ch14.sattva_excludes_rajas`). Chapter 3 keeps the bridge, because it cannot import a later chapter |
+
+### Flaws in the English of the data
+
+Compared with the Sanskrit after chapter 14. The first two had reached premises, and the third a summary.
+
+| Verse | In the data | Sanskrit | What was done |
+|---|---|---|---|
+| 3.43 | "the enemy … *vanishes*" | *jahi*, "*slay* the enemy", a command; the other three compared have it | Premise corrected (decision 142) |
+| 3.31 | "Those who faithfully follow" | *nityam*, "*constantly*", is missing | Premise corrected (decision 143) |
+| 3.20 | Janaka and others "*strove to attain* liberation" | *saṁsiddhim āsthitāḥ*, "*attained* perfection" | Summary corrected (decision 144) |
+| 3.7 | "controlling the *organs of action* with the mind" | Controlling the *senses* with the mind, and engaging in karma-yoga *with* the organs of action | Already so (`SensesControlled`) |
+| 3.28 | "The *organs* act on the objects of the organs" | *guṇā guṇeṣu vartante*, "the *qualities* act on the qualities" | Already so (`KnowsGunas`) |
+| 3.30 | "free from … *egoism*" | *nirmama*, "without the sense of *mine*" | Already so (`MeAndMine`) |
+| 3.43 | A bracketed remark at the start | – | Commentary; not used |
+
+Not flaws, but the translator's reading:
+
+| Verse | In the data | Remark |
+|---|---|---|
+| 3.9 | actions "intended for *God*" | *yajña*, "sacrifice". Noted at `ForGod` |
+| 3.15 | "the *Vedas*" | *brahma*. The schools differ; see the table at the end |
+| 3.42 | "superior to *the gross body*" | Supplied; no body is named. Adidevananda takes the final "He" to be desire, not the Self |
 
 ## Chapter 3 verse by verse
 
@@ -163,7 +207,7 @@ Bridges that a later chapter may turn into a derived result. The cited verses we
 | 3.17 | `bg_3_17` | – | `steady_still_acts`<br>`no_need_is_not_no_ought` | `interp_2_55_marks`<br>`bg_2_37_therefore_fight` | See decision 11 |
 | 3.18 | `bg_3_18` | – | `steady_is_released` | `bg_2_51`<br>`steady_has_yoga`<br>`interp_2_55_marks` | "No dependence on any object" not encoded separately |
 | 3.19 | `bg_3_19`<br>`bg_3_8` | – | `bg_3_19_taste_ends`<br>`Unattached` | `bg_2_59_vision` |  |
-| 3.20 | – | – | – | – | Data. Example of Janaka; acting for the world's sake is formalized at 3.25 |
+| 3.20 | – | – | – | – | Data. Example of Janaka, who *attained* perfection (decision 144); acting for the world's sake is formalized at 3.25 |
 | 3.21 | `bg_3_21` | – | – | – | "Whatever they uphold as authority" not encoded |
 | 3.22 | `bg_3_22_no_duty`<br>`bg_3_22_nothing_sought` | – | `bg_3_22` | – |  |
 | 3.23 | – | – | – | – | Data. Counterfactual: 3.5 rules out its "if", so as a plain implication it would be empty |
@@ -174,7 +218,7 @@ Bridges that a later chapter may turn into a derived result. The cited verses we
 | 3.28 | `bg_3_28` | – | `bg_3_28_not_doer` | – | "The organs act on the objects" not encoded |
 | 3.29 | `bg_3_29` | – | `doership_is_pitiable`<br>`bg_3_28_not_doer` | `bg_2_49` | "Should not disturb" not encoded |
 | 3.30 | – | – | `Teaching`<br>`bg_3_30_fights` | `bg_2_53`<br>`arjuna_in_yoga_fights` | "Engage in battle" is derived, not assumed |
-| 3.31 | `bg_3_31` | – | – | – | "Faithfully … without cavil" not encoded |
+| 3.31 | `bg_3_31` | – | – | – | "With faith … without cavil" not encoded. Corrected: "constantly" (decision 143) |
 | 3.32 | `bg_3_32` | – | – | – |  |
 | 3.33 | – | – | – | – | Data. Rhetorical question. Forward reference: 18.59 |
 | 3.34 | – | – | – | – | Data. Exhortation; for the effect of being free of the two, see `Ch02.bg_2_65` |
@@ -186,7 +230,7 @@ Bridges that a later chapter may turn into a derived result. The cited verses we
 | 3.40 | `bg_3_40` | – | `anatomy_of_sin` | – | Organs, mind and intellect as desire's abode not encoded |
 | 3.41 | – | – | `bg_3_41` | `bg_2_61`<br>`interp_2_55_marks` |  |
 | 3.42 | `bg_3_42_organs`<br>`bg_3_42_mind`<br>`bg_3_42_intellect`<br>`bg_3_42_self` | – | `bg_3_42` | – | "He" read as the Self, following 3.43 |
-| 3.43 | `bg_3_43` | – | `bg_3_43_victory` | `bg_2_55` |  |
+| 3.43 | `bg_3_43` | – | `bg_3_43_victory` | `bg_2_55` | Corrected: a command, and desire ends then or later (decision 142) |
 
 ## Chapter 4 totals
 
@@ -208,6 +252,24 @@ Chapter 7 put `bg_4_3` to use.
 `interp_bg_4_burned_does_not_bind` (burned actions do not bind) is not a forward reference. It
 gives a meaning to the image of 4.37, in line with 4.41. Both bridges are accepted by the
 project author.
+
+### Flaws in the English of the data
+
+Compared with the Sanskrit after chapter 14. None of them reached a premise.
+
+| Verse | In the data | Sanskrit | What was done |
+|---|---|---|---|
+| 4.31 | "This world *ceases to exist* for one who does not perform sacrifices" | *nāyaṁ loko 'sti*, "this world is *not for* him" | Not encoded |
+| 4.34 | "Know that the wise ones … will impart the Knowledge to you through prostration" | *tad viddhi praṇipātena*, "*learn* it by prostration …; the wise will teach you" | Followed in the summary |
+| 4.38 | "realizes *That*" | *tat* is the *knowledge* just named | Already so (`HasKnowledge`) |
+
+Not flaws, but the translator's reading:
+
+| Verse | In the data | Remark |
+|---|---|---|
+| 4.21 | actions "for the maintenance of the body" | *śārīraṁ kevalaṁ karma*, "merely bodily action" |
+| 4.24 | "The *ladle* is Brahman" | *arpaṇa*, the offering, or its instrument |
+| 4.40 | "ignorant and faithless, and has a doubting mind" | Can also be three people: the ignorant, the faithless and the doubter. The encoding, which asks for all three together, is the weaker claim |
 
 ## Chapter 4 verse by verse
 
@@ -1532,6 +1594,15 @@ From chapter 14. All of these are accepted by the project author.
      whoever is immortal has gone this way. So chapter 13 keeps its bridge (`bg_14_20`, `Model.immortality_model`).
 141. **Going beyond the qualities does not stop them.** They go on acting in such a person, and their signs appear (`bg_14_22`), as 7.14 was read.
 
+Corrections in chapter 3 after chapter 14, from comparing chapters 2 to 4 with the Sanskrit. Decided by the project author.
+
+142. **3.43 is a command, "slay the enemy, desire", not a report that it vanishes.** It is now read as: for one who knows the Self beyond the
+     intellect and is steadfast, desire ends *then or later*. The first encoding said at once. So `Ch03.bg_3_43_victory` now speaks
+     of a later time, and `Ch06.bg_6_18_knower` needs the mind to stay controlled and at rest in the Self.
+143. **3.31 speaks of those who follow the teaching *constantly* (*nityam*).** The English omits the word, and the first encoding asked for a
+     single moment. Now it must be followed from then on (`bg_3_31`, `Ch05.bg_5_10_teaching`).
+144. **Janaka and others *attained* perfection by action (3.20).** Only the summary changed.
+
 ## Where the schools differ
 
 Notes only: nothing here is a premise, and no theorem depends on it. A row is added only when one
@@ -1563,6 +1634,7 @@ commentaries. Check them against the commentaries before relying on them.
 | What do those of 14.2 attain (*sādharmya*)? | 14.2; compare 4.10, 14.19 | Identity: they become Krishna's own nature | Likeness: they come to share his attributes, and remain distinct | Likeness; the difference remains | `AttainsKrishna`, neither identity nor mere likeness (decision 136). It says less than each school does. The translation, "identity with Me", leans toward Advaita |
 | What is the "great *Brahman*" of 14.3–4? | 14.3–4 | His Maya, or Nature, made of the three gunas | Unconscious Nature; the seed is the mass of souls | Reported to be Lakshmi, his consort. Check | Nature (decision 137). What the seed is, is left open. **This is not neutral** if the Dvaita reading is as reported |
 | How is Krishna the basis of Brahman, and what is becoming Brahman? | 14.26–27; compare 5.24, 18.53–54 | One reality: the inner Self is the basis of Brahman, or Brahman without qualities of Brahman with qualities. Becoming Brahman is release | Brahman here is the released self, and Krishna is what it rests on | Brahman here is reported not to be the supreme Lord himself. Check | 14.27 is data. Becoming Brahman is a word of its own, not linked to `AttainsKrishna` or `OneWithBrahman` (decision 131). It excludes no reading |
+| What is the *brahma* from which action comes? | 3.15 | The Vedas | The body, or Nature. (Adidevananda's 3.15 in `data/translation.json` has "Brahman, i.e., the physical body") | Not looked into | The Vedas, as in the translation (`bg_3_15_veda`). **This is not neutral,** but only `Ch03.bg_3_15` depends on it |
 
 The translation is itself not neutral: Swami Gambirananda follows Shankara, and his wording leans
 that way, for example in 5.7 and 7.18. `one_self_model` and `many_selves_model` vary only the number of Selves; they do not represent

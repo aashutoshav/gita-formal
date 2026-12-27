@@ -5,7 +5,8 @@ Source: Swami Gambirananda's translation in `data/gita.json`.
 | Chapter | Verses | Formalized | Recorded as data | Status |
 |---|---|---|---|---|
 | 2 | 72 | 51 | 21 | Complete |
-| 1, 3–18 | 629 | 0 | 0 | Not started |
+| 3 | 43 | 29 | 14 | Complete |
+| 1, 4–18 | 586 | 0 | 0 | Not started |
 
 "Formalized" means at least one premise, definition or theorem encodes the verse. It does not
 mean that every phrase is encoded; the Notes column says what was left out.
@@ -15,13 +16,15 @@ mean that every phrase is encoded; the Notes column says what was left out.
 - 61 textual premises (`Ch02.Textual`)
 - 12 interpretive bridges (`Ch02.Interp`)
 - 46 theorems in `Ch02.lean`
-- Consistency: `Ch02.consistent`, from `Model.finite_model`
+- Consistency: `Ch02.consistent`; jointly with chapter 3, `Ch03.consistent`
 
 The premises are fields of the classes `Textual` and `Interp`, not Lean `axiom`s. That is what
 makes consistency provable inside Lean. `#print axioms` on any theorem shows at most Lean's
 own `propext`, `Classical.choice` and `Quot.sound`.
 
-These 11 textual premises are encoded but no theorem uses them yet: `bg_2_15`, `bg_2_23`, `bg_2_25_unmanifest`, `bg_2_34`, `bg_2_49`, `bg_2_52`, `bg_2_55`, `bg_2_56`, `bg_2_57`, `bg_2_59_vision`, `bg_2_61`.
+No theorem in chapters 2 or 3 uses these 6 premises yet: `bg_2_15`, `bg_2_23`, `bg_2_25_unmanifest`, `bg_2_34`, `bg_2_52`, `bg_2_56`.
+Chapter 3 put five more to use that chapter 2 had left idle: `bg_2_49`, `bg_2_55`, `bg_2_57`,
+`bg_2_59_vision` and `bg_2_61`.
 
 ## Chapter 2 verse by verse
 
@@ -100,6 +103,77 @@ These 11 textual premises are encoded but no theorem uses them yet: `bg_2_15`, `
 | 2.71 | `bg_2_71` | – | `Relinquished`<br>`steady_attains_peace` |  |
 | 2.72 | `bg_2_72_state`<br>`bg_2_72_undeluded`<br>`bg_2_72_end` | `interp_nirvana_releases` | `bg_2_72`<br>`bg_2_72_no_relapse`<br>`relinquished_not_reborn` |  |
 
+## Chapter 3 totals
+
+- 38 textual premises (`Ch03.Textual`)
+- 3 interpretive bridges (`Ch03.Interp`), all forward references
+- 27 theorems in `Ch03.lean`
+- Consistency of chapters 2 and 3 together: `Ch03.consistent`, from `Model.finite_model`
+- `Core.lean` and `Ch02.lean` were not changed
+
+No theorem uses these 7 premises yet: `bg_3_4`, `bg_3_5_gunas`, `bg_3_7`, `bg_3_13_remnants`, `bg_3_21`, `bg_3_31`, `bg_3_32`.
+
+### Forward references
+
+Bridges that a later chapter may turn into a derived result. The cited verses were checked in
+`data/gita.json`.
+
+| Bridge | Assumes | Possibly discharged by |
+|---|---|---|
+| `interp_bg_3_own_duty_obligatory` | One's own duty is obligatory | 18.48: do not give up the duty to which one is born |
+| `interp_bg_3_alms_not_kshatriya` | Living on alms is not a kshatriya's own duty | 18.43: the natural duties of kshatriyas |
+| `interp_bg_3_sattva_excludes_rajas` | Sattva and rajas do not predominate together | 14.10: sattva increases by subduing rajas |
+
+## Chapter 3 verse by verse
+
+"Reused" lists chapter 2 declarations that the row's theorems use directly.
+
+| Verse | Textual premise | Bridge | Theorem or definition | Reused from Ch 2 | Notes |
+|---|---|---|---|---|---|
+| 3.1 | – | – | – | – | Data. Arjuna's question; `steady_still_acts` answers it |
+| 3.2 | – | – | – | – | Data. Arjuna's question |
+| 3.3 | – | – | `bg_3_3_paths` | – | Data. The two paths are listed as data |
+| 3.4 | `bg_3_4` | – | `nobody_is_actionless` | – | "Nor … fulfillment merely through renunciation" not encoded; renunciation belongs to Ch 5 and 18 |
+| 3.5 | `bg_3_5`<br>`bg_3_5_gunas` | – | `nobody_is_actionless`<br>`freedom_is_through_action` | – |  |
+| 3.6 | `bg_3_6` | – | `hypocrite_falls` | `bg_2_63`<br>`bg_2_72_undeluded` |  |
+| 3.7 | `bg_3_7` | – | `karma_yogi_is_steady` | `KarmaYoga`<br>`bg_2_57` | Conclusion "excels" is left unanalyzed |
+| 3.8 | `bg_3_8` | `interp_bg_3_own_duty_obligatory` | `bg_3_8_fight` | `bg_2_31`<br>`interp_arjuna_kshatriya` | "Action is superior to inaction" not encoded: inaction is not an act here. Bodily upkeep not encoded |
+| 3.9 | `bg_3_9` | – | `karma_yogi_dedicates`<br>`freedom_is_through_action` | `bg_2_39`<br>`interp_action_bondage_is_rebirth` | "God" is the translator's reading of *yajña* |
+| 3.10 | – | – | – | – | Data. Creation story |
+| 3.11 | – | – | – | – | Data. Creation story |
+| 3.12 | – | – | – | – | Data. Creation story; no encoded argument uses it |
+| 3.13 | `bg_3_13_remnants`<br>`bg_3_13_selfish` | – | `yoga_keeps_the_wheel` | `bg_2_50` |  |
+| 3.14 | `bg_3_14_food`<br>`bg_3_14_rain`<br>`bg_3_14_sacrifice`<br>`bg_3_14_action` | – | `bg_3_15` | – |  |
+| 3.15 | `bg_3_15_veda`<br>`bg_3_15_immutable` | – | `bg_3_15` | – | "Forever based on sacrifice" not encoded |
+| 3.16 | `bg_3_16` | – | `yoga_keeps_the_wheel`<br>`off_the_wheel_not_one_pointed` | `bg_2_44`<br>`bg_2_50` | Exempts the person content in the Self; see decision 12 |
+| 3.17 | `bg_3_17` | – | `steady_still_acts`<br>`no_need_is_not_no_ought` | `interp_2_55_marks`<br>`bg_2_37_therefore_fight` | See decision 11 |
+| 3.18 | `bg_3_18` | – | `steady_is_released` | `bg_2_51`<br>`steady_has_yoga`<br>`interp_2_55_marks` | "No dependence on any object" not encoded separately |
+| 3.19 | `bg_3_19`<br>`bg_3_8` | – | `bg_3_19_taste_ends`<br>`Unattached` | `bg_2_59_vision` |  |
+| 3.20 | – | – | – | – | Data. Example of Janaka; acting for the world's sake is formalized at 3.25 |
+| 3.21 | `bg_3_21` | – | – | – | "Whatever they uphold as authority" not encoded |
+| 3.22 | `bg_3_22_no_duty`<br>`bg_3_22_nothing_sought` | – | `bg_3_22` | – |  |
+| 3.23 | – | – | – | – | Data. Counterfactual: 3.5 rules out its "if", so as a plain implication it would be empty |
+| 3.24 | – | – | – | – | Data. Counterfactual: 3.5 rules out its "if", so as a plain implication it would be empty |
+| 3.25 | `bg_3_25` | – | `steady_still_acts` | `bg_2_51` |  |
+| 3.26 | – | – | – | – | Data. Practical advice |
+| 3.27 | `bg_3_27`<br>`bg_3_5_gunas` | – | `brahman_ends_doership`<br>`doership_is_pitiable` | `bg_2_49`<br>`bg_2_72_undeluded` |  |
+| 3.28 | `bg_3_28` | – | `bg_3_28_not_doer` | – | "The organs act on the objects" not encoded |
+| 3.29 | `bg_3_29` | – | `doership_is_pitiable`<br>`bg_3_28_not_doer` | `bg_2_49` | "Should not disturb" not encoded |
+| 3.30 | – | – | `Teaching`<br>`bg_3_30_fights` | `bg_2_53`<br>`arjuna_in_yoga_fights` | "Engage in battle" is derived, not assumed |
+| 3.31 | `bg_3_31` | – | – | – | "Faithfully … without cavil" not encoded |
+| 3.32 | `bg_3_32` | – | – | – |  |
+| 3.33 | – | – | – | – | Data. Rhetorical question. Forward reference: 18.59 |
+| 3.34 | – | – | – | – | Data. Exhortation; for the effect of being free of the two, see `Ch02.bg_2_65` |
+| 3.35 | `bg_3_35` | `interp_bg_3_alms_not_kshatriya` | `bg_3_35_battle`<br>`battle_better_than_alms` | `bg_2_31`<br>`interp_arjuna_kshatriya` | "Death is better" not encoded |
+| 3.36 | – | – | – | – | Data. Arjuna's question; answered at 3.37 |
+| 3.37 | `bg_3_37_sin`<br>`bg_3_37_rajas` | `interp_bg_3_sattva_excludes_rajas` | `no_desire_no_sin`<br>`refusal_is_desire`<br>`sattva_is_sinless` | `bg_2_33_sin` | "This anger" not encoded separately; see `bg_2_62_anger` |
+| 3.38 | – | – | – | – | Data. Similes |
+| 3.39 | `bg_3_39` | – | `anatomy_of_sin` | `bg_2_70` |  |
+| 3.40 | `bg_3_40` | – | `anatomy_of_sin` | – | Organs, mind and intellect as desire's abode not encoded |
+| 3.41 | – | – | `bg_3_41` | `bg_2_61`<br>`interp_2_55_marks` |  |
+| 3.42 | `bg_3_42_organs`<br>`bg_3_42_mind`<br>`bg_3_42_intellect`<br>`bg_3_42_self` | – | `bg_3_42` | – | "He" read as the Self, following 3.43 |
+| 3.43 | `bg_3_43` | – | `bg_3_43_victory` | `bg_2_55` |  |
+
 ## Interpretive decisions
 
 1. **Two notions of existence.** `HasBeing` (2.16) and `ManifestAt` (2.14, 2.28) are separate.
@@ -126,3 +200,18 @@ These 11 textual premises are encoded but no theorem uses them yet: `bg_2_15`, `
    come later than the fighting.
 10. **The lingering taste (2.59) counts as desire,** through `interp_taste_is_desire`. Chosen to
     fit decision 7: if the steady have no desire, they should have no taste for objects either.
+
+From chapter 3:
+
+11. **"No duty" (3.17) is not "nothing one ought to do".** `NeedsToDo` is a duty outstanding for
+    one's own sake; `Ought` also covers acting for the world (3.25). With a single notion,
+    Arjuna could not follow the teaching on the battlefield without contradiction
+    (`no_need_is_not_no_ought`). The Sanskrit uses *kārya* in both 3.17 and 3.19, so this
+    distinction is ours.
+12. **The wheel (3.16) exempts the person content in the Self,** because 3.17 continues with
+    "But". The verse itself states no exception.
+13. **Sin and the desire behind it (3.37) are placed at the same time.**
+14. **"Unattached" means attached neither to objects nor to results.** Chapter 3 does not say
+    which it means in each place.
+15. **3.23–24 are kept as data.** They ask what would follow if Krishna did not act, which 3.5
+    makes impossible. Encoding them needs a logic of counterfactuals.

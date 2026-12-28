@@ -44,7 +44,7 @@ of 2.63 and 3.40; see `delusion_appearing_is_not_being_deluded`.
 * "Born of Nature" (14.5) is `BornOfNature`, as in 13.20.
 * "The qualities alone act" (*guṇā vartante*, 14.23) is `KnowsGunas`, as *guṇā guṇeṣu vartante* in 3.28. "None other than the
   qualities as the agent" (14.19) is read as the same knowing.
-* "Attachment to action" (*karma-saṅga*, 14.7) is seeking a result, as in 3.25, 3.29 and 6.4.
+* "Attachment to action" (*karma-saṅga*, 14.7) is `ClingsToAct`, as in 3.29.
 * "Obscuring knowledge" (*āvṛtya*, 14.9) is `KnowledgeCovered`, as in 3.39–40 and 5.15. "Ignorance" (*ajñāna*, 14.16–17) is
   `Ignorant`, as in 5.15–16.
 * "Immortality" (*amṛta*, 14.20) is `Immortal`, as in 13.13. "Unswerving … Devotion" (*avyabhicāra*, 14.26) is `SoleDevotion`, as in
@@ -101,7 +101,7 @@ def qualityOf : Sign → Guna
   | .avarice | .activity | .undertaking | .restlessness | .longing => .rajas
   | .darkness | .inactivity | .inadvertence | .delusion => .tamas
 
-/-- What sattva and tamas bind by (14.6, 14.8). For rajas it is action (14.7), for which there is `SeeksResult`. -/
+/-- What sattva and tamas bind by (14.6, 14.8). For rajas it is action (14.7), for which there is `ClingsToAct`. -/
 inductive Tie | happiness | knowledge | inadvertence | laziness | sleep
   deriving DecidableEq, Repr
 
@@ -201,8 +201,11 @@ class Textual : Prop where
   bg_14_5 : ∀ p b t, Wears p b t → ¬ BeyondGunas p t → ∃ g, Binds g p t
   /-- 14.6: sattva, though pure and harmless, binds through attachment to happiness and attachment to knowledge. -/
   bg_14_6 : ∀ p t, Binds .sattva p t → ClingsTo p .happiness t ∧ ClingsTo p .knowledge t
-  /-- 14.7: rajas binds through attachment to action. -/
-  bg_14_7 : ∀ p t, Binds .rajas p t → ∃ a, SeeksResult p a t
+  /-- 14.7: rajas binds through attachment to *action* (*karma-saṅgena*), the attachment of 3.29.
+
+  An earlier version said that one seeks a result. Corrected at the project author's
+  decision, after the comparison with the seven translators. -/
+  bg_14_7 : ∀ p t, Binds .rajas p t → ∃ a, ClingsToAct p a t
   /-- 14.8: tamas binds through inadvertence, laziness and sleep. (That it deludes is proved in `bg_14_8`.) -/
   bg_14_8 : ∀ p t, Binds .tamas p t →
     ClingsTo p .inadvertence t ∧ ClingsTo p .laziness t ∧ ClingsTo p .sleep t
@@ -358,14 +361,14 @@ theorem clinging_is_not_desire [Ch03.Textual] [Textual]
   let ⟨o, h⟩ := misreading p t c
   d o h
 
-/-- 14.7 with chapters 2 and 6: whoever is under rajas and not beyond the qualities seeks some result, is pitiable and has no yoga. Uses
-`bg_2_49` and `bg_6_2_expectations`. Bridge: `interp_bg_6_seeking_is_expecting`. -/
-theorem bg_14_7 [Ch02.Textual] [Ch06.Textual] [Ch06.Interp] [Textual] (p : Person) (t : Time)
+/-- 14.7 with 3.29 and chapter 6: whoever is under rajas and not beyond the qualities is attached to some act, is bound by action and has
+no yoga. Uses `Ch06.yogi_is_released`. Bridges: `interp_bg_3_clinging_binds` and those of that theorem. -/
+theorem bg_14_7 [Ch02.Textual] [Ch02.Interp] [Ch03.Interp] [Ch06.Textual] [Ch06.Interp] [Textual] (p : Person) (t : Time)
     (r : GunaVocab.Predominates p .rajas t) (n : ¬ BeyondGunas p t) :
-    (∃ a, SeeksResult p a t) ∧ Pitiable p t ∧ ¬ Disciplined p t :=
+    (∃ a, ClingsToAct p a t) ∧ BoundByAction p t ∧ ¬ Disciplined p t :=
   let ⟨a, s⟩ := Textual.bg_14_7 p t (bg_14_9 p _ t n r)
-  ⟨⟨a, s⟩, bg_2_49 p a t s,
-    fun d => bg_6_2_expectations p t d (Ch06.Interp.interp_bg_6_seeking_is_expecting p a t s)⟩
+  have b := Ch03.Interp.interp_bg_3_clinging_binds p a t s
+  ⟨⟨a, s⟩, b, fun d => (yogi_is_released p t d).2.2.2.2 b⟩
 
 /-- 14.8–9: tamas obscures knowledge and deludes. Neither is a premise: by 14.17 tamas brings ignorance, by 5.15 ignorance covers
 knowledge, and by 3.40 that deludes. Uses `bg_5_15_covered` and `bg_3_40`. -/
@@ -404,8 +407,9 @@ theorem not_all_delusion_is_of_tamas [Ch03.Textual] [Textual]
     (misreading p t (bg_3_40 p t (bg_3_39 p o t d)))
 
 /-- 14.16 with 3.37: whoever desires anything comes to sorrow, then or later. (Nobody who desires is beyond the qualities.) Uses
-`bg_3_37_rajas` and `Ch08.desire_excludes_release`. Bridge: `interp_action_bondage_is_rebirth`. -/
-theorem bg_14_16 [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Ch06.Textual] [Textual] (p : Person) (o : Obj)
+`bg_3_37_rajas` and `Ch08.desire_excludes_release`. Bridges: `interp_bg_3_clinging_binds`,
+`interp_action_bondage_is_rebirth`. -/
+theorem bg_14_16 [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Textual] (p : Person) (o : Obj)
     (t : Time) (d : Desires p o t) : ∃ t', t ≼ t' ∧ Sorrowful p t' :=
   Textual.bg_14_16 p t (fun b => desire_excludes_release p t (.inr ⟨o, d⟩) (bg_14_20_free p t b))
     (bg_3_37_rajas p o t d)
@@ -524,8 +528,9 @@ theorem crossing_ends_delusion_if_marks [Ch02.Textual] [Ch05.Textual] [Textual]
 
 /-- 14.20–25 with 2.33: going beyond the qualities is no way out of the battle. If it falls to an Arjuna who is beyond them, he fights,
 because refusing would come from desire, and desire excludes release. Compare `Ch12.undertakings_renounced_he_fights`. Uses
-`Ch03.refusal_is_desire` and `Ch08.desire_excludes_release`. Bridge: `interp_action_bondage_is_rebirth`. -/
-theorem beyond_the_qualities_he_fights [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Ch06.Textual]
+`Ch03.refusal_is_desire` and `Ch08.desire_excludes_release`. Bridges: `interp_bg_3_clinging_binds`,
+`interp_action_bondage_is_rebirth`. -/
+theorem beyond_the_qualities_he_fights [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch03.Interp]
     [Textual] (t : Time) (oc : Occasion arjuna battle t) (b : BeyondGunas arjuna t) : Performs arjuna battle t :=
   Classical.byContradiction fun n =>
     desire_excludes_release arjuna t (.inr (refusal_is_desire t oc n)) (bg_14_20_free arjuna t b)
@@ -551,8 +556,9 @@ theorem bg_14_26 [Ch07.Textual] [Textual] (p : Person) (t : Time) (d : SoleDevot
 
 /-- Why 14.26 is read as "then or later". If devotion carried one beyond the qualities at once, whoever is devoted to Krishna alone would
 already be without desire and sin, and the sinner of 9.30 who worships him alone could not exist. Uses `Ch08.desire_excludes_release`.
-Bridge: `interp_action_bondage_is_rebirth`. -/
-theorem if_devotion_transcended_at_once [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Ch06.Textual] [Textual]
+Bridges: `interp_bg_3_clinging_binds`,
+`interp_action_bondage_is_rebirth`. -/
+theorem if_devotion_transcended_at_once [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Textual]
     (stronger : ∀ p t, SoleDevotion p t → BeyondGunas p t) (p : Person) (t : Time) (d : SoleDevotion p t) :
     (∀ o, ¬ Desires p o t) ∧ ¬ IncursSin p t :=
   have r := bg_14_20_free p t (stronger p t d)

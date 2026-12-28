@@ -196,9 +196,12 @@ class Textual : Prop where
   -- Maya and refuge
   /-- 7.13, 7.25: this deluded world does not know Me. -/
   bg_7_13 : ∀ p t, Deluded p t → ¬ KnowsKrishna p t
-  /-- 7.14: those who take refuge in Me can transcend this Maya. "Can" is read as "then or later
-  does", as in 6.35–36. "Difficult" is not encoded. -/
-  bg_7_14 : ∀ p t, TakesRefuge p t → ∃ t', t ≼ t' ∧ CrossedMaya p t'
+  /-- 7.14: those who take refuge in Me *alone* (*mām eva*) cross over this Maya, then or later. "Alone" is read as: not
+  resorting to other deities, for whom 7.20 has the same verb (*prapadyante*). "Difficult" is not encoded.
+
+  An earlier version left out "alone". Corrected at the project author's
+  decision, after the comparison with the seven translators. -/
+  bg_7_14 : ∀ p t, TakesRefuge p t → ¬ ResortsToOthers p t → ∃ t', t ≼ t' ∧ CrossedMaya p t'
   /-- 7.15: the evildoers are deprived of their wisdom. The same loss of knowledge is ascribed to
   desire in 7.20 and 3.39, so `KnowledgeCovered` is reused. -/
   bg_7_15_deprived : ∀ p t, EvilDoer p t → KnowledgeCovered p t
@@ -276,11 +279,12 @@ class Textual : Prop where
   bg_7_27 : ∀ p t, AtBirth p t → Deluded p t ∧ ¬ FreeOfLikesDislikes p t
   -- Who does
   /-- 7.28: those of virtuous deeds whose sin has come to an end, being free from the delusion of
-  duality, adore Me. An end of sin means that none is incurred from then on. "Firm in their
+  duality, adore Me. An end of sin (*anta-gataṁ pāpam*) means that none is carried any
+  more, and none is incurred from then on. "Firm in their
   convictions" is not encoded.
 
   **Accepted by the project author.** -/
-  bg_7_28 : ∀ p t, VirtuousDeeds p t → (∀ t', t ≼ t' → ¬ IncursSin p t') →
+  bg_7_28 : ∀ p t, VirtuousDeeds p t → FreeOfSin p t → (∀ t', t ≼ t' → ¬ IncursSin p t') →
     ¬ Deluded p t ∧ DevotionVocab.Devoted p t
   /-- 7.29: those who strive, resorting to Me, to be free from old age and death come to know
   Brahman, the individual Self, and all about actions. "Strive" is the verb of 6.36 and 6.45. -/
@@ -373,22 +377,22 @@ theorem righteous_desire_still_deludes [Ch02.Textual] [Ch03.Textual]
 
 /-! ## Block 2: Maya and refuge (7.13–7.15) -/
 
-/-- 7.13–14: whoever takes refuge in Krishna comes to be free of delusion.
+/-- 7.13–14: whoever takes refuge in Krishna alone comes to be free of delusion.
 Bridge: `interp_bg_7_crossing_ends_delusion`. -/
-theorem bg_7_14 [Textual] [Interp] (p : Person) (t : Time) (r : TakesRefuge p t) :
+theorem bg_7_14 [Textual] [Interp] (p : Person) (t : Time) (r : TakesRefuge p t) (n : ¬ ResortsToOthers p t) :
     ∃ t', t ≼ t' ∧ CrossedMaya p t' ∧ ¬ Deluded p t' :=
-  let ⟨t', l, c⟩ := Textual.bg_7_14 p t r
+  let ⟨t', l, c⟩ := Textual.bg_7_14 p t r n
   ⟨t', l, c, interp_bg_7_crossing_ends_delusion p t' c⟩
 
 /-- 7.14 against 3.5: crossing Maya, "constituted by the gunas", cannot mean that the gunas no
 longer work through one. Everyone always acts, and every act is theirs, so nobody could cross, and
-by 7.14 nobody could even take refuge. One who has crossed is no longer *deluded* by them. Uses
+by 7.14 nobody could even take refuge in him alone. One who has crossed is no longer *deluded* by them. Uses
 `bg_3_5` and `bg_3_5_gunas`. -/
 theorem crossing_is_not_stopping_the_gunas [Ch03.Textual] [Textual]
     (misreading : ∀ p t, CrossedMaya p t → ∀ g a, ¬ Impels g p a t) :
-    ¬ ∃ p t, TakesRefuge p t := by
-  rintro ⟨p, t, r⟩
-  obtain ⟨t', _, c⟩ := Textual.bg_7_14 p t r
+    ¬ ∃ p t, TakesRefuge p t ∧ ¬ ResortsToOthers p t := by
+  rintro ⟨p, t, r, n⟩
+  obtain ⟨t', _, c⟩ := Textual.bg_7_14 p t r n
   obtain ⟨a, h⟩ := bg_3_5 p t'
   obtain ⟨g, i⟩ := bg_3_5_gunas p a t' h
   exact misreading p t' c g a i
@@ -486,7 +490,7 @@ theorem virtuous_deeds_are_not_accrued_virtue [Ch02.Textual] [Ch02.Interp] [Text
     (misreading : ∀ p t, VirtuousDeeds p t → AccruesVirtue p t) :
     ¬ ∃ p t, DevotionVocab.Devoted p t ∧ HasKnowledge p t :=
   fun ⟨p, t, d, k⟩ => (bg_2_50 p t (interp_disciplined_is_yoga p t
-    (bg_7_17_steadfast p t d k t (Sorts.le_refl t)))).1 (misreading p t (bg_7_16 p t d).1)
+    (bg_7_17_steadfast p t d k t (Sorts.le_refl t)))).1.accrues_none (misreading p t (bg_7_16 p t d).1)
 
 /-! ## Block 4: those who worship other deities (7.20–7.23) -/
 
@@ -528,15 +532,15 @@ theorem bg_7_24 [Ch02.Textual] [Ch04.Textual] (t : Time) :
   ⟨t', b, l, h, bg_2_25_unmanifest _ t'⟩
 
 /-- 7.25, "birthless and undecaying": Krishna's Self is eternal and never came to be. He is also
-never born as creatures are in 7.27, because he would then be deluded and seek some result, and
-3.22 says that he seeks none. This agrees with `Ch04.descent_is_not_rebirth`. Uses `bg_2_12`,
-`bg_3_22_nothing_sought`, `bg_3_29` and `Ch02.nothing_comes_to_be`. -/
-theorem bg_7_25 [Ch02.Textual] [Ch03.Textual] [Textual] :
+never born as creatures are in 7.27, because he would then be deluded, and so bound by action, and
+4.14 says that he is not. This agrees with `Ch04.descent_is_not_rebirth`. Uses `bg_2_12`,
+`bg_4_14_untainted`, `Ch05.delusion_binds` and `Ch02.nothing_comes_to_be`. Bridges: `interp_bg_3_clinging_binds`,
+`interp_action_bondage_is_rebirth`. -/
+theorem bg_7_25 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Ch04.Textual] [Textual] :
     Eternal (.atman (selfOf krishna)) ∧ ¬ ComesToBe (.atman (selfOf krishna)) ∧
       ∀ t, ¬ AtBirth krishna t :=
   ⟨bg_2_12 _ (.inl rfl), nothing_comes_to_be _, fun t b =>
-    let ⟨a, h⟩ := bg_3_29 _ t (bg_7_27 _ t b).1
-    bg_3_22_nothing_sought a t h⟩
+    bg_4_14_untainted t (delusion_binds _ t (bg_7_27 _ t b).1).1⟩
 
 /-- Why 7.26 needs an exception: taken literally, "no one knows Me" contradicts 7.3, "one perchance
 knows Me in truth". -/
@@ -565,21 +569,24 @@ theorem nobody_is_born_knowing [Ch04.Textual] [Textual] (p : Person) (t : Time)
   ⟨bg_7_13 p t d, fun k => bg_4_35_undeluded p t k t (Sorts.le_refl t) d⟩
 
 /-- 7.28 with 4.36: Knowledge brings devotion. A person of virtuous deeds who has Knowledge never
-sins again, and so adores Krishna, has yoga and is released. Uses `Ch04.knowledge_ends_desire`.
+sins again, and so adores Krishna, has yoga and is released. Uses `Ch04.Textual.bg_4_36` and `Ch04.knowledge_ends_desire`.
 Bridges: those of `Ch06.yogi_is_released`. -/
 theorem knowledge_brings_devotion [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch04.Textual]
     [Ch06.Textual] [Ch06.Interp] [Textual] (p : Person) (t : Time) (v : VirtuousDeeds p t)
     (k : HasKnowledge p t) : DevotionVocab.Devoted p t ∧ Released p t :=
-  have d := (bg_7_28 p t v fun t' l => (knowledge_ends_desire p t k t' l).2).2
+  have f : ∀ t', t ≼ t' → FreeOfSin p t' := fun t' l =>
+    ⟨Ch04.Textual.bg_4_36 p t k t' l, (knowledge_ends_desire p t k t' l).2⟩
+  have d := (bg_7_28 p t v (f t (Sorts.le_refl t)) fun t' l => (f t' l).incurs_none).2
   ⟨d, knower_is_released p t d k⟩
 
 /-- 7.28 with 2.72: so does being established in Brahman. The paths of the earlier chapters lead, for
 people of virtuous deeds, to adoring Krishna and attaining him. Compare 12.4. Uses
-`Ch02.bg_2_72_no_relapse` and `Ch03.no_desire_no_sin`. -/
-theorem brahman_brings_devotion [Ch02.Textual] [Ch03.Textual] [Textual] (p : Person) (t : Time)
+`Ch02.bg_2_72_no_relapse`, `Ch02.steady_has_yoga`, `Ch03.no_desire_no_sin` and `Ch05.bg_5_20`.
+Bridge: `interp_disciplined_is_yoga`. -/
+theorem brahman_brings_devotion [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Textual] (p : Person) (t : Time)
     (v : VirtuousDeeds p t) (b : InBrahman p t) :
     DevotionVocab.Devoted p t ∧ ∃ t', t ≼ t' ∧ AttainsKrishna p t' :=
-  have d := (bg_7_28 p t v fun t' l => no_desire_no_sin p t' fun o =>
+  have d := (bg_7_28 p t v (steady_has_yoga p t (Ch05.bg_5_20 p t b).1).2.2 fun t' l => no_desire_no_sin p t' fun o =>
     ((bg_2_72_no_relapse p t b t' l).2 o).1).2
   ⟨d, bg_7_23_devotees p t d⟩
 
@@ -599,14 +606,14 @@ theorem bg_7_1 [Ch03.Textual] [Ch04.Textual] [Ch04.Interp] [Textual] [Interp] (t
   ⟨t', l, k, bg_7_2 _ t' k, knowledge_ends_desire _ t' j,
     u, lu, a, interp_bg_4_attaining_releases _ u a⟩
 
-/-- 7.29 with 6.45: those who strive for freedom from old age and death, resorting to Krishna, know
+/-- 7.29 with 6.45: those who strive, and keep striving, for freedom from old age and death, resorting to Krishna, know
 Brahman and all about actions, and do become free. Uses `bg_6_45`.
 Bridge: `interp_bg_6_highest_goal_releases`. -/
-theorem bg_7_29 [Ch06.Textual] [Ch06.Interp] [Textual] (p : Person) (t : Time) (s : Strives p t)
+theorem bg_7_29 [Ch06.Textual] [Ch06.Interp] [Textual] (p : Person) (t : Time) (s : ∀ t', t ≼ t' → Strives p t')
     (r : TakesRefuge p t) :
     (∃ t', t ≼ t' ∧ KnowsBrahmanAndAction p t') ∧ ∃ t', t ≼ t' ∧ Released p t' :=
   let ⟨t', l, _, g⟩ := bg_6_45 p t s
-  ⟨Textual.bg_7_29 p t s r, t', l, Ch06.Interp.interp_bg_6_highest_goal_releases p t' g⟩
+  ⟨Textual.bg_7_29 p t (s t (Sorts.le_refl t)) r, t', l, Ch06.Interp.interp_bg_6_highest_goal_releases p t' g⟩
 
 /-- 7.30 with 7.13: they die undeluded. Compare 2.72 and 8.5. -/
 theorem bg_7_30 [Textual] (p : Person) (t : Time) (k : KnowsInAllPlanes p t)

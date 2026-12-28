@@ -82,6 +82,10 @@ open Gita.Ch15 hiding Textual Interp recorded
 inductive Nature | divine | demoniac
   deriving DecidableEq, Repr
 
+/-- What a nature is for (16.5). -/
+inductive Outcome | liberation | bondage
+  deriving DecidableEq, Repr
+
 /-- The twenty-six qualities of 16.1–3. -/
 inductive DivineQuality
   | fearless | pureMind | steadyInKnowledgeAndYoga | charity | selfControl | sacrifice | study | austerity | rectitude   -- 16.1
@@ -105,6 +109,9 @@ class NatureVocab [World] where
   BornTo : Nature → Person → Time → Prop
   /-- Has that nature now. `HasNature .demoniac` is said of "the demoniacal persons" of 16.7–18. -/
   HasNature : Nature → Person → Time → Prop
+  /-- The nature is held to be for that (*vimokṣāya*, *nibandhāya … matā*, 16.5). It says what the nature tends to, not that everyone who
+  has it gets there. -/
+  MeantFor : Nature → Outcome → Prop
   /-- Has that quality of 16.1–3. Used through `ShowsDivine`, and only where no earlier word fits. -/
   HasQuality : Person → DivineQuality → Time → Prop
   /-- Has that quality of 16.4. Used through `ShowsDemoniac`, and only where no earlier word fits. -/
@@ -142,7 +149,7 @@ class NatureVocab [World] where
   /-- By scripture that act is not to be done by the person (*akārya*, 16.24). -/
   ScriptureForbids : Person → Act → Prop
 
-export NatureVocab (BornTo HasNature HasQuality HasVice KnowsWhatToDo GoodConduct HoldsFalseNotions HatesKrishna EntersHell
+export NatureVocab (BornTo HasNature MeantFor HasQuality HasVice KnowsWhatToDo GoodConduct HoldsFalseNotions HatesKrishna EntersHell
   CastByKrishna InDemoniacWomb InLowerState Greedy  OughtToForsake PracticesOwnGood CastsAsideScripture ScriptureEnjoins ScriptureForbids)
 
 -- Some theorems use only part of the vocabulary; the extra instances are harmless.
@@ -198,11 +205,13 @@ class Textual : Prop where
 
   **Accepted by the project author.** -/
   bg_16_4 : ∀ p t, BornTo .demoniac p t → ∀ v, ∃ t', t ≼ t' ∧ ShowsDemoniac p t' v
-  /-- 16.5: the divine nature is *for* liberation. Read as: whoever has it is released, then or later. (That the demoniac is for bondage is proved in
-  `bg_16_5_bondage`.)
+  /-- 16.5: the divine nature is held to be *for* liberation (*vimokṣāya*).
 
-  **Accepted by the project author.** -/
-  bg_16_5 : ∀ p t, HasNature .divine p t → ∃ t', t ≼ t' ∧ Released p t'
+  An earlier version said that whoever has it will be released. Corrected at the project author's
+  decision, after the comparison with the seven translators. -/
+  bg_16_5 : MeantFor .divine .liberation
+  /-- 16.5: the demoniac, for bondage. What this comes to while one has it is proved in `bg_16_5_bondage`. -/
+  bg_16_5_demoniac : MeantFor .demoniac .bondage
   /-- 16.5: "you are born to the divine nature". -/
   bg_16_5_arjuna : BornTo .divine arjuna now
   -- The demoniac, as long as they are so
@@ -306,17 +315,17 @@ theorem with_the_divine_qualities_he_fights [Ch02.Textual] [Ch02.Interp] [Ch03.T
     (interp_2_55_marks arjuna t (bg_2_61 arjuna t (h .selfControl))).1 o d⟩
 
 /-- 16.5, "the demoniac is for bondage": as long as one is demoniac, one is bound by action and not released. It speaks of the time one is so, and says nothing
-of later. Uses `bg_5_12_bound`, `bg_6_2_expectations`, `bg_6_24`, 3.29 and 3.39–40, and `Ch08.desire_excludes_release`.
-Bridge: `interp_action_bondage_is_rebirth`. -/
-theorem bg_16_5_bondage [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Ch06.Textual] [Textual] (p : Person) (t : Time)
+of later. Uses 3.39–40 and `Ch05.delusion_binds`.
+Bridges: `interp_bg_3_clinging_binds`, `interp_action_bondage_is_rebirth`. -/
+theorem bg_16_5_bondage [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Textual] (p : Person) (t : Time)
     (h : HasNature .demoniac p t) : BoundByAction p t ∧ ¬ Released p t :=
   let ⟨o, d⟩ := bg_16_10_desire p t h
-  ⟨bg_5_12_bound p t (fun y => bg_6_2_expectations p t y (bg_6_24 p o t d)) ⟨o, d⟩
-    (bg_3_29 p t (bg_3_40 p t (bg_3_39 p o t d))), desire_excludes_release p t (.inr ⟨o, d⟩)⟩
+  delusion_binds p t (bg_3_40 p t (bg_3_39 p o t d))
 
 /-- 16.5, the misreading "the divine nature *is* Liberation": then whoever has it would be free of desire and sin at once, and there would be nothing for the nature
-to lead to. Not a contradiction. Uses `Ch08.desire_excludes_release`. Bridge: `interp_action_bondage_is_rebirth`. -/
-theorem if_the_divine_nature_were_liberation [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Ch06.Textual]
+to lead to, though the verse says what it is *for* (`bg_16_5`). Not a contradiction. Uses `Ch08.desire_excludes_release`. Bridges: `interp_bg_3_clinging_binds`,
+`interp_action_bondage_is_rebirth`. -/
+theorem if_the_divine_nature_were_liberation [Ch02.Interp] [Ch03.Textual] [Ch03.Interp]
     (misreading : ∀ p t, HasNature .divine p t → Released p t) (p : Person) (t : Time) (h : HasNature .divine p t) :
     ¬ IncursSin p t ∧ ∀ o, ¬ Desires p o t :=
   have r := misreading p t h
@@ -366,9 +375,11 @@ theorem the_demoniac_show_16_4 [Textual] (p : Person) (t : Time) (h : HasNature 
   | .harshness, n => absurd rfl n
   | .ignorance, _ => bg_16_15 p t h
 
-/-- 16.16 with 2.44: engrossed in enjoyments, the demoniac have no one-pointed conviction. Uses `bg_2_44`. -/
-theorem bg_16_16 [Ch02.Textual] [Textual] (p : Person) (t : Time) (h : HasNature .demoniac p t) : ¬ OnePointed p t :=
-  bg_2_44 p t (bg_16_16_engrossed p t h)
+/-- 16.16 with 2.44: engrossed in enjoyments, the demoniac have no one-pointed conviction, if they are also carried away by the speech of
+2.42–43. Uses `bg_2_44`. -/
+theorem bg_16_16 [Ch02.Textual] [Textual] (p : Person) (t : Time) (h : HasNature .demoniac p t) (c : CarriedAway p t) :
+    ¬ OnePointed p t :=
+  bg_2_44 p t (bg_16_16_engrossed p t h) c
 
 /-- 16.18: they hate Krishna, "in their own and others' bodies". In every one of those bodies he is indeed the knower, and he hates none of them. That he is
 there does not say whose Self he is; for what would decide that, see `Ch13.bg_13_3_exactly_what_is_missing`. Uses `bg_13_3` and `bg_9_29_impartial`. -/
@@ -394,15 +405,15 @@ theorem bg_16_19 [Textual] (p : Person) (t : Time) (e : AtLifesEnd p t) (h : Has
   ⟨⟨x, bg_16_21_gate p t x⟩, (Textual.bg_16_19 p t e h).2⟩
 
 /-- 16.20, "birth after birth": whoever, born of a demoniac womb, dies demoniac *again* goes to a state lower still. Uses `bg_16_7` and `bg_16_5_bondage`. Bridges:
-`interp_bg_16_demoniac_is_evildoer`, `interp_action_bondage_is_rebirth`, `interp_bg_4_attaining_releases`. -/
-theorem bg_16_20 [Ch02.Interp] [Ch03.Textual] [Ch04.Interp] [Ch05.Textual] [Ch06.Textual] [Ch07.Textual] [Textual] [Interp]
+`interp_bg_3_clinging_binds`, `interp_bg_16_demoniac_is_evildoer`, `interp_action_bondage_is_rebirth`, `interp_bg_4_attaining_releases`. -/
+theorem bg_16_20 [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Ch04.Interp] [Ch07.Textual] [Textual] [Interp]
     (p : Person) (t : Time) (e : AtLifesEnd p t) (w : InDemoniacWomb p t) (h : HasNature .demoniac p t) :
     ∃ t', t ≼ t' ∧ InLowerState p t' :=
   Textual.bg_16_20 p t e w (bg_16_7 p t h).1 fun a => (bg_16_5_bondage p t h).2 (Ch04.Interp.interp_bg_4_attaining_releases p t a)
 
 /-- 16.20, "not having reached Me": as long as one is demoniac, one has not attained Krishna or the highest Goal. Uses `bg_16_5_bondage`. Bridges:
-`interp_action_bondage_is_rebirth`, `interp_bg_4_attaining_releases`, `interp_bg_6_highest_goal_releases`. -/
-theorem bg_16_20_not_reaching [Ch02.Interp] [Ch03.Textual] [Ch04.Interp] [Ch05.Textual] [Ch06.Textual] [Ch06.Interp] [Textual]
+`interp_bg_3_clinging_binds`, `interp_action_bondage_is_rebirth`, `interp_bg_4_attaining_releases`, `interp_bg_6_highest_goal_releases`. -/
+theorem bg_16_20_not_reaching [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Ch04.Interp] [Ch06.Interp] [Textual]
     (p : Person) (t : Time) (h : HasNature .demoniac p t) : ¬ AttainsKrishna p t ∧ ¬ AtHighestGoal p t :=
   have n := (bg_16_5_bondage p t h).2
   ⟨fun a => n (Ch04.Interp.interp_bg_4_attaining_releases p t a), fun g => n (Ch06.Interp.interp_bg_6_highest_goal_releases p t g)⟩
@@ -417,7 +428,7 @@ theorem if_one_turns [Ch06.Interp] [Ch07.Textual] [Ch09.Textual] [Interp] (p : P
   ⟨fun h => bg_7_15_no_refuge p t ((interp_bg_16_demoniac_is_evildoer p t).1 h) r, t', l, g,
     Ch06.Interp.interp_bg_6_highest_goal_releases p t' g⟩
 
-/-- 16.19–20, the stronger reading "lost forever", and what it costs: whoever was once demoniac could never again be devoted, take refuge, gain Knowledge, strive, or be
+/-- 16.19–20, the stronger reading "lost forever", and what it costs: whoever was once demoniac could never again be devoted, take refuge, gain Knowledge, keep striving, or be
 freed from the three gates. Not a contradiction (`Model.lost_forever_model`), and not said by the verses. Uses `bg_6_45`, `bg_7_19`, `bg_7_23_devotees` and
 `Ch09.Textual.bg_9_32`. Bridge: `interp_bg_15_goal_is_attaining_krishna`.
 
@@ -425,7 +436,7 @@ freed from the three gates. Not a contradiction (`Model.lost_forever_model`), an
 theorem if_lost_forever [Ch06.Textual] [Ch07.Textual] [Ch09.Textual] [Ch15.Interp] [Textual]
     (forever : ∀ p t, HasNature .demoniac p t → ∀ t', t ≼ t' → ¬ AttainsKrishna p t') (p : Person) (t : Time)
     (h : HasNature .demoniac p t) (t' : Time) (l : t ≼ t') :
-    ¬ DevotionVocab.Devoted p t' ∧ ¬ TakesRefuge p t' ∧ ¬ HasKnowledge p t' ∧ ¬ Strives p t' ∧ ¬ FreedFromGates p t' := by
+    ¬ DevotionVocab.Devoted p t' ∧ ¬ TakesRefuge p t' ∧ ¬ HasKnowledge p t' ∧ ¬ (∀ u, t' ≼ u → Strives p u) ∧ ¬ FreedFromGates p t' := by
   have k : ∀ u, t' ≼ u → ¬ AtHighestGoal p u := fun u lu g =>
     forever p t h u (Sorts.le_trans l lu) ((Ch15.Interp.interp_bg_15_goal_is_attaining_krishna p u).1 g)
   refine ⟨fun d => ?_, fun d => ?_, fun d => ?_, fun d => ?_, fun d => ?_⟩
@@ -480,9 +491,9 @@ theorem freed_from_the_gates_he_fights [Ch02.Textual] [Ch03.Textual] (t : Time) 
 /-! ## Block 5: scripture (16.23–16.24) -/
 
 /-- 16.23 in full: whoever casts scripture aside and acts from desire has, while doing so, neither perfection, nor happiness, nor the highest Goal. The last two are
-already so for anyone who desires. Uses `Ch02.bg_2_70_happy` and `Ch08.desire_excludes_release`. Bridges: `interp_action_bondage_is_rebirth`,
+already so for anyone who desires. Uses `Ch02.bg_2_70_happy` and `Ch08.desire_excludes_release`. Bridges: `interp_bg_3_clinging_binds`, `interp_action_bondage_is_rebirth`,
 `interp_bg_6_highest_goal_releases`. -/
-theorem bg_16_23 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Ch06.Textual] [Ch06.Interp] [Textual] (p : Person)
+theorem bg_16_23 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Ch06.Interp] [Textual] (p : Person)
     (t : Time) (c : CastsAsideScripture p t) (h : ∃ o, Desires p o t) : ¬ Perfected p t ∧ ¬ Happy p t ∧ ¬ AtHighestGoal p t :=
   ⟨Textual.bg_16_23 p t c h, fun y => let ⟨o, d⟩ := h; bg_2_70_happy p t y o d,
     fun g => desire_excludes_release p t (.inr h) (Ch06.Interp.interp_bg_6_highest_goal_releases p t g)⟩

@@ -116,20 +116,33 @@ class Textual : Prop where
   bg_2_43_enjoyment : ∀ p t, Ritualist p t → DelightsInEnjoyment p t
   /-- 2.42–43: their minds are full of desires. -/
   bg_2_43_desire : ∀ p t, Ritualist p t → ∃ o, Desires p o t
-  /-- 2.44: one-pointed conviction is not established in those who delight in enjoyment. -/
-  bg_2_44 : ∀ p t, DelightsInEnjoyment p t → ¬ OnePointed p t
+  /-- 2.44: one-pointed conviction is not established in those who delight in enjoyment *and* whose minds are carried
+  away by that speech.
+
+  An earlier version left out the second condition. Corrected at the project author's
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
+  bg_2_44 : ∀ p t, DelightsInEnjoyment p t → CarriedAway p t → ¬ OnePointed p t
   /-- 2.47: "Your right is only to act." -/
   bg_2_47_action : HasRight arjuna .action
   /-- 2.47: "not to the results." -/
   bg_2_47_result : ¬ HasRight arjuna .result
   /-- 2.49: those who thirst for rewards are pitiable. -/
   bg_2_49 : ∀ p a t, SeeksResult p a t → Pitiable p t
-  /-- 2.50: one possessed of wisdom rejects both virtue and vice. "Possessed of wisdom"
-  (*buddhi-yukta*) is read as possessing the Yoga of 2.48. -/
-  bg_2_50 : ∀ p t, Yoga p t → ¬ AccruesVirtue p t ∧ ¬ IncursSin p t
-  /-- 2.51: devoted to wisdom and giving up the fruits of action, they become enlightened and
-  are freed from the bondage of birth. -/
-  bg_2_51 : ∀ p t, Yoga p t → (∀ a, ¬ SeeksResult p a t) → Enlightened p t ∧ Released p t
+  /-- 2.50: one possessed of wisdom casts off (*jahāti*) both virtue and vice. "Possessed of wisdom"
+  (*buddhi-yukta*) is read as possessing the Yoga of 2.48.
+
+  To cast off is to be rid of what one has. An earlier version said only that no more is added. Corrected at the project author's
+  decision, after the comparison with the seven translators. -/
+  bg_2_50 : ∀ p t, Yoga p t → FreeOfVirtue p t ∧ FreeOfSin p t
+  /-- 2.51: "the wise" (*manīṣiṇaḥ*) is the verse's name for those who are endowed with wisdom and give up the fruits.
+  It describes them, at that same time. The English of the data has them "becoming" wise by giving up the fruits; the
+  Sanskrit and the other six translators do not. Corrected at the project author's
+  decision, after the comparison with the seven translators. -/
+  bg_2_51_wise : ∀ p t, Yoga p t → (∀ a, ¬ SeeksResult p a t) → Enlightened p t
+  /-- 2.51: endowed with wisdom and giving up the fruits of action, they are freed from the bondage of birth. -/
+  bg_2_51 : ∀ p t, Yoga p t → (∀ a, ¬ SeeksResult p a t) → Released p t
   /-- 2.51: what "freed from the bondage of birth" means: no new body from then on. -/
   bg_2_51_unborn : ∀ p t, Released p t → ∀ t' b, t ≼ t' → Wears p b t' → Wears p b t
   /-- 2.52: when Arjuna's mind passes beyond delusion he will acquire dispassion. -/
@@ -171,8 +184,13 @@ class Textual : Prop where
   bg_2_64 : ∀ p t, SensesControlled p t → FreeOfLikesDislikes p t → Serene p t
   /-- 2.65: in serenity all sorrows are eradicated. -/
   bg_2_65_sorrow : ∀ p t, Serene p t → ¬ Sorrowful p t
-  /-- 2.65: the wisdom of the serene becomes established. "Soon" is dropped. -/
-  bg_2_65_steady : ∀ p t, Serene p t → Steady p t
+  /-- 2.65: the wisdom of the serene *soon* (*āśu*) becomes established. Read as: then or later.
+
+  An earlier version dropped "soon" and said "at once". Corrected at the project author's
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
+  bg_2_65_steady : ∀ p t, Serene p t → ∃ t', t ≼ t' ∧ Steady p t'
   /-- 2.66: for the unsteady there is no wisdom. -/
   bg_2_66_wisdom : ∀ p t, ¬ Disciplined p t → ¬ Steady p t
   /-- 2.66: nor meditation. -/
@@ -424,7 +442,7 @@ with yoga incurs none. So yoga is not a way out of the battle. The text does not
 conclusion explicitly. -/
 theorem arjuna_in_yoga_fights (t : Time) (o : Occasion arjuna battle t) (y : Yoga arjuna t) :
     Performs arjuna battle t :=
-  Classical.byContradiction fun n => (bg_2_50 _ t y).2 (bg_2_33_sin t o n)
+  Classical.byContradiction fun n => (bg_2_50 _ t y).2.incurs_none (bg_2_33_sin t o n)
 
 variable [Interp]
 
@@ -452,20 +470,19 @@ end
 section
 variable [Textual]
 
-/-- 2.42–44: those engrossed in rites lack one-pointed conviction. -/
-theorem bg_2_44_ritualist (p : Person) (t : Time) (r : Ritualist p t) : ¬ OnePointed p t :=
-  bg_2_44 p t (bg_2_43_enjoyment p t r)
+/-- 2.42–44: those engrossed in rites, and carried away by that speech, lack one-pointed conviction. -/
+theorem bg_2_44_ritualist (p : Person) (t : Time) (r : Ritualist p t) (c : CarriedAway p t) : ¬ OnePointed p t :=
+  bg_2_44 p t (bg_2_43_enjoyment p t r) c
 
-/-- 2.51 for the discipline of 2.47–48: the karma-yogi is enlightened, released, and accrues
-neither virtue nor sin. -/
+/-- 2.51 for the discipline of 2.47–48: the karma-yogi is wise and released, and has cast off
+both virtue and sin. -/
 theorem bg_2_51_karma_yoga (p : Person) (t : Time) (k : KarmaYoga p t) :
-    Enlightened p t ∧ Released p t ∧ ¬ AccruesVirtue p t ∧ ¬ IncursSin p t :=
-  let ⟨e, r⟩ := bg_2_51 p t k.even k.no_result_seeking
-  ⟨e, r, bg_2_50 p t k.even⟩
+    Enlightened p t ∧ Released p t ∧ FreeOfVirtue p t ∧ FreeOfSin p t :=
+  ⟨bg_2_51_wise p t k.even k.no_result_seeking, bg_2_51 p t k.even k.no_result_seeking, bg_2_50 p t k.even⟩
 
 /-- 2.53 with 2.50: Arjuna steadfast in the Self is beyond virtue and vice. -/
 theorem bg_2_53_beyond_sin (t : Time) (s : SteadfastInSelf arjuna t) :
-    ¬ AccruesVirtue arjuna t ∧ ¬ IncursSin arjuna t :=
+    FreeOfVirtue arjuna t ∧ FreeOfSin arjuna t :=
   bg_2_50 _ t (bg_2_53 t s)
 
 variable [Interp]
@@ -516,11 +533,12 @@ theorem bg_2_63 (p : Person) (o : Obj) (t : Time) (h : DwellsOn p o t) :
   obtain ⟨t₂, l₂, h⟩ := anger_ruins p t₁ h
   exact ⟨t₂, Sorts.le_trans l₁ l₂, h⟩
 
-/-- 2.64–65: self-control without attraction or repulsion ends sorrow and steadies wisdom. -/
+/-- 2.64–65: self-control without attraction or repulsion ends sorrow and steadies wisdom. By 2.65 alone the wisdom
+becomes steady soon; that it is so at once is 2.61, since the senses are controlled. -/
 theorem bg_2_65 (p : Person) (t : Time) (c : SensesControlled p t)
     (f : FreeOfLikesDislikes p t) : Serene p t ∧ ¬ Sorrowful p t ∧ Steady p t :=
   have s := bg_2_64 p t c f
-  ⟨s, bg_2_65_sorrow p t s, bg_2_65_steady p t s⟩
+  ⟨s, bg_2_65_sorrow p t s, bg_2_61 p t c⟩
 
 /-- 2.66 read backward: the happy are peaceful, meditative and disciplined. -/
 theorem bg_2_66 (p : Person) (t : Time) (h : Happy p t) :
@@ -585,7 +603,7 @@ theorem bg_2_59 (p : Person) (t : Time) (a : Abstinent p t) (w : Withdrawn p t) 
 /-- 2.66 with 2.48 and 2.50: the steady have Yoga, and so are beyond virtue and vice. This
 joins blocks 3 and 4. Bridge: `interp_disciplined_is_yoga`. -/
 theorem steady_has_yoga (p : Person) (t : Time) (s : Steady p t) :
-    Yoga p t ∧ ¬ AccruesVirtue p t ∧ ¬ IncursSin p t :=
+    Yoga p t ∧ FreeOfVirtue p t ∧ FreeOfSin p t :=
   have y := interp_disciplined_is_yoga p t
     (Classical.byContradiction fun n => bg_2_66_wisdom p t n s)
   ⟨y, bg_2_50 p t y⟩

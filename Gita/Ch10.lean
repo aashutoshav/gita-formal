@@ -147,11 +147,13 @@ def EverDevoted (p : Person) (t : Time) : Prop := ∀ t', t ≼ t' → DevotionV
 
 class Textual : Prop where
   -- Knowing Krishna
-  /-- 10.3: whoever knows Me as birthless, beginningless and Lord of the worlds is undeluded. ("Freed from
-  all sins" is proved in `bg_10_3`.)
+  /-- 10.3: whoever knows Me as birthless, beginningless and Lord of the worlds is undeluded.
 
   **Accepted by the project author.** -/
   bg_10_3 : ∀ p t, KnowsBirthless p t → ¬ Deluded p t
+  /-- 10.3: and he is freed from *all* sins. Read as: he carries none any more. (That he incurs none is proved in
+  `bg_10_3`.) Added when 2.50, 3.13 and 18.66 received a word for past sins. -/
+  bg_10_3_sins : ∀ p t, KnowsBirthless p t → ¬ BearsSin p t
   /-- 10.4–5: these dispositions of beings spring from Me alone.
 
   **Accepted by the project author.** -/
@@ -233,15 +235,15 @@ theorem the_promised_knowing_is_not_comprehending [Textual]
     ¬ ∃ p t, p ≠ krishna ∧ (KnowsBirthless p t ∨ KnowsMajesty p t) :=
   fun ⟨p, t, n, k⟩ => n ((bg_10_15 p t).1 (misreading p t k))
 
-/-- 10.3: whoever knows Krishna as birthless is freed from all sins, at once. Only "undeluded" is a
-premise. By 3.39–40 desire deludes, so such a person desires nothing, and by 3.37 without desire there is
-no sin. It holds as long as he knows this; that it lasts is not claimed, nor that he is released. Uses
+/-- 10.3: whoever knows Krishna as birthless is freed from all sins, at once. That he is
+undeluded and carries no sin are premises. By 3.39–40 desire deludes, so such a person desires nothing, and by 3.37 without desire there is
+no new sin. It holds as long as he knows this; that it lasts is not claimed, nor that he is released. Uses
 `bg_3_39`, `bg_3_40` and `Ch03.no_desire_no_sin`. -/
 theorem bg_10_3 [Ch03.Textual] [Textual] (p : Person) (t : Time) (k : KnowsBirthless p t) :
-    ¬ Deluded p t ∧ (∀ o, ¬ Desires p o t) ∧ ¬ IncursSin p t :=
+    ¬ Deluded p t ∧ (∀ o, ¬ Desires p o t) ∧ FreeOfSin p t :=
   have d := Textual.bg_10_3 p t k
   have n : ∀ o, ¬ Desires p o t := fun o h => d (bg_3_40 p t (bg_3_39 p o t h))
-  ⟨d, n, no_desire_no_sin p t n⟩
+  ⟨d, n, bg_10_3_sins p t k, no_desire_no_sin p t n⟩
 
 /-- What a stronger reading of 10.3 would give. If knowing Krishna as birthless were knowing him in truth
 (7.3), such a person would have Knowledge, would never be deluded, desire or sin again, and would attain
@@ -379,14 +381,15 @@ theorem bg_10_8 [Ch04.Interp] [Ch07.Textual] [Ch09.Textual] [Textual] (p : Perso
 /-- 10.9 against 10.11: the joy of these devotees is not yet the happiness of 2.66. If it were, all of them
 would already have yoga and be released, and would be free of ignorance; there would be no darkness left
 for Krishna to destroy. This is not a contradiction; it empties 10.11. Uses `Ch02.bg_2_66`,
-`bg_5_15_covered`, `bg_3_29`, `bg_3_40` and `Ch06.yogi_is_released`. Bridges: as in `bg_10_7`. -/
-theorem rejoicing_is_not_2_66 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch05.Textual]
+`bg_5_15_covered`, `bg_3_40`, `Ch05.delusion_binds` and `Ch06.yogi_is_released`. Bridges: `interp_bg_3_clinging_binds`, and as in
+`bg_10_7`. -/
+theorem rejoicing_is_not_2_66 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Ch05.Textual]
     [Ch06.Textual] [Ch06.Interp] [Textual]
     (misreading : ∀ p t, RejoicesInKrishna p t → Happy p t) (p : Person) (t : Time)
     (k : KnowsAsSource p t) : Released p t ∧ ¬ Ignorant p t :=
-  have ⟨_, s, _, r, _⟩ :=
+  have ⟨_, _, _, r, _⟩ :=
     yogi_is_released p t (bg_2_66 p t (misreading p t (bg_10_9 p t k).2)).2.2
-  ⟨r, fun i => let ⟨a, h⟩ := bg_3_29 p t (bg_3_40 p t (bg_5_15_covered p t i)); s a h⟩
+  ⟨r, fun i => (delusion_binds p t (bg_3_40 p t (bg_5_15_covered p t i))).2 r⟩
 
 /-- 10.10: the ever devoted are given wisdom, and through it attain Krishna and are released. That they attain
 him was already known from 7.23. New is that the wisdom comes from him, and comes first.

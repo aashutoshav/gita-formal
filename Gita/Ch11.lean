@@ -120,14 +120,11 @@ class Textual : Prop where
 
   **Accepted by the project author.** -/
   bg_11_53 : ∀ p t, SeesCosmicForm p t → ∃ t', t' ≼ t ∧ SoleDevotion p t'
-  /-- 11.54: by single-minded devotion I can be known in reality. "Can" is read as "then or later is".
+  /-- 11.54: by single-minded devotion I can be known in reality. "Can" is read as "then or later is". 18.55 bears this out:
+  "through devotion he *knows* Me in reality". That he can be *seen* by it is proved in `bg_11_54_seen`, and only of someone.
 
   **Accepted by the project author.** -/
   bg_11_54_known : ∀ p t, SoleDevotion p t → ∃ t', t ≼ t' ∧ KnowsKrishna p t'
-  /-- 11.54: and seen in this form. ("Entered into" is proved in `bg_11_54`.)
-
-  **Accepted by the project author.** -/
-  bg_11_54_seen : ∀ p t, SoleDevotion p t → ∃ t', t ≼ t' ∧ SeesCosmicForm p t'
 
 open Ch02.Textual Ch03.Textual Ch04.Textual Ch07.Textual Ch09.Textual Ch10.Textual Textual
 
@@ -276,14 +273,21 @@ theorem bg_11_33_instrument [Ch04.Textual] [Textual] (t : Time) (f : Performs ar
 
 /-! ## Block 4: by devotion alone (11.47–11.55) -/
 
-/-- 11.54: whoever is devoted to Krishna alone comes to know him in truth, to see him in this form, and to enter into
-him, and is released. The order of the three is not claimed. "Entered into" is read as attaining him, and was already
+/-- 11.54: by single-minded devotion he *can* be seen in this form (*śakyaḥ … draṣṭum*). "Can" needs one case, and Arjuna is
+it: he was so devoted (11.53) and saw it (11.24). An earlier version had a premise that everyone so devoted will see it,
+which the verse does not promise. Corrected at the project author's decision, after the comparison with the seven translators. -/
+theorem bg_11_54_seen [Textual] : ∃ p t t', SoleDevotion p t ∧ t ≼ t' ∧ SeesCosmicForm p t' :=
+  let ⟨t, s, _⟩ := Textual.bg_11_24
+  let ⟨t', l, d⟩ := bg_11_53 _ t s
+  ⟨arjuna, t', t, d, l, s⟩
+
+/-- 11.54: whoever is devoted to Krishna alone comes to know him in truth and to enter into
+him, and is released. The order is not claimed. For "seen" see `bg_11_54_seen`. "Entered into" is read as attaining him, and was already
 known from 7.23. Uses `Ch07.devotee_is_released`. Bridge: `interp_bg_4_attaining_releases`. -/
 theorem bg_11_54 [Ch04.Interp] [Ch07.Textual] [Textual] (p : Person) (t : Time) (d : SoleDevotion p t) :
-    (∃ t', t ≼ t' ∧ KnowsKrishna p t') ∧ (∃ t', t ≼ t' ∧ SeesCosmicForm p t' ∧ HasDivineEye p t') ∧
+    (∃ t', t ≼ t' ∧ KnowsKrishna p t') ∧
       ∃ t', t ≼ t' ∧ AttainsKrishna p t' ∧ Released p t' :=
-  let ⟨t', l, s⟩ := bg_11_54_seen p t d
-  ⟨bg_11_54_known p t d, ⟨t', l, s, Textual.bg_11_8 p t' s⟩, devotee_is_released p t d.devoted⟩
+  ⟨bg_11_54_known p t d, devotee_is_released p t d.devoted⟩
 
 /-- 11.54 with chapter 4: single-minded devotion brings Knowledge, then or later, and with it the end of delusion. This
 does not say that release comes *by way of* that Knowledge. Uses `bg_4_35_undeluded`.
@@ -304,14 +308,6 @@ theorem arjuna_will_know_but_not_comprehend [Ch04.Textual] [Ch10.Textual] [Textu
   let ⟨t', _, d⟩ := bg_11_53 _ t s
   let ⟨u, _, k⟩ := bg_11_54_known _ t' d
   ⟨u, k, fun c => krishna_is_not_arjuna ((bg_10_15 _ u).1 c).symm⟩
-
-/-- 11.47–48 against 11.54: "no one other than you" is about the past, and about those who rely on study, gifts and
-rites. If nobody else could ever see the form, nobody else could ever be devoted to Krishna alone. -/
-theorem no_one_but_you_is_not_forever [Textual]
-    (misreading : ∀ p t, p ≠ arjuna → ¬ SeesCosmicForm p t) (p : Person) (t : Time)
-    (d : SoleDevotion p t) : p = arjuna :=
-  Classical.byContradiction fun n => let ⟨t', _, s⟩ := bg_11_54_seen p t d
-  misreading p t' n s
 
 /-- 11.20–23 against 11.53: in the vision the three worlds, demons among them, gaze at the form. If every creature
 really saw it in the sense of 11.53, every one would have been devoted to Krishna alone, and so all would be released

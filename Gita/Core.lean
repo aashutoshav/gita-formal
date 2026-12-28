@@ -176,15 +176,36 @@ class Agency extends Cosmos where
   WinsIn : Person → Act → Time → Prop
   AttainsHeaven : Person → Prop
   EnjoysEarth : Person → Prop
+  /-- Incurs a sin at that time (2.33, 2.38). -/
   IncursSin : Person → Time → Prop
+  /-- Still carries the sins incurred before (2.50, 3.13, 18.66). Distinct from `IncursSin`: one can stop sinning
+  and still carry what was done. -/
+  BearsSin : Person → Time → Prop
   AccruesVirtue : Person → Time → Prop
+  /-- Still carries the merit accrued before (2.50). -/
+  BearsVirtue : Person → Time → Prop
   Infamous : Person → Time → Prop
   /-- *adhikāra* (2.47). -/
   HasRight : Person → Claim → Prop
 
 export Agency (Person selfOf krishna arjuna Ruler OfVarna Wears Released BoundByAction Act battle
   RighteousBattle Svadharma BetterFor Occasion Performs Ought SlainIn WinsIn AttainsHeaven EnjoysEarth
-  IncursSin AccruesVirtue Infamous HasRight)
+  IncursSin BearsSin AccruesVirtue BearsVirtue Infamous HasRight)
+
+section
+variable [Agency]
+
+/-- "Freed from all sins" (3.13, 18.66; compare 2.50): carries none from before, and incurs none now. -/
+structure FreeOfSin (p : Person) (t : Time) : Prop where
+  carries_none : ¬ BearsSin p t
+  incurs_none : ¬ IncursSin p t
+
+/-- The same for virtue, which 2.50 says is cast off together with vice. -/
+structure FreeOfVirtue (p : Person) (t : Time) : Prop where
+  carries_none : ¬ BearsVirtue p t
+  accrues_none : ¬ AccruesVirtue p t
+
+end
 
 /-! ## Inner life -/
 
@@ -206,6 +227,8 @@ class World extends Agency where
   /-- Engrossed in Vedic rites with heaven as the goal (2.42–43). -/
   Ritualist : Person → Time → Prop
   DelightsInEnjoyment : Person → Time → Prop
+  /-- The mind is carried away by the flowery speech about rites and enjoyments (2.44, *tayāpahṛta-cetas*). -/
+  CarriedAway : Person → Time → Prop
   /-- Dispassion for what is heard and to be heard (2.52). -/
   Dispassionate : Person → Time → Prop
   /-- The mind is unshakable and steadfast in the Self (2.53). -/
@@ -261,7 +284,7 @@ class World extends Agency where
   OneWithBrahman : Person → Time → Prop
 
 export World (Learned Grieves Tormented EvenIn FitForImmortality SeeksResult InclinedToInaction
-  Pitiable Enlightened OnePointed Ritualist DelightsInEnjoyment Dispassionate SteadfastInSelf
+  Pitiable Enlightened OnePointed Ritualist DelightsInEnjoyment CarriedAway Dispassionate SteadfastInSelf
   Steady Disciplined ContentInSelf DwellsOn AttachedTo Desires Taste Longs Perturbed Fearful
   Angry Deluded MemoryFailed UnderstandingLost Ruined Abstinent Withdrawn SensesControlled
   FollowsSenses FreeOfLikesDislikes SeenSupreme Serene Sorrowful Meditative Peaceful Happy

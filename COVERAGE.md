@@ -11,7 +11,7 @@ Source: Swami Gambirananda's translation in `data/gita.json`.
 | 5 | 29 | 28 | 1 | Complete |
 | 6 | 47 | 34 | 13 | Complete |
 | 7 | 30 | 24 | 6 | Complete |
-| 8 | 28 | 22 | 6 | Complete |
+| 8 | 28 | 23 | 5 | Complete |
 | 9 | 34 | 29 | 5 | Complete |
 | 10 | 42 | 17 | 25 | Complete |
 | 11 | 55 | 19 | 36 | Complete |
@@ -22,14 +22,14 @@ Source: Swami Gambirananda's translation in `data/gita.json`.
 | 16 | 24 | 18 | 6 | Complete |
 | 17 | 28 | 27 | 1 | Complete |
 | 18 | 78 | 63 | 15 | Complete |
-| **All** | **701** | **498** | **203** | **Complete** |
+| **All** | **701** | **499** | **202** | **Complete** |
 
 "Formalized" means at least one premise, definition or theorem encodes the verse. It does not
 mean that every phrase is encoded; the Notes column says what was left out.
 
 ## Chapter 2 totals
 
-- 61 textual premises (`Ch02.Textual`)
+- 62 textual premises (`Ch02.Textual`)
 - 12 interpretive bridges (`Ch02.Interp`)
 - 47 theorems in `Ch02.lean`
 - `bg_2_22` was corrected while working on chapter 8 (decision 51)
@@ -60,7 +60,7 @@ Not flaws, but the translator's reading:
 
 | Verse | In the data | Remark |
 |---|---|---|
-| 2.51 | "they *become* enlightened men by giving up the fruits" | *manīṣiṇaḥ*, "the wise", only describes them. `bg_2_51` follows the English and calls them enlightened |
+| 2.51 | "they *become* enlightened men by giving up the fruits" | *manīṣiṇaḥ*, "the wise", only describes them. Sanskrit followed: `bg_2_51_wise` keeps "the wise" as a description, `bg_2_51` has only the freedom from birth (decision 217) |
 | 2.53 | "steadfast in the *Self*" | *samādhau*, "in concentration" (Sivananda has "in the Self" too). `bg_2_53` follows the English |
 | 2.71 | "devoid of *pride*" | *nirahaṅkāra*, "without egoism", the word of 3.27 |
 | 2.72 | "*identification* with Brahman" | *brahma-nirvāṇa*. The wording leans toward Advaita |
@@ -112,14 +112,14 @@ Not flaws, but the translator's reading:
 | 2.41 | – | – | – | Data. One-pointedness is formalized at 2.44 |
 | 2.42 | `bg_2_43_enjoyment`<br>`bg_2_43_desire` | – | – | One sentence with 2.43 |
 | 2.43 | `bg_2_43_enjoyment`<br>`bg_2_43_desire` | – | `ritualist_not_steady` |  |
-| 2.44 | `bg_2_44` | – | `bg_2_44_ritualist` |  |
+| 2.44 | `bg_2_44` | – | `bg_2_44_ritualist` | Both conditions of the verse (decision 215) |
 | 2.45 | – | – | `bg_2_45_objects` | Data. Exhortation; the three qualities are listed as data |
 | 2.46 | – | – | – | Data. Simile |
 | 2.47 | `bg_2_47_action`<br>`bg_2_47_result` | `interp_2_47_universal` | `bg_2_47`<br>`KarmaYoga` |  |
 | 2.48 | – | – | `Yoga`<br>`KarmaYoga` | Definitional verse; extended to every pair of opposites |
 | 2.49 | `bg_2_49` | – | – | "Action is inferior" not encoded |
-| 2.50 | `bg_2_50` | – | `arjuna_in_yoga_fights` | "Skilfulness in action" not encoded |
-| 2.51 | `bg_2_51`<br>`bg_2_51_unborn` | – | `bg_2_51_karma_yoga` |  |
+| 2.50 | `bg_2_50` | – | `arjuna_in_yoga_fights` | "Skilfulness in action" not encoded. "Casts off": carries none and gathers none (decision 219) |
+| 2.51 | `bg_2_51_wise`<br>`bg_2_51`<br>`bg_2_51_unborn` | – | `bg_2_51_karma_yoga` | See decision 217 |
 | 2.52 | `bg_2_52` | – | – |  |
 | 2.53 | `bg_2_53` | – | `bg_2_53_beyond_sin` |  |
 | 2.54 | – | – | – | Data. Question that 2.55–72 answers |
@@ -133,7 +133,7 @@ Not flaws, but the translator's reading:
 | 2.62 | `bg_2_62_attachment`<br>`bg_2_62_desire`<br>`bg_2_62_anger` | – | `dwelling_angers`<br>`dwelling_unsteadies` |  |
 | 2.63 | `bg_2_63_delusion`<br>`bg_2_63_memory`<br>`bg_2_63_understanding`<br>`bg_2_63_ruin` | – | `anger_ruins`<br>`bg_2_63` |  |
 | 2.64 | `bg_2_64` | – | – |  |
-| 2.65 | `bg_2_65_sorrow`<br>`bg_2_65_steady` | – | `bg_2_65` | "Soon" dropped |
+| 2.65 | `bg_2_65_sorrow`<br>`bg_2_65_steady` | – | `bg_2_65` | "Soon" is "then or later" (decision 215) |
 | 2.66 | `bg_2_66_wisdom`<br>`bg_2_66_meditation`<br>`bg_2_66_peace`<br>`bg_2_66_happiness` | `interp_disciplined_is_yoga` | `bg_2_66`<br>`steady_has_yoga` |  |
 | 2.67 | `bg_2_67` | – | – | Boat simile not encoded |
 | 2.68 | – | – | `bg_2_68` |  |
@@ -145,10 +145,10 @@ Not flaws, but the translator's reading:
 ## Chapter 3 totals
 
 - 38 textual premises (`Ch03.Textual`)
-- 3 interpretive bridges (`Ch03.Interp`), all forward references
+- 4 interpretive bridges (`Ch03.Interp`), three of them forward references
 - 27 theorems in `Ch03.lean`
 - Consistency of chapters 2 and 3 together: `Ch03.consistent`, from `Model.finite_model`
-- `Core.lean` and `Ch02.lean` were not changed
+- `Core.lean` and `Ch02.lean` were not changed for this chapter
 - `bg_3_31` and `bg_3_43` were corrected from the Sanskrit after chapter 14 (decisions 142 and 143)
 
 No theorem in chapters 3 to 17 uses `bg_3_7` yet. Chapter 16 put `bg_3_32` to use.
@@ -158,6 +158,8 @@ Chapter 5 put `bg_3_5_gunas` and `bg_3_31` to use, and chapter 6 `bg_3_4`.
 
 Bridges that a later chapter may turn into a derived result. The cited verses were checked in
 `data/gita.json`. All three are accepted by the project author.
+The fourth bridge, `interp_bg_3_clinging_binds`, is no forward reference: whoever is attached to an act is bound by action (decision 218).
+It is accepted by the project author, and proved independent of the other premises (`Model.clinging_bridge_is_independent`).
 
 | Bridge | Assumes | Possibly discharged by |
 |---|---|---|
@@ -183,7 +185,7 @@ Not flaws, but the translator's reading:
 
 | Verse | In the data | Remark |
 |---|---|---|
-| 3.9 | actions "intended for *God*" | *yajña*, "sacrifice". Noted at `ForGod` |
+| 3.9 | actions "intended for *God*" | *yajña*, "sacrifice". Sanskrit followed (`ForSacrifice`, decision 216) |
 | 3.15 | "the *Vedas*" | *brahma*. The schools differ; see the table at the end |
 | 3.42 | "superior to *the gross body*" | Supplied; no body is named. Adidevananda takes the final "He" to be desire, not the Self |
 
@@ -201,11 +203,11 @@ Not flaws, but the translator's reading:
 | 3.6 | `bg_3_6` | – | `hypocrite_falls` | `bg_2_63`<br>`bg_2_72_undeluded` |  |
 | 3.7 | `bg_3_7` | – | `karma_yogi_is_steady` | `KarmaYoga`<br>`bg_2_57` | Conclusion "excels" is left unanalyzed |
 | 3.8 | `bg_3_8` | `interp_bg_3_own_duty_obligatory` | `bg_3_8_fight` | `bg_2_31`<br>`interp_arjuna_kshatriya` | "Action is superior to inaction" not encoded: inaction is not an act here. Bodily upkeep not encoded |
-| 3.9 | `bg_3_9` | – | `karma_yogi_dedicates`<br>`freedom_is_through_action` | `bg_2_39`<br>`interp_action_bondage_is_rebirth` | "God" is the translator's reading of *yajña* |
+| 3.9 | `bg_3_9` | – | `karma_yogi_dedicates`<br>`freedom_is_through_action` | `bg_2_39`<br>`interp_action_bondage_is_rebirth` | *Yajña*, "sacrifice" (decision 216) |
 | 3.10 | – | – | – | – | Data. Creation story |
 | 3.11 | – | – | – | – | Data. Creation story |
 | 3.12 | – | – | – | – | Data. Creation story; no encoded argument uses it |
-| 3.13 | `bg_3_13_remnants`<br>`bg_3_13_selfish` | – | `yoga_keeps_the_wheel` | `bg_2_50` |  |
+| 3.13 | `bg_3_13_remnants`<br>`bg_3_13_selfish` | – | `yoga_keeps_the_wheel` | `bg_2_50` | "Freed from all sins" (decision 219) |
 | 3.14 | `bg_3_14_food`<br>`bg_3_14_rain`<br>`bg_3_14_sacrifice`<br>`bg_3_14_action` | – | `bg_3_15` | – |  |
 | 3.15 | `bg_3_15_veda`<br>`bg_3_15_immutable` | – | `bg_3_15` | – | "Forever based on sacrifice" not encoded |
 | 3.16 | `bg_3_16` | – | `yoga_keeps_the_wheel`<br>`off_the_wheel_not_one_pointed` | `bg_2_44`<br>`bg_2_50` | Exempts the person content in the Self; see decision 12 |
@@ -219,9 +221,9 @@ Not flaws, but the translator's reading:
 | 3.24 | – | – | – | – | Data. Counterfactual: 3.5 rules out its "if", so as a plain implication it would be empty |
 | 3.25 | `bg_3_25` | – | `steady_still_acts` | `bg_2_51` |  |
 | 3.26 | – | – | – | – | Data. Practical advice |
-| 3.27 | `bg_3_27`<br>`bg_3_5_gunas` | – | `brahman_ends_doership`<br>`doership_is_pitiable` | `bg_2_49`<br>`bg_2_72_undeluded` |  |
+| 3.27 | `bg_3_27`<br>`bg_3_5_gunas` | – | `brahman_ends_doership`<br>`doership_binds` | `bg_2_72_undeluded` |  |
 | 3.28 | `bg_3_28` | – | `bg_3_28_not_doer` | – | "The organs act on the objects" not encoded |
-| 3.29 | `bg_3_29` | – | `doership_is_pitiable`<br>`bg_3_28_not_doer` | `bg_2_49` | "Should not disturb" not encoded |
+| 3.29 | `bg_3_29` | `interp_bg_3_clinging_binds` | `doership_binds`<br>`bg_3_28_not_doer` | `ClingsToAct` | "Should not disturb" not encoded. See decision 218 |
 | 3.30 | – | – | `Teaching`<br>`bg_3_30_fights` | `bg_2_53`<br>`arjuna_in_yoga_fights` | "Engage in battle" is derived, not assumed |
 | 3.31 | `bg_3_31` | – | – | – | "With faith … without cavil" not encoded. Corrected: "constantly" (decision 143) |
 | 3.32 | `bg_3_32` | – | – | – |  |
@@ -239,7 +241,7 @@ Not flaws, but the translator's reading:
 
 ## Chapter 4 totals
 
-- 29 textual premises (`Ch04.Textual`)
+- 30 textual premises (`Ch04.Textual`)
 - 2 interpretive bridges (`Ch04.Interp`), one of them a forward reference
 - 24 theorems in `Ch04.lean`
 - Consistency of chapters 2 to 4 together: `Ch04.consistent`, from `Model.finite_model`
@@ -291,7 +293,7 @@ Not flaws, but the translator's reading:
 | 4.7 | `bg_4_7` | – | – | – |  |
 | 4.8 | `bg_4_8` | – | `bg_4_6`<br>`descent_is_not_rebirth` | `bg_2_51`<br>`bg_2_51_unborn`<br>`bg_3_22_nothing_sought` | The purposes (protecting the pious, destroying evil-doers) are not encoded |
 | 4.9 | `bg_4_9_no_rebirth`<br>`bg_4_9_attains` | – | `bg_4_9` | `bg_2_51_unborn` |  |
-| 4.10 | `bg_4_10` | `interp_bg_4_attaining_releases` | `bg_4_10_released` | `bg_2_56` | "Many … have" read as a general rule |
+| 4.10 | `bg_4_10` | `interp_bg_4_attaining_releases` | `bg_4_10_released` | `bg_2_56` | "Many … have" read as: someone has (decision 221) |
 | 4.11 | – | – | – | – | Data. Krishna's way of responding |
 | 4.12 | – | – | – | – | Data. Observation; cf. `bg_2_49` |
 | 4.13 | `bg_4_13_agent`<br>`bg_4_13_non_agent` | – | `performing_is_not_doing`<br>`krishna_is_beyond_imitation` | `bg_3_21` | See decision 17. The basis in gunas and duties is not encoded |
@@ -304,7 +306,7 @@ Not flaws, but the translator's reading:
 | 4.20 | `bg_4_20` | – | `steady_inaction_in_action` | `bg_3_5`<br>`bg_3_18`<br>`interp_2_55_marks` |  |
 | 4.21 | – | – | `bg_4_21` | `bg_3_41` | Derived; no new premise |
 | 4.22 | – | – | `bg_4_22` | `bg_2_51`<br>`bg_3_5`<br>`interp_action_bondage_is_rebirth` | Derived; no new premise. "Free from spite" not encoded |
-| 4.23 | `bg_4_23` | – | – | – | "Sacrifice" (*yajña*) reuses `ForGod` |
+| 4.23 | `bg_4_23` | – | – | – | "Sacrifice" (*yajña*) is `ForSacrifice` (decision 216) |
 | 4.24 | `bg_4_24` | – | `bg_4_24_no_relapse` | `bg_2_72_no_relapse` |  |
 | 4.25 | – | – | `bg_4_25_sacrifices` | – | Data. Catalog of sacrifices |
 | 4.26 | – | – | `bg_4_25_sacrifices` | – | Data. Catalog of sacrifices |
@@ -317,9 +319,9 @@ Not flaws, but the translator's reading:
 | 4.33 | – | – | `bg_4_33` | – | "Greater than sacrifices requiring materials" not encoded |
 | 4.34 | – | – | – | – | Data. How to learn from a teacher |
 | 4.35 | `bg_4_35_undeluded`<br>`bg_4_35_sees` | – | `knowledge_ends_desire` | `bg_3_39`<br>`bg_3_40`<br>`no_desire_no_sin` | Whether this implies a single Self is left open |
-| 4.36 | – | – | `bg_4_36` | – | Derived; no new premise |
+| 4.36 | `bg_4_36` | – | `bg_4_36` | – | Premise: past sins are gone. That none is incurred is derived. See decision 219 |
 | 4.37 | `bg_4_37` | `interp_bg_4_burned_does_not_bind` | `bg_4_37_unbound` | `freedom_is_through_action` |  |
-| 4.38 | `bg_4_38` | – | `bg_4_33` | `KarmaYoga` | "Nothing purifying … comparable" not encoded |
+| 4.38 | `bg_4_38` | – | `bg_4_33` | `KarmaYoga` | "Nothing purifying … comparable" not encoded. Constant karma-yoga is asked for (decision 220) |
 | 4.39 | `bg_4_39_knowledge`<br>`bg_4_39_peace` | – | `bg_4_39` | – |  |
 | 4.40 | `bg_4_40_ruin`<br>`bg_4_40_unhappy` | – | `bg_4_40` | – | "Neither this world nor the next" not encoded |
 | 4.41 | `bg_4_42` | – | `bg_4_22`<br>`bg_4_37_unbound` | `interp_action_bondage_is_rebirth` | Derived, apart from knowledge dispelling doubt |
@@ -329,11 +331,11 @@ Not flaws, but the translator's reading:
 
 - 29 textual premises (`Ch05.Textual`)
 - 1 interpretive bridge (`Ch05.Interp`), a forward reference
-- 32 theorems in `Ch05.lean`
+- 33 theorems in `Ch05.lean`
 - Consistency of chapters 2 to 5 together: `Ch05.consistent`, from `Model.finite_model`
 - `Core.lean` and chapters 2 to 4 were not changed
 
-No theorem in chapters 5 to 17 uses these 2 premises yet: `bg_5_4_fools`, `bg_5_12_peace`.
+No theorem in chapters 5 to 17 uses these 2 premises: `bg_5_4_fools`, `bg_5_12_peace`.
 Chapter 6 put `bg_5_21_self` to use.
 
 **A gap in the source, found while working on chapter 6.** The English of 5.3 in `data/gita.json`
@@ -367,9 +369,9 @@ chapter 6 and kept apart from its monk (decision 28). 18.2 gives *sannyāsa* a d
 | 5.9 | – | – | `bg_5_8`<br>`bg_5_8_activities` | – | Shares its translation with 5.8 |
 | 5.10 | `bg_5_10` | – | `bg_5_10_teaching` | `Teaching`<br>`bg_3_31` | Lotus simile not encoded |
 | 5.11 | `bg_5_11` | – | `purification_is_not_a_sought_result` | `bg_3_5` | See decision 22. "Solely through the body, mind …" not encoded |
-| 5.12 | `bg_5_12_peace`<br>`bg_5_12_bound` | – | `sin_binds`<br>`refusal_binds` | `bg_2_33_sin`<br>`bg_2_50`<br>`bg_3_29`<br>`bg_3_37_sin`<br>`anatomy_of_sin` |  |
+| 5.12 | `bg_5_12_peace`<br>`bg_5_12_bound` | – | `Ch06.desire_binds_in_duty`<br>`Ch06.sin_binds_in_duty` | `Ch06.bg_6_1`<br>`bg_3_37_sin` | Binds without the bridge of 3.29, for one doing his duty. See decision 218 |
 | 5.13 | `bg_5_13_happy`<br>`bg_5_13_not_causing` | – | `bg_5_13` | `bg_2_61`<br>`steady_inaction_in_action` | "Without doing" is derived |
-| 5.14 | `bg_5_14` | – | `bg_5_14` | `bg_3_5_gunas` | "Nature" is read as the gunas |
+| 5.14 | `bg_5_14` | – | `bg_5_14` | `bg_3_5_gunas` | "Nature" is read as the gunas. *Karmāṇi*, "actions" (decision 215) |
 | 5.15 | `bg_5_15_sin`<br>`bg_5_15_virtue`<br>`bg_5_15_covered` | – | `bg_5_15`<br>`ignorance_is_not_lack_of_knowledge` | `bg_2_24_omnipresent`<br>`bg_3_29`<br>`bg_3_40` | "The Omnipresent" is read as the Self, not as God. See decision 23 |
 | 5.16 | `bg_5_16` | – | `bg_5_16` | `bg_2_59_vision`<br>`bg_4_35_undeluded` | That ignorance is destroyed is derived. Sun simile not encoded |
 | 5.17 | `bg_5_17` | – | `bg_5_17` | `bg_2_51_unborn` | "Whose Self is That" not analyzed |
@@ -380,7 +382,7 @@ chapter 6 and kept apart from its monk (decision 28). 18.2 gives *sannyāsa* a d
 | 5.22 | `bg_5_22_sorrow`<br>`bg_5_22_wise` | – | `bg_5_22`<br>`ritualist_not_wise` | `bg_2_14_transient`<br>`bg_2_43_enjoyment` |  |
 | 5.23 | `bg_5_23` | – | `bg_5_23_no_desire` | `bg_2_70_happy` | "Can" is folded into one predicate, since the logic has no modality |
 | 5.24 | `bg_5_24_become`<br>`bg_5_24_absorbed` | – | `bg_5_24` | – |  |
-| 5.25 | `bg_5_25` | – | `bg_5_25` | `bg_3_41` | "Attenuated" sins read as no longer incurred |
+| 5.25 | `bg_5_25` | – | `bg_5_25` | `bg_2_61` | "Attenuated" sins read as no longer incurred. Since decision 219: freed from those carried too |
 | 5.26 | `bg_5_26` | – | `bg_5_26` | `bg_2_63_delusion`<br>`bg_4_35_undeluded`<br>`knowledge_ends_desire` | "Either way" read as: now, not only at life's end (2.72). See decision 27 |
 | 5.27 | – | – | `bg_5_28`<br>`bg_5_27_practice` | `bg_2_61`<br>`steady_is_released` | Practice kept as data; compare Ch 6 |
 | 5.28 | – | – | `bg_5_28` | `bg_2_61`<br>`steady_is_released` | Derived; no new premise. Shares its translation with 5.27 |
@@ -390,14 +392,14 @@ chapter 6 and kept apart from its monk (decision 28). 18.2 gives *sannyāsa* a d
 
 - 32 textual premises (`Ch06.Textual`)
 - 4 interpretive bridges (`Ch06.Interp`), one of them a forward reference
-- 31 theorems in `Ch06.lean`
+- 32 theorems in `Ch06.lean`
 - `bg_6_41` and `bg_6_43` were corrected after chapter 8 (decisions 61 and 62)
 - Consistency of chapters 2 to 6 together: `Ch06.consistent`, from `Model.finite_model`.
   `Model.fallen_yogi_model` shows that someone can really die fallen from yoga and later be released.
   `Model.freed_in_this_life_model` shows someone who falls and recovers in the same life.
 - `Core.lean` and chapters 2 to 5 were not changed
 
-No theorem in chapters 6 to 17 uses these 3 premises yet: `bg_6_30`, `bg_6_31`, `bg_6_32`.
+No theorem in chapters 6 to 17 uses these 4 premises: `bg_6_3_wishes` (idle since decision 224), `bg_6_30`, `bg_6_31`, `bg_6_32`.
 Chapter 7 put `bg_6_46` to use.
 
 The four bridges and decisions 28 to 38 are accepted by the project author.
@@ -428,7 +430,7 @@ The four bridges and decisions 28 to 38 are accepted by the project author.
 |---|---|---|---|---|---|
 | 6.1 | `bg_6_1` | `interp_bg_6_seeking_is_expecting` | `bg_6_1`<br>`bg_6_1_not_by_restraint` | `bg_2_51`<br>`bg_3_4` | See decisions 28 and 29. That the actionless one is no monk is derived. "Does not keep [a] fire" not encoded; the data has "afire" |
 | 6.2 | `bg_6_2_same`<br>`bg_6_2_expectations` | `interp_bg_6_seeking_is_expecting`<br>`interp_bg_6_constant_renouncer_is_monk` | `yogi_is_released`<br>`constant_renouncer_is_released`<br>`monk_is_not_the_renouncer_of_5_2` | `bg_2_51`<br>`ConstantRenouncer` | See decisions 28 and 31 |
-| 6.3 | `bg_6_3_wishes`<br>`bg_6_3_ascended` | – | `inaction_is_not_performing_nothing`<br>`bg_6_3_inaction`<br>`ascended_comes_to_inaction`<br>`bg_6_3_stages` | `bg_3_5`<br>`bg_5_21_self`<br>`steady_inaction_in_action` | See decision 30 |
+| 6.3 | `bg_6_3_wishes`<br>`bg_6_3_ascended` | – | `calm_is_not_performing_nothing`<br>`bg_6_3_calm`<br>`ascended_comes_to_inaction` | `bg_3_5`<br>`bg_5_21_self`<br>`steady_inaction_in_action` | *Śama*, "calm". See decisions 30 and 224 |
 | 6.4 | – | – | `Ascended` | `Unattached` | Definitional verse |
 | 6.5 | – | – | `bg_6_5` | – | Derived from 6.6. "One should save oneself by oneself" not encoded. See decision 32 |
 | 6.6 | `bg_6_6_friend`<br>`bg_6_6_enemy` | – | `bg_6_5` | – | "Conquered" read as 6.7's control of body and organs |
@@ -440,7 +442,7 @@ The four bridges and decisions 28 to 38 are accepted by the project author.
 | 6.12 | – | – | `bg_6_10_practice` | – | Data. Practice |
 | 6.13 | – | – | `bg_6_10_practice` | – | Data. Practice |
 | 6.14 | – | – | `bg_6_10_practice` | – | Data. Practice |
-| 6.15 | `bg_6_15` | – | `bg_6_15_arjuna` | `bg_2_52` |  |
+| 6.15 | `bg_6_15` | – | `bg_6_15_arjuna` | `bg_2_52` | The *peace* abides in Krishna (decision 215) |
 | 6.16 | `bg_6_16` | – | `bg_6_17` | – |  |
 | 6.17 | – | – | `Moderate`<br>`bg_6_17` | – | Derived from 6.16 and 6.23. Moderate effort in works not encoded |
 | 6.18 | `bg_6_18` | – | `bg_6_18_knower` | `bg_3_43` | "Rests in the Self" reuses 2.53's `SteadfastInSelf` |
@@ -449,7 +451,7 @@ The four bridges and decisions 28 to 38 are accepted by the project author.
 | 6.21 | `bg_6_21_happy`<br>`bg_6_21_unswerving` | – | `Absorption`<br>`bg_6_20` | `bg_2_66`<br>`bg_2_70_happy` | "Does not swerve from Reality" read as: goes on seeing the Self |
 | 6.22 | `bg_6_22` | – | `bg_6_20` | `bg_2_70_happy` | No other acquisition being superior is derived, read as desiring no object |
 | 6.23 | `bg_6_23` | – | `bg_6_20`<br>`bg_6_17` | – | Read in one direction only. "Should be practiced with perseverance" not encoded |
-| 6.24 | `bg_6_24` | – | `yogi_is_released`<br>`bg_6_3_inaction` | – | Only "desires that arise from thoughts" is encoded; the rest is exhortation. See decision 31 |
+| 6.24 | `bg_6_24` | – | `yogi_is_released`<br>`bg_6_3_calm` | – | Only "desires that arise from thoughts" is encoded; the rest is exhortation. See decision 31 |
 | 6.25 | – | – | – | – | Data. Practice |
 | 6.26 | – | – | – | – | Data. Practice |
 | 6.27 | `bg_6_27` | – | `bg_6_27` | `bg_2_72_no_relapse`<br>`no_desire_no_sin` | "Untainted" is redundant. "Alone" not encoded |
@@ -461,16 +463,16 @@ The four bridges and decisions 28 to 38 are accepted by the project author.
 | 6.33 | – | – | `bg_6_35_answer` | – | Data. Arjuna's objection; answered at 6.35–36 |
 | 6.34 | – | – | – | – | Data. Arjuna's objection |
 | 6.35 | `bg_6_35` | – | `bg_6_35_answer`<br>`bg_6_15_arjuna` | `bg_2_52` | "Detachment" reuses `Dispassionate`. The data's "untamable" is *durnigraha*, "hard to restrain". See decision 35 |
-| 6.36 | `bg_6_36` | – | `bg_6_35_answer` | – | "Difficult" not encoded. See decision 35 |
-| 6.37 | – | – | `FallenFromYoga`<br>`fallen_did_not_have_yoga` | `bg_2_51_unborn` | Arjuna's question, encoded as a definition; answered by `fallen_is_freed_in_the_end` |
+| 6.36 | `bg_6_36` | – | `bg_6_35_answer` | – | "Difficult" not encoded. See decision 35. "Can": for one who keeps striving with a controlled mind (decision 221) |
+| 6.37 | – | – | `FallenFromYoga`<br>`fallen_did_not_have_yoga` | `bg_2_51_unborn` | Arjuna's question, encoded as a definition; answered by `fallen_is_freed_if_he_strives` |
 | 6.38 | – | – | `deplorable_end_is_not_ruin` | – | Data. Arjuna's question |
 | 6.39 | – | – | – | – | Data. Arjuna's question |
 | 6.40 | `bg_6_40` | `interp_bg_6_yoga_is_good` | `bg_6_40`<br>`deplorable_end_is_not_ruin` | `bg_2_62_anger`<br>`bg_2_63_memory`<br>`bg_2_63_understanding`<br>`bg_2_63_ruin`<br>`anger_ruins` | The general rule is the premise; the claim about the fallen yogi is derived. See decision 36 |
 | 6.41 | `bg_6_41` | – | `fallen_is_born_again`<br>`fallen_did_not_have_yoga`<br>`rebirth_from_any_fall_excludes_recovery` | `bg_2_51_unborn` | Applies at life's end. See decision 61. "Eternal years" cannot be endless, since a birth follows |
 | 6.42 | `bg_6_41` | – | `fallen_is_born_again` | – | One premise with 6.41. "More difficult to come by" not encoded |
-| 6.43 | `bg_6_43` | – | `fallen_is_freed_in_the_end` | – | "There" is the new birth after dying fallen. See decision 62 |
+| 6.43 | `bg_6_43` | – | `fallen_is_freed_if_he_strives` | – | "There" is the new birth after dying fallen. See decision 62 |
 | 6.44 | – | – | – | – | Data. The seeker's transcending Vedic rituals is not encoded; compare 2.42–46 |
-| 6.45 | `bg_6_45` | `interp_bg_6_highest_goal_releases` | `fallen_is_freed_in_the_end` | – | See decision 37 |
+| 6.45 | `bg_6_45` | `interp_bg_6_highest_goal_releases` | `fallen_is_freed_if_he_strives` | – | See decision 37. For one who keeps striving (decision 221) |
 | 6.46 | `bg_6_46` | – | `bg_6_47_arjuna` | `bg_2_31`<br>`interp_arjuna_kshatriya`<br>`interp_bg_3_own_duty_obligatory` | "Those of knowledge" are not the men of Knowledge of 4.38 and 7.17; proved in chapter 7, see decision 41 |
 | 6.47 | `bg_6_47` | – | `bg_6_47_arjuna` | – | See decision 38 |
 
@@ -528,7 +530,7 @@ No line is missing and no clause is garbled. Points where the wording matters:
 | 7.11 | – | – | `bg_7_8_manifestations`<br>`righteous_desire_still_deludes` | `bg_2_70`<br>`bg_3_39`<br>`bg_3_40` | Data. Righteous desire is still desire for the one who has it |
 | 7.12 | `bg_7_12` | – | `bg_7_12`<br>`being_in_is_not_pervading` | `bg_2_24_omnipresent` | "They are within Me" is 7.7. See decision 45 |
 | 7.13 | `bg_7_13` | `interp_bg_7_crossing_ends_delusion` | `bg_7_14`<br>`gunas_work_through_krishna` | `bg_3_5_gunas`<br>`bg_4_13_agent` | That the gunas delude is carried by the bridge. The data's "qualities made of the gunas" is *bhāva*, "states" |
-| 7.14 | `bg_7_14` | `interp_bg_7_crossing_ends_delusion` | `bg_7_14`<br>`crossing_is_not_stopping_the_gunas` | `bg_3_5`<br>`bg_3_5_gunas` | "Difficult" not encoded. See decision 43 |
+| 7.14 | `bg_7_14` | `interp_bg_7_crossing_ends_delusion` | `bg_7_14`<br>`crossing_is_not_stopping_the_gunas` | `bg_3_5`<br>`bg_3_5_gunas` | "Difficult" not encoded. See decision 43. "Alone" (decision 222) |
 | 7.15 | `bg_7_15_deprived`<br>`bg_7_15_no_refuge` | – | `bg_7_15` | `bg_3_40` | "Foolish" is derived. "By Maya" not encoded. Compare 9.30 |
 | 7.16 | `bg_7_16` | – | `OfClass`<br>`desiring_devotee`<br>`virtuous_deeds_are_not_accrued_virtue` | `bg_2_50`<br>`bg_3_39`<br>`bg_3_40`<br>`HasKnowledge` | See decision 49 |
 | 7.17 | `bg_7_17_steadfast`<br>`bg_7_17_excels`<br>`bg_7_17_dear` | – | `SoleDevotion`<br>`bg_7_17`<br>`knower_is_best_yogi`<br>`those_of_knowledge_are_not_the_knowers`<br>`knower_is_released` | `knowledge_ends_desire`<br>`bg_6_46`<br>`bg_6_47`<br>`yogi_is_released` | One-pointed devotion is derived. "I am very dear to" him not encoded. See decision 41 |
@@ -539,10 +541,10 @@ No line is missing and no clause is garbled. Points where the wording matters:
 | 7.22 | `bg_7_22` | – | `bg_7_23`<br>`dispensing_is_not_creating` | `bg_5_14` | See decision 47 |
 | 7.23 | `bg_7_23_limited`<br>`bg_7_23_gods`<br>`bg_7_23_devotees` | – | `bg_7_23`<br>`devotee_is_released`<br>`arjuna_will_be_released` | `bg_4_3`<br>`interp_bg_4_attaining_releases` | See decision 39 |
 | 7.24 | `bg_7_24` | – | `bg_7_24` | `bg_2_25_unmanifest`<br>`bg_4_8` | The theorem explains the verse; the premise itself is not used yet. See decision 48 |
-| 7.25 | `bg_7_25`<br>`bg_7_13` | – | `bg_7_25` | `bg_2_12`<br>`bg_3_22_nothing_sought`<br>`bg_3_29` | "Enveloped by yoga-maya" not encoded |
+| 7.25 | `bg_7_25`<br>`bg_7_13` | – | `bg_7_25` | `bg_2_12`<br>`bg_4_14_untainted`<br>`delusion_binds` | "Enveloped by yoga-maya" not encoded |
 | 7.26 | `bg_7_26_knows`<br>`bg_7_26_unknown` | – | `bg_7_26`<br>`no_one_knows_needs_an_exception`<br>`knowing_takes_refuge` | `bg_2_28` | See decision 42 |
 | 7.27 | `bg_7_27` | – | `nobody_is_born_knowing`<br>`bg_7_25` | `bg_4_35_undeluded` | "Upon their birth" is a moment, `AtBirth`, not the whole life |
-| 7.28 | `bg_7_28` | – | `knowledge_brings_devotion`<br>`brahman_brings_devotion` | `knowledge_ends_desire`<br>`bg_2_72_no_relapse`<br>`no_desire_no_sin` | "Firm in their convictions" not encoded. See decision 49 |
+| 7.28 | `bg_7_28` | – | `knowledge_brings_devotion`<br>`brahman_brings_devotion` | `knowledge_ends_desire`<br>`bg_2_72_no_relapse`<br>`no_desire_no_sin` | "Firm in their convictions" not encoded. See decision 49. See decision 219 |
 | 7.29 | `bg_7_29` | – | `bg_7_29` | `bg_6_45`<br>`interp_bg_6_highest_goal_releases` | Its bracketed sentences are the translator's commentary and are not used |
 | 7.30 | `bg_7_30` | – | `bg_7_30` | – | Compare 2.72 and 8.5 |
 
@@ -611,8 +613,8 @@ from Ramanuja's school. `data/` was not changed.
 | 8.9 | – | – | `bg_8_9_titles` | – | Data. Description of the supreme Person |
 | 8.10 | – | – | `bg_8_5`<br>`bg_8_12_practice` | – | Derived: a case of 8.5. The practice is data |
 | 8.11 | – | – | `bg_8_11` | `bg_6_45` | Derived; no new premise. Freedom from attachment is not needed |
-| 8.12 | – | – | `bg_8_12_practice` | – | Data. Practice; one sentence with 8.13 in the Sanskrit |
-| 8.13 | `bg_8_13` | – | `bg_8_13` | `AtHighestGoal` | The disciplines of 8.12 are not made conditions |
+| 8.12 | `bg_8_13` | – | `DepartsInYoga`<br>`bg_8_12_practice` | – | One sentence with 8.13 in the Sanskrit (decision 222) |
+| 8.13 | `bg_8_13` | – | `bg_8_13` | `AtHighestGoal` | With the disciplines of 8.12 (decision 222) |
 | 8.14 | `bg_8_14` | – | `bg_8_14` | `Disciplined`<br>`MindOnKrishna` | "Easily" not encoded |
 | 8.15 | `bg_8_16` | – | `attaining_releases_at_lifes_end` | – | Says the same as 8.16. "Abode of sorrows" not encoded |
 | 8.16 | `bg_8_16`<br>`bg_8_16_worlds` | – | `Returns`<br>`no_return_is_release`<br>`released_do_not_return`<br>`attaining_releases_at_lifes_end`<br>`desire_excludes_release`<br>`bg_8_16` | `bg_2_22`<br>`bg_2_51_unborn`<br>`InRighteousWorlds`<br>`WithGods` | See decisions 50 and 60 |
@@ -626,12 +628,12 @@ from Ramanuja's school. `data/` was not changed.
 | 8.24 | `bg_8_24` | `interp_bg_8_knowing_all_three` | `bg_8_24`<br>`the_established_need_no_course`<br>`bg_8_24_stations` | `bg_2_72_end`<br>`in_brahman_is_released` | See decision 55 |
 | 8.25 | `bg_8_25` | – | `dark_course_yogi_does_not_have_yoga`<br>`dark_course_is_not_the_end` | `yogi_is_released`<br>`bg_6_45` | See decision 54 |
 | 8.26 | `bg_8_26_bright`<br>`bg_8_26_dark` | – | `bg_8_26` | – | "Eternal" not encoded |
-| 8.27 | `bg_8_27` | – | `bg_8_27`<br>`bg_8_27_therefore` | `bg_3_29`<br>`yogi_is_released` | See decision 54 |
+| 8.27 | `bg_8_27` | – | `bg_8_27`<br>`bg_8_27_therefore` | `delusion_binds`<br>`yogi_is_released` | See decision 54 |
 | 8.28 | `bg_8_28` | – | `bg_8_28` | `bg_3_39`<br>`bg_3_40` | "This" read as the two courses. Transcending the results of righteous deeds not encoded |
 
 ## Chapter 9 totals
 
-- 22 textual premises (`Ch09.Textual`)
+- 23 textual premises (`Ch09.Textual`)
 - No interpretive bridge
 - 27 theorems in `Ch09.lean`
 - Consistency of chapters 2 to 9 together: `Ch09.consistent`, from `Model.finite_model`.
@@ -673,11 +675,11 @@ No line is missing.
 | 9.6 | – | `bg_9_4` | `bg_7_7_strung` | Derived. The simile of wind and space is not encoded |
 | 9.7 | `bg_9_7_return`<br>`bg_9_7_project` | `bg_9_7` | `Night`<br>`bg_8_18_dissolve`<br>`bg_8_19` | See decision 70 |
 | 9.8 | – | `bg_9_8` | `bg_8_17` | Derived. The beings' powerlessness is 3.5 |
-| 9.9 | – | `bg_9_9` | `bg_2_62_desire`<br>`bg_2_62_anger`<br>`bg_2_63_delusion`<br>`bg_3_22_nothing_sought`<br>`bg_3_29`<br>`bg_4_14_untainted` | Derived; no new premise |
+| 9.9 | `bg_9_9` | `bg_9_9` | `bg_2_62_desire`<br>`bg_2_62_anger`<br>`bg_2_63_delusion`<br>`bg_3_22_nothing_sought`<br>`bg_3_29`<br>`bg_4_14_untainted` | Unattached to his acts: premise; to objects: derived (decision 218) |
 | 9.10 | – | `bg_9_10` | `bg_3_5_gunas`<br>`bg_4_13_non_agent`<br>`bg_7_6_source` | Derived. "Supervisor" not encoded. See decision 70 |
 | 9.11 | `bg_9_12` | `bg_9_11` | `Ch07.bg_7_15` | One premise with 9.12 |
 | 9.12 | `bg_9_12` | `bg_9_11` | `EvilDoer` | Vain hopes, actions and knowledge not encoded |
-| 9.13 | `bg_9_13` | `bg_9_13` | `SoleDevotion`<br>`bg_7_23_devotees` | – |
+| 9.13 | `bg_9_13` | `bg_9_13` | `SoleDevotion`<br>`bg_7_23_devotees` | The highest Goal if they stay noble |
 | 9.14 | `bg_9_14` | `bg_9_13` | `bg_6_45` | See decision 72 |
 | 9.15 | `bg_9_15` | `bg_9_15` | `devotee_is_released` | See decision 69 |
 | 9.16 | – | `bg_9_16_manifestations` | – | Data |
@@ -691,7 +693,7 @@ No line is missing.
 | 9.24 | – | `bg_9_24` | `bg_7_20`<br>`desire_excludes_release`<br>`no_return_is_release` | Derived. Enjoyer and Lord of sacrifices: compare 5.29 |
 | 9.25 | `bg_9_25` | `bg_9_25` | `bg_7_23_gods`<br>`bg_7_23_devotees` | – |
 | 9.26 | `bg_9_26` | `accepting_a_gift_is_not_accepting_virtue` | `bg_5_15_virtue`<br>`bg_2_24_omnipresent` | See decision 73 |
-| 9.27 | – | `OffersAll`<br>`unbound_offers_all`<br>`bg_9_27_offerings` | `ForGod`<br>`bg_3_9` | Definition; an exhortation |
+| 9.27 | – | `OffersAll`<br>`unbound_offers_all`<br>`bg_9_27_offerings` | `ForGod`<br>`bg_3_9` | Definition; an exhortation. That the unbound offer all needs a link between sacrifice and Krishna (decision 216) |
 | 9.28 | `bg_9_28` | `bg_9_28` | `interp_bg_4_attaining_releases` | For Arjuna. "Yoga of renunciation" not encoded |
 | 9.29 | `bg_9_29_impartial`<br>`bg_9_29_mutual` | `none_dear_is_not_7_17`<br>`existing_in_devotees_is_not_containment` | `bg_7_17_dear`<br>`AbidesInKrishna` | See decisions 66 and 67 |
 | 9.30 | `bg_9_30` | `bg_9_31`<br>`bad_conduct_is_not_lack_of_virtuous_deeds` | `bg_7_16` | See decision 68 |
@@ -702,7 +704,7 @@ No line is missing.
 
 ## Chapter 10 totals
 
-- 12 textual premises (`Ch10.Textual`)
+- 13 textual premises (`Ch10.Textual`)
 - No interpretive bridge
 - 23 theorems in `Ch10.lean`
 - Consistency of chapters 2 to 10 together: `Ch10.consistent`, from `Model.finite_model`.
@@ -749,7 +751,7 @@ chapter 8.
 |---|---|---|---|---|
 | 10.1 | – | – | – | Data. Announces the topic |
 | 10.2 | – | `bg_10_2` | `bg_2_28`<br>`bg_7_6_origin` | Derived from 10.15, for everyone. That his being their source is the *reason* is not analyzed. See decision 74 |
-| 10.3 | `bg_10_3` | `bg_10_3`<br>`bg_10_3_if_in_truth` | `bg_3_39`<br>`bg_3_40`<br>`no_desire_no_sin` | Only "undeluded" is a premise; freedom from sin is derived. See decision 75 |
+| 10.3 | `bg_10_3`<br>`bg_10_3_sins` | `bg_10_3`<br>`bg_10_3_if_in_truth` | `bg_3_39`<br>`bg_3_40`<br>`no_desire_no_sin` | "Undeluded" and "freed from past sins" are premises; no new sin is derived. See decision 75. See decision 219 |
 | 10.4 | `bg_10_5` | `Disposition`<br>`bg_10_5` | – | One premise with 10.5. "Fear" restored from the Sanskrit |
 | 10.5 | `bg_10_5` | `bg_10_5`<br>`springing_from_krishna_is_not_being_assigned` | `bg_2_14_produce`<br>`bg_2_14_transient`<br>`bg_5_14`<br>`bg_7_6_origin` | See decision 81 |
 | 10.6 | – | `bg_10_6_progenitors` | – | Data. Compare 4.1 |
@@ -792,7 +794,7 @@ chapter 8.
 
 ## Chapter 11 totals
 
-- 8 textual premises (`Ch11.Textual`)
+- 7 textual premises (`Ch11.Textual`)
 - No interpretive bridge
 - 24 theorems in `Ch11.lean`
 - Consistency of chapters 2 to 11 together: `Ch11.consistent`, from `Model.finite_model`.
@@ -879,19 +881,19 @@ Not flaws, but the wording matters:
 | 11.44 | – | – | – | Data. Apology |
 | 11.45 | – | – | – | Data. Delight and fear together; see `bg_11_24` |
 | 11.46 | – | – | – | Data. Arjuna's request |
-| 11.47 | – | `showing_the_form_is_not_partiality`<br>`no_body_is_always_there`<br>`no_one_but_you_is_not_forever` | `bg_9_29_impartial`<br>`bg_2_28` | "No one other than you has seen before" is not a premise. See decisions 93 to 95 |
-| 11.48 | `bg_11_53` | `no_one_but_you_is_not_forever`<br>`bg_11_48_insufficient` | `SoleDevotion` | One premise with 11.53. The clause on grace is not in the Sanskrit |
+| 11.47 | – | `showing_the_form_is_not_partiality`<br>`no_body_is_always_there` | `bg_9_29_impartial`<br>`bg_2_28` | "No one other than you has seen before" is not a premise. See decisions 93 to 95 |
+| 11.48 | `bg_11_53` | `bg_11_48_insufficient` | `SoleDevotion` | One premise with 11.53. The clause on grace is not in the Sanskrit |
 | 11.49 | – | – | – | Data. Reassurance |
 | 11.50 | – | – | – | Data. Narrative frame |
 | 11.51 | – | – | – | Data. The fear is over |
 | 11.52 | – | – | – | Data. What the gods long for |
 | 11.53 | `bg_11_53` | `arjuna_will_know_but_not_comprehend`<br>`if_all_creatures_saw_the_form` | `SoleDevotion` | See decision 91 |
-| 11.54 | `bg_11_53`<br>`bg_11_54_known`<br>`bg_11_54_seen` | `bg_11_54`<br>`sole_devotion_brings_knowledge`<br>`arjuna_will_know_but_not_comprehend` | `KnowsKrishna`<br>`devotee_is_released`<br>`bg_4_35_undeluded`<br>`interp_bg_7_knowing_krishna_is_knowledge` | "Entered into" is derived from 7.23. See decision 90 |
+| 11.54 | `bg_11_53`<br>`bg_11_54_known` | `bg_11_54`<br>`bg_11_54_seen`<br>`sole_devotion_brings_knowledge`<br>`arjuna_will_know_but_not_comprehend` | `KnowsKrishna`<br>`devotee_is_released`<br>`bg_4_35_undeluded`<br>`interp_bg_7_knowing_krishna_is_knowledge` | "Entered into" is derived from 7.23. See decision 90. "Can be seen" is proved of someone (decision 221) |
 | 11.55 | – | `bg_11_55` | `devotee_is_released` | Derived from devotion alone. See decision 98 |
 
 ## Chapter 12 totals
 
-- 17 textual premises (`Ch12.Textual`)
+- 16 textual premises (`Ch12.Textual`)
 - 1 interpretive bridge (`Ch12.Interp`)
 - 27 theorems in `Ch12.lean`
 - Consistency of chapters 2 to 12 together: `Ch12.consistent`, from `Model.finite_model`. Four more models:
@@ -955,7 +957,7 @@ Not flaws, but the wording matters:
 | 12.6 | `bg_12_7` | – | `AbsorbedInKrishna` | `OffersAll`<br>`SoleDevotion`<br>`MindOnKrishna` | "Accepted Me as the supreme" is not encoded |
 | 12.7 | `bg_12_7` | – | `bg_12_7`<br>`bg_12_7_if_without_rebirth`<br>`delivering_is_not_partiality`<br>`the_deliverer_is_not_an_agent` | `bg_7_23_devotees`<br>`no_return_is_release`<br>`bg_9_29_impartial`<br>`bg_4_13_non_agent` | "Without delay" is not encoded. See decision 100 |
 | 12.8 | `bg_12_8` | `interp_bg_12_you_is_anyone` | `Ladder`<br>`ladder`<br>`bg_12_8`<br>`dwelling_in_me_is_not_9_5` | `AbidesInKrishna`<br>`bg_8_5`<br>`bg_9_5_dwell` | See decisions 103 and 106 |
-| 12.9 | `bg_12_9` | `interp_bg_12_you_is_anyone` | `bg_12_9` | `Practices`<br>`interp_bg_4_attaining_releases` | "Unable" is not encoded. See decision 103 |
+| 12.9 | – | – | `bg_12_9` | `Practices`<br>`bg_8_8`<br>`interp_bg_4_attaining_releases` | Advice, not a promise. "Unable" is not encoded. See decisions 103 and 221 |
 | 12.10 | `bg_12_10` | `interp_bg_12_you_is_anyone` | `bg_12_10` | `OffersAll`<br>`Ch09.bg_9_28` | "Perfection" has its own word. See decision 107 |
 | 12.11 | – | – | `RenouncesResults`<br>`bg_12_12` | `MindControlled` | "Resort to the Yoga for Me" is left out. See decision 104 |
 | 12.12 | `bg_12_12_knowledge`<br>`bg_12_12_meditation`<br>`bg_12_12_renunciation`<br>`bg_12_12_peace` | – | `bg_12_12`<br>`Outranks`<br>`bg_12_12_ranking`<br>`renouncing_results_brings_knowledge`<br>`the_knowledge_of_12_12_is_not_ranked_by_persons` | `bg_2_66_peace`<br>`bg_4_38`<br>`Ch07.bg_7_17`<br>`yogi_is_released` | See decisions 104 and 105 |
@@ -1040,7 +1042,7 @@ Not flaws, but the wording matters:
 | 13.22 | `bg_13_22_experiences`<br>`bg_13_22_cause` | – | `bg_13_22`<br>`experiencing_is_not_attachment`<br>`attachment_is_not_a_taint_of_the_self` | `Returns`<br>`no_return_is_release` | See decision 119 |
 | 13.23 | – | – | `bg_13_23`<br>`bg_13_23_titles` | `bg_9_4`<br>`bg_9_5_sustain` | Proved of Krishna. See decision 121 |
 | 13.24 | `bg_13_24` | – | `bg_13_24` | `Returns`<br>`desire_excludes_release` | See decision 122 |
-| 13.25 | `bg_13_25_meditation`<br>`bg_13_25_sankhya`<br>`bg_13_25_karma` | – | `bg_13_25` | `SeesSelf`<br>`Practices`<br>`FollowsSankhya`<br>`KarmaYoga` | See decision 123 |
+| 13.25 | `bg_13_25_meditation`<br>`bg_13_25_sankhya`<br>`bg_13_25_karma` | – | `bg_13_25` | `SeesSelf`<br>`Practices`<br>`FollowsSankhya`<br>`KarmaYoga` | "Some … others": someone has (decisions 123 and 221) |
 | 13.26 | `bg_13_26` | `interp_bg_13_immortality_releases` | `bg_13_26` | – | See decisions 115 and 123 |
 | 13.27 | – | – | `bg_13_27` | `nothing_comes_to_be` | Follows from 13.3. That things come from the combination is not encoded |
 | 13.28 | – | – | `bg_13_28` | `bg_2_24_omnipresent`<br>`bg_2_18_self`<br>`bg_2_18_bodies` | "He sees indeed": what he sees is proved to be so |
@@ -1119,7 +1121,7 @@ Not flaws, but the Sanskrit allows two readings:
 | 14.4 | – | – | `bg_14_4` | `bg_4_13_non_agent`<br>`nothing_comes_to_be` | Proved. See decision 137 |
 | 14.5 | `bg_14_5` | `interp_bg_14_binding_is_attachment` | `bg_14_5`<br>`bondage_is_not_a_taint_of_the_self` | `bg_13_20_born`<br>`bg_13_32_tainted` | See decisions 128 and 133 |
 | 14.6 | `bg_14_6` | – | `bg_14_6`<br>`clinging_is_not_desire` | `bg_3_37_rajas`<br>`no_desire_no_sin` | See decision 135 |
-| 14.7 | `bg_14_7` | – | `bg_14_7` | `SeeksResult`<br>`bg_2_49`<br>`bg_6_2_expectations` | "Of the nature of passion, born of hankering" not encoded |
+| 14.7 | `bg_14_7` | – | `bg_14_7` | `ClingsToAct`<br>`interp_bg_3_clinging_binds`<br>`yogi_is_released` | "Of the nature of passion, born of hankering" not encoded. See decision 218 |
 | 14.8 | `bg_14_8` | – | `bg_14_8` | `bg_5_15_covered`<br>`bg_3_40` | That it deludes is proved. "Born of ignorance" not encoded |
 | 14.9 | `bg_14_9` | – | `bg_14_6`<br>`bg_14_7`<br>`bg_14_8` | `Predominates` | "Obscuring knowledge" is proved. See decision 132 |
 | 14.10 | `bg_14_10` | – | `sattva_excludes_rajas` | `Predominates` | Proves a bridge of chapter 3 |
@@ -1222,7 +1224,7 @@ in 15.16 Sankaranarayan has "the one that *speaks*" for the unchanging; in 15.15
 
 ## Chapter 16 totals
 
-- 23 textual premises (`Ch16.Textual`)
+- 24 textual premises (`Ch16.Textual`)
 - 1 interpretive bridge (`Ch16.Interp`)
 - 24 theorems in `Ch16.lean`
 - Consistency of chapters 2 to 16 together: `Ch16.consistent`, from `Model.finite_model`. Four more models: `demoniac_later_freed_model` and
@@ -1231,7 +1233,7 @@ in 15.16 Sankaranarayan has "the one that *speaks*" for the unchanging; in 15.15
 - `Core.lean` and chapters 2 to 15 were not changed. `Model.lean` was: who has turned to Krishna (`turned`) is now a choice of its own. Before, whoever was ever an evildoer
   there was never freed, so the model could not show that the demoniac may turn.
 
-No theorem in chapters 16 to 17 uses these 3 premises yet: `bg_16_4`, `bg_16_5`, `bg_16_7_knows`. Chapter 1 put `bg_16_21_ought` to use.
+No theorem in chapters 16 to 17 uses these 4 premises: `bg_16_4`, `bg_16_5`, `bg_16_5_demoniac`, `bg_16_7_knows`. Chapter 1 put `bg_16_21_ought` to use.
 
 Decision 160 was decided by the project author; the bridge and decisions 161 to 171 are accepted by the project author.
 
@@ -1271,7 +1273,7 @@ In `data/verse.json`, 16.15 also contains the text of 16.16.
 | 16.2 | `bg_16_3` | – | `ShowsDivine`<br>`with_the_divine_qualities_he_fights` | `Angry`<br>`Peaceful`<br>`HasTrait`<br>`refusal_is_desire` | Non-injury does not forbid the battle |
 | 16.3 | `bg_16_3` | – | `ShowsDivine` | `HasTrait` | See decision 163 |
 | 16.4 | `bg_16_4` | – | `DemoniacQuality`<br>`ShowsDemoniac`<br>`the_demoniac_show_16_4` | `HasMark`<br>`Angry`<br>`Ignorant` | See decision 163 |
-| 16.5 | `bg_16_5`<br>`bg_16_5_arjuna` | – | `bg_16_5_arjuna_need_not_grieve`<br>`bg_16_5_bondage`<br>`if_the_divine_nature_were_liberation` | `arjuna_will_be_released`<br>`desire_excludes_release` | See decision 162 |
+| 16.5 | `bg_16_5`<br>`bg_16_5_demoniac`<br>`bg_16_5_arjuna` | – | `bg_16_5_arjuna_need_not_grieve`<br>`bg_16_5_bondage`<br>`if_the_divine_nature_were_liberation` | `arjuna_will_be_released`<br>`desire_excludes_release` | See decisions 162 and 221 |
 | 16.6 | – | – | `Nature`<br>`if_birth_settled_the_end` | `bg_9_32` | Data. See decision 161 |
 | 16.7 | `bg_16_7_knows`<br>`bg_16_7_lacks` | `interp_bg_16_demoniac_is_evildoer` | `bg_16_7` | `Ch07.bg_7_15` | See decision 164 |
 | 16.8 | – | – | `bg_16_8_what_they_deny`<br>`what_the_demoniac_say` | `bg_9_5_sustain`<br>`bg_7_6_origin`<br>`bg_7_7_highest` | What they say is data; that the poem holds the reverse is proved |
@@ -1282,7 +1284,7 @@ In `data/verse.json`, 16.15 also contains the text of 16.16.
 | 16.13 | – | – | `what_the_demoniac_say` | – | Data |
 | 16.14 | – | – | `what_the_demoniac_say` | – | Data |
 | 16.15 | `bg_16_15` | – | `the_demoniac_show_16_4` | `Ignorant` | The speech is data |
-| 16.16 | `bg_16_16_engrossed`<br>`bg_16_16_hell` | – | `bg_16_16`<br>`bg_16_19` | `DelightsInEnjoyment`<br>`bg_2_44` | See decision 166 |
+| 16.16 | `bg_16_16_engrossed`<br>`bg_16_16_hell` | – | `bg_16_16`<br>`bg_16_19` | `DelightsInEnjoyment`<br>`bg_2_44` | See decision 166. See decision 215 |
 | 16.17 | – | – | – | – | Data. *Avidhi-pūrvakam* is the word of 9.23, but is not identified with `WorshipsWrongly` |
 | 16.18 | `bg_16_18_resort`<br>`bg_16_18_hate` | – | `bg_16_18` | `FaultFinder`<br>`bg_13_3`<br>`bg_9_29_impartial` | See decision 167 |
 | 16.19 | `bg_16_19` | – | `bg_16_19`<br>`casting_is_not_hating`<br>`if_lost_forever`<br>`if_one_turns` | `NewBodyAt`<br>`bg_4_13_non_agent`<br>`Ch05.bg_5_14` | See decisions 160 and 168 |
@@ -1346,7 +1348,7 @@ In `data/verse.json` the Devanagari of 17.23 lacks "Om", and that of 17.25 is cu
 | 17.13 | – | – | `TamasicSacrifice` | `Faithful` | See decision 178 |
 | 17.14 | – | – | `AusterityPart`<br>`Practises`<br>`with_every_austerity_he_fights` | `HasTrait`<br>`HasMark`<br>`refusal_is_desire` | Non-injury does not forbid the battle |
 | 17.15 | – | – | `Practises` | `HasQuality` | – |
-| 17.16 | – | – | `Practises`<br>`serenity_and_restraint_are_already_steadiness` | `Serene`<br>`SensesControlled`<br>`bg_2_61`<br>`bg_2_65_steady` | See decision 180 |
+| 17.16 | – | – | `Practises`<br>`serenity_and_restraint_steady` | `Serene`<br>`SensesControlled`<br>`bg_2_61`<br>`bg_2_65_steady` | See decision 180 |
 | 17.17 | – | – | `SattvicAusterity`<br>`if_steadfast_meant_disciplined` | `Disciplined` | See decision 179. "Supreme" dropped, as in 12.2 |
 | 17.18 | `bg_17_18` | – | `RajasicAusterity`<br>`bg_17_18` | `ShowsDemoniac` | "Unsteady, impermanent": then or later it is dropped |
 | 17.19 | – | – | `TamasicAusterity` | `Deluded`<br>`HoldsFalseNotions` | – |
@@ -1527,7 +1529,7 @@ Decisions 196 to 200 were decided by the project author. Decisions 201 to 214 ar
 |---|---|---|---|
 | 18.7, 18.23 | "*daily* obligatory" | *niyata*, "obligatory", as in 3.8 | Sanskrit followed (`Obligatory`) |
 | 18.13 | "in the *Vedanta*, in which actions terminate" | *sāṅkhye kṛtānte*, "in the *Sankhya*, in its settled conclusion" (so Sivananda, Adidevananda) | Not encoded; noted |
-| 18.16 | "the *absolute* Self" | *ātmānaṁ kevalam*, "the Self *alone*" | Sanskrit followed (`SeesSelfAsSoleAgent`) |
+| 18.16 | "the *absolute* Self" | *ātmānaṁ kevalam*, "the Self *alone*" or "the *pure* Self". Four of the seven translators take it the second way, so this is a reading, not a flaw | "Alone" chosen (`SeesSelfAsSoleAgent`) |
 | 18.17 | "these *creatures*" | *imān lokān*, "these *people*" | Noted |
 | 18.21 | "[as possessing distinct *selves*]" | Not there; only "many entities, distinct" | Bracket not used: it would touch one Self or many |
 | 18.22 | "one *form*" | *kārya*, "one *effect*" | Sanskrit followed (`ClingsToOneEffect`) |
@@ -1593,7 +1595,7 @@ In `data/verse.json` the Sanskrit of 18.36 also contains that of 18.37.
 | 18.62 | `bg_18_62` | – | `bg_18_56_state` | `bg_9_32` | – |
 | 18.63 | `bg_18_63` | – | `what_is_left_to_him` | `arjuna_in_yoga_fights` | Decision 212 |
 | 18.64–65 | `bg_18_64` | – | `bg_18_65` | `bg_7_23_devotees`<br>`bg_9_29_impartial` | 18.65 derived |
-| 18.66 | `bg_18_66` | – | `refuge_ends_sin`, `giving_up_dharmas_is_not_refusing`, `if_it_meant_giving_up_results` | `bg_9_32`<br>`bg_2_33_sin` | Decisions 197 and 213. "Do not grieve" not encoded |
+| 18.66 | `bg_18_66` | – | `refuge_ends_sin`, `giving_up_dharmas_is_not_refusing`, `if_it_meant_giving_up_results` | `bg_9_32`<br>`bg_2_33_sin` | Decisions 197 and 213. "Do not grieve" not encoded. See decision 223 |
 | 18.67 | – | – | – | – | Data |
 | 18.68 | – | – | `bg_18_68` | `bg_7_23_devotees` | Derived from the devotion; the teaching not encoded |
 | 18.69–70 | – | – | – | – | Data |
@@ -1699,8 +1701,8 @@ From chapter 6. All are accepted by the project author.
     monk and a yogi, now, and so by 2.51 is released (`bg_6_1`). 3.19 promised the highest only
     "then or later". The alternative is to hear 6.1 as praise.
 30. **The "inaction" of 6.3 is not performing nothing.** Given 3.5, that reading would leave nobody
-    who has ascended to yoga (`inaction_is_not_performing_nothing`). It can be the "inaction in
-    action" of 4.18 (`bg_6_3_inaction`).
+    who has ascended to yoga (`calm_is_not_performing_nothing`). It can be the "inaction in
+    action" of 4.18 (`bg_6_3_calm`). Since decision 224 the word is "calm".
 31. **"Expectations" (6.2), "thought" (6.4) and "thoughts" (6.24) are one predicate,** because all
     three translate *saṅkalpa*. Seeking a result counts as having expectations, through
     `interp_bg_6_seeking_is_expecting`.
@@ -1716,7 +1718,7 @@ From chapter 6. All are accepted by the project author.
 36. **The "ruin" that 6.40 denies is not the ruin of 2.63.** Otherwise nobody who desires anything
     or is deluded could be a fallen yogi (`deplorable_end_is_not_ruin`).
     `interp_bg_6_yoga_is_good` supplies the step from "no one engaged in good" to him.
-37. **Striving succeeds in the end (6.45),** over however many births, for everyone who strives.
+37. **Striving succeeds in the end (6.45),** over however many births, for everyone who *keeps* striving (decision 221).
     Through `interp_bg_6_highest_goal_releases` the highest Goal is release. Whoever dies
     fallen from yoga does not have yoga then (`fallen_did_not_have_yoga`).
 38. **"Best of yogis" (6.32, 6.47) does not single out one kind of person,** since the two verses
@@ -1805,7 +1807,7 @@ From chapter 8. All are accepted by the project author. Decisions 50 to 52 are a
     (`Ch06.rebirth_from_any_fall_excludes_recovery`). The project author had it corrected, like 2.22
     (decision 51). Now one can fall, recover and be freed in one life
     (`Model.freed_in_this_life_model`). The price: `fallen_did_not_have_yoga` and
-    `fallen_is_freed_in_the_end` now speak of life's end only. 6.40, no deplorable end, still holds for
+    `fallen_is_freed_if_he_strives` now speak of life's end only. 6.40, no deplorable end, still holds for
     a fall at any moment.
 62. **"There" in 6.43 is the new birth after dying fallen.** The first encoding said only "born into such
     a family", so someone already born into one would have regained wisdom and been striving at the very
@@ -1919,7 +1921,7 @@ From chapter 11. All are accepted by the project author.
     No body of 2.28 can be "infinite, primeval" (`no_body_is_always_there`).
 94. **The creatures who gaze at the form (11.20–23) are part of what Arjuna saw.** If they all saw it in the sense of
     11.53, everyone would be released at some time (`if_all_creatures_saw_the_form`). "No one other than you" (11.47–48)
-    is about the past and about study, gifts and rites, not about ever (`no_one_but_you_is_not_forever`).
+    is about the past and about study, gifts and rites, not about ever. (That it cannot mean "ever" was provable only while every devotee was promised the sight; see decision 221.)
 95. **Showing the form to Arjuna is not partiality** (`showing_the_form_is_not_partiality`), as with decision 77 and 9.29.
 96. **"You pervade everything; thus You are all" (11.40) is left out.** It cannot mean being the same thing as what is
     pervaded (`bg_11_40`), and applied to Selves only it would give one Self (`bg_11_40_one_self`). Open until chapter
@@ -2010,7 +2012,7 @@ From chapter 13. Decision 114 was made by the project author. All the others are
 122. **"However he may live" (13.24) is not a license.** By life's end such a person neither desires nor sins (`bg_13_24`). Release before
      then is not claimed. Knowing the Person and Nature is not said to be the knowing of 13.3.
 123. **13.25 names ways that lead to seeing the Self, and 13.26 one that needs no knowing at the start.** "Some realize" is read as: the way
-     leads there, then or later. Karma-yoga stands beside the others. The four are not ranked.
+     has led someone there (decision 221). Karma-yoga stands beside the others. The four are not ranked.
 124. **"Injuring the Self by the self" (13.29) is a word of its own.** It cannot be destroying the Self, which nobody can do
      (`injuring_is_not_destroying`). It is not identified with being one's own enemy (6.5–6).
 125. **"The Self does not act" (13.30, 13.32) holds of every Self and excuses no one.** `SelfDoes` is about the Self, `ReallyDoes` (4.13,
@@ -2104,7 +2106,7 @@ Corrections in chapter 3 after chapter 14, from comparing chapters 2 to 4 with t
 
 161. **Being born to a nature (16.3–6) does not settle one's end.** `BornTo` is kept apart from having the nature now, and no premise ties birth to the end. If it did, nobody born to the
      demoniac nature could ever turn (`if_birth_settled_the_end`).
-162. **The divine nature is *for* liberation (16.5): release comes then or later.** The demoniac is for bondage: bound as long as one is so, which is proved (`bg_16_5_bondage`).
+162. **The divine nature is *for* liberation (16.5).** An earlier version had release come then or later; see decision 221. The demoniac is for bondage: bound as long as one is so, which is proved (`bg_16_5_bondage`).
 163. **The lists of 16.1–4 describe; they are no test.** Each quality comes to one so born, then or later. That one must have them all, or all at once, is not said. "Ignorance" (16.4) is `Ignorant` (5.15).
 164. **The demoniac are the evildoers of 7.15.** This is the bridge of the chapter. Through 9.12 it makes those who disregard Krishna demoniac too. What 16.7–18 say is taken to hold of everyone who is demoniac, as long as
      he is so.
@@ -2133,7 +2135,7 @@ Corrections in chapter 3 after chapter 14, from comparing chapters 2 to 4 with t
 178. **The kinds of sacrifice, austerity and gift are definitions, of one deed at one time.** Each list is read whole, so a mixed deed has no name. "Not seeking the result" is of that deed only. So a sattvic deed is not yet
      release (`Model.sattvic_deed_is_not_release_model`); seeking no result of *any* act, in doing one's duty, is (`bg_17_11`).
 179. ***Yukta* in 17.17 is "steadfast in it", not the `Disciplined` of chapter 2.** Otherwise only the released could practice sattvic austerity (`if_steadfast_meant_disciplined`).
-180. **Serenity and self-restraint (17.16) are those of 2.61–65,** which already bring steady wisdom and release (`serenity_and_restraint_are_already_steadiness`). So each part of the austerity is taken by itself.
+180. **Serenity and self-restraint (17.16) are those of 2.61–65,** which bring steady wisdom and release, restraint at once and serenity soon (`serenity_and_restraint_steady`). So each part of the austerity is taken by itself.
 181. **Aspiring to liberation (17.25) is neither seeking a result nor a desire.** The verse itself denies the first (`aspiring_is_not_seeking_a_result`). The second would put every such person under rajas (`if_aspiring_were_desire`).
 182. **What 17.27 calls *sat* is what is done with faith.** 17.27 does not say so, but 17.28 calls everything done without faith *asat*; without the condition the two would imply that nobody is steadfast without faith. *Tad-arthīya* is
      "meant for these", as in the data; some read "meant for That", for God.
@@ -2180,8 +2182,33 @@ Corrections in chapter 3 after chapter 14, from comparing chapters 2 to 4 with t
 211. **Grace is a word of its own (18.56, 18.58, 18.62, 18.73).** That release comes by grace *alone* is not said. It is not partiality (`grace_is_still_not_partiality`).
 212. **18.59–63 can all hold.** If he resolves out of egoism not to fight, he fights later all the same, helplessly; if he is in yoga, he fights without sin. So what is left to him is with what mind. How the Lord's turning (18.61) and the
      choice (18.63) go together is not said.
-213. **"I will free you from all sins" (18.66) is read as: from some time on he sins no more.** It grants that he has sins, and does not say that this battle is one. For anyone, refuge brings at least a time without sin (`refuge_ends_sin`).
+213. **"I will free you from all sins" (18.66) was read as: from some time on he sins no more.** Replaced by decision 223. It grants that he has sins, and does not say that this battle is one. For anyone, refuge brings at least a time without sin (`refuge_ends_sin`).
 214. **The battle is still before him at 18.73** (`interp_bg_18_battle_still_before_him`). This is the only bridge of the chapter.
+
+### After the comparison with the seven translators
+
+See `TRANSLATIONS.md`. The project author decided that these be corrected, and that a reading be judged by how it fits the whole and not by an earlier acceptance. The project author
+is reviewing the wording one decision at a time: 215, 216 and the bridge of 218 are accepted, the rest **waits for their verdict**.
+
+215. **Four slips corrected.** 5.14, the Self creates no *actions* (*karmāṇi*), not "objects of desire". 2.44, those who delight in enjoyment *and* are carried away by the flowery speech. 2.65, the serene are *soon* steady.
+     6.15, the *peace* abides in Krishna (`HasPeaceInKrishna`), not the yogi. **Accepted by the project author.**
+216. **3.9 and 4.23 speak of sacrifice, not of God.** `ForSacrifice` is a word of its own, kept apart from `ForGod` (3.30, 9.27, 18.46). No verse says that whatever is done for sacrifice is done for Krishna, though 9.24 comes near. So "the unbound offer all to
+     Krishna" now holds only given that link (`Ch09.unbound_offers_all`). **Accepted by the project author.**
+217. **2.51 names the wise; it does not make them.** The premise is split: whoever has this wisdom and gives up results is one of "the wise" (`bg_2_51_wise`), and such people are freed from birth (`bg_2_51`). Together the two say exactly what the
+     old premise said, so no result changes. What changed is that giving up results is no longer *described* as what makes one wise.
+218. **Attachment to action is not the same as seeking a result (3.29, 14.7).** It has its own word, `ClingsToAct`. The new bridge `interp_bg_3_clinging_binds` says that whoever is attached to an act is bound by action. No verse says so in these words; 3.9, 3.29 with 3.31,
+     9.9 and 14.7 lean on it. The proofs that delusion, desire and sin exclude release now rest on it. "Unattached" (decision 14) now means attached to no act either, and 9.9 needs a premise that Krishna is not. Lost: that whoever thinks "I am the doer", or
+     is under rajas, is *pitiable* (2.49). Now: he is bound.
+     **The bridge is accepted by the project author.** It is a real assumption: `Model.clinging_bridge_is_independent` has a world where every other premise and bridge of chapters 2 to 18 holds and it fails. The narrower claim, that the *deluded* are bound, fails there too, for someone
+     deluded in a moment of sattva who desires nothing and does everything for sacrifice. Without the bridge, 5.12 with 6.1 still bind whoever desires or sins while doing an obligatory duty (`Ch06.desire_binds_in_duty`, `sin_binds_in_duty`). Whether *everyone* who desires is bound without it is not settled.
+219. **Sins one still carries have a word, `BearsSin`; so does merit, `BearsVirtue`.** `FreeOfSin` means: carries none and incurs none. It is used in 2.50, 3.13, 4.36, 5.25, 6.27–28, 6.45, 7.28, 10.3 and 18.66. That Knowledge and the knowing of 10.3 take
+     away past sins are premises, since the verses say so. How merit and sin are carried is not said. No model yet shows someone who carries a sin without incurring one at that moment.
+220. **4.38 speaks of one *perfected* in yoga.** Read as: whoever practices karma-yoga from then on without a break finds Knowledge in time.
+221. **"Can", "some", "many", "seek" and "is for" are no longer guarantees.** 4.10, 13.25 (three ways) and 11.54 ("can be seen"): it has happened to someone. 6.36 and 6.45: for one who keeps striving. 12.9 is advice; 8.8 says what practice leads to
+     (`Ch12.bg_12_9`). 16.5: a nature is `MeantFor` its outcome. That devotees (7.23) and those who take refuge (9.32) are freed is untouched. Lost: `no_one_but_you_is_not_forever`, and release for whoever once strove.
+222. **"Alone" at 7.14, and 8.12 with 8.13.** *Mām eva*: refuge without resorting to other deities. 8.12–13 are one sentence, so its disciplines are conditions (`DepartsInYoga`).
+223. **18.66: Krishna frees him from all sins.** Refuge in him *alone*; then or later Arjuna is `FreedByKrishna` and `FreeOfSin`, past sins included. That he never sins again is no longer claimed, since the verse does not say it. "All *dharmas*" stays open (decision 197).
+224. **6.3: calm (*śama*) is the means for one who has ascended.** "Alone" is dropped, and with it the proof that the two stages exclude each other (`bg_6_3_stages`).
 
 ## Where the schools differ
 

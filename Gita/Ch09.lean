@@ -172,6 +172,10 @@ class Textual : Prop where
   bg_9_7_return : ∀ b t, Night t → InPrakriti (.body b) t
   /-- 9.7: at the beginning of a cycle, "I project them forth again". -/
   bg_9_7_project : ∀ t, Night t → ∃ t', t ≼ t' ∧ ¬ Night t' ∧ Performs krishna projection t'
+  /-- 9.9: Krishna sits as if unconcerned, *unattached to those actions* (*asaktaṁ teṣu karmasu*). "Those" are the acts of
+  9.7–8; read of every act. Added when 3.29 received its own word for attachment to action; before that the verse was
+  proved from 3.22. -/
+  bg_9_9 : ∀ a t, ¬ ClingsToAct krishna a t
   -- Those who disregard him, and those who adore
   /-- 9.11–12: the foolish who disregard Me are possessed of a fiendish, demonic nature. This is the
   description of 7.15, "foolish", of "demonic ways", so `EvilDoer` is reused. Their vain hopes, actions
@@ -320,18 +324,18 @@ theorem bg_9_8 [Ch08.Textual] [Textual] (t : Time) :
   let ⟨u, l', h⟩ := bg_9_7_project _ n
   ⟨u, Sorts.le_trans l l', h⟩
 
-/-- 9.9: "those actions do not bind Me, for I remain unconcerned and unattached". Nothing new is needed.
-That he is unattached to objects too is proved: by 2.62–63 attachment would end in delusion, and by
-3.29 the deluded seek some result, which 3.22 denies of him. Uses `bg_2_62_desire`, `bg_2_62_anger`,
+/-- 9.9: "those actions do not bind Me, for I remain unconcerned and unattached". That he is unattached to
+his acts is a premise. That he is unattached to objects too is proved: by 2.62–63 attachment would end in delusion, and by
+3.29 the deluded are attached to some act. Uses `bg_2_62_desire`, `bg_2_62_anger`,
 `bg_2_63_delusion`, `bg_3_22_nothing_sought`, `bg_3_29` and `bg_4_14_untainted`. -/
-theorem bg_9_9 [Ch02.Textual] [Ch03.Textual] [Ch04.Textual] (t : Time) :
+theorem bg_9_9 [Ch02.Textual] [Ch03.Textual] [Ch04.Textual] [Textual] (t : Time) :
     ¬ BoundByAction krishna t ∧ Unattached krishna t :=
   ⟨bg_4_14_untainted t, fun o h =>
     let ⟨t₁, _, d⟩ := bg_2_62_desire _ o t h
     let ⟨t₂, _, a⟩ := bg_2_62_anger _ o t₁ d
     let ⟨t₃, _, x⟩ := bg_2_63_delusion _ t₂ a
     let ⟨a, s⟩ := bg_3_29 _ t₃ x
-    bg_3_22_nothing_sought a t₃ s, (bg_3_22_nothing_sought · t)⟩
+    Textual.bg_9_9 a t₃ s, (bg_3_22_nothing_sought · t), (Textual.bg_9_9 · t)⟩
 
 /-- 9.10 against 9.7–8: is it Krishna who projects the world, or the Prakrti that produces it? Both. The
 act goes on through him, the gunas do the work, and he is not its real agent, as chapters 3 and 4
@@ -351,14 +355,15 @@ theorem bg_9_11 [Ch03.Textual] [Ch07.Textual] [Textual] (p : Person) (t : Time)
     (d : DisregardsKrishna p t) : Deluded p t ∧ ¬ KnowsKrishna p t ∧ ¬ TakesRefuge p t :=
   Ch07.bg_7_15 p t (bg_9_12 p t d)
 
-/-- 9.13–14: the noble ones adore Krishna alone and strive. So they attain him (7.23) and they come to
+/-- 9.13–14: the noble ones adore Krishna alone and strive. So they attain him (7.23), and those who stay so come to
 the highest Goal (6.45). Uses `bg_7_23_devotees` and `bg_6_45`. -/
 theorem bg_9_13 [Ch06.Textual] [Ch07.Textual] [Textual] (p : Person) (t : Time) (n : Noble p t) :
     ¬ ResortsToOthers p t ∧ (∃ t', t ≼ t' ∧ AttainsKrishna p t') ∧
-      ∃ t', t ≼ t' ∧ AtHighestGoal p t' :=
+      ((∀ u, t ≼ u → Noble p u) → ∃ t', t ≼ t' ∧ AtHighestGoal p t') :=
   have d := (Textual.bg_9_13 p t n).1
-  let ⟨t', l, _, g⟩ := Ch06.Textual.bg_6_45 p t (bg_9_14 p t n)
-  ⟨d.no_other, bg_7_23_devotees p t d.devoted, t', l, g⟩
+  ⟨d.no_other, bg_7_23_devotees p t d.devoted, fun m =>
+    let ⟨t', l, _, g⟩ := Ch06.Textual.bg_6_45 p t fun u lu => bg_9_14 p u (m u lu)
+    ⟨t', l, g⟩⟩
 
 /-- 9.15: whether one worships him as one, as distinct or as manifold, one attains him and is released.
 So the verse does not decide between the schools. Uses `Ch07.devotee_is_released`.
@@ -372,9 +377,10 @@ theorem bg_9_15 [Ch04.Interp] [Ch07.Textual] [Textual] (p : Person) (w : Way) (t
 /-- 9.21 with 2.42–43: that the seekers of heaven return follows already from the earlier chapters,
 because they desire something. New in 9.20–21 is only that heaven comes first. Uses
 `bg_2_43_desire`, `Ch08.desire_excludes_release` and `Ch08.no_return_is_release`.
-Bridge: `interp_action_bondage_is_rebirth`. -/
-theorem seekers_of_heaven_return [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch05.Textual]
-    [Ch06.Textual] [Ch08.Textual] (p : Person) (t : Time) (e : AtLifesEnd p t) (r : Ritualist p t) :
+Bridges: `interp_bg_3_clinging_binds`,
+`interp_action_bondage_is_rebirth`. -/
+theorem seekers_of_heaven_return [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch03.Interp]
+    [Ch08.Textual] (p : Person) (t : Time) (e : AtLifesEnd p t) (r : Ritualist p t) :
     Returns p t :=
   Classical.byContradiction fun n => desire_excludes_release p t (.inr (bg_2_43_desire p t r))
     ((no_return_is_release p t (.inl e)).2 n)
@@ -403,8 +409,9 @@ theorem worship_by_the_wrong_method_is_not_devotion [Ch04.Interp] [Ch07.Textual]
 /-- 9.24: "they do not know Me truly. Therefore, they fall." Nothing new is needed: by 7.20 it is some
 desire that moves them, so they do not know him, and at life's end they return. Uses `bg_7_20`,
 `Ch07.bg_7_20`, `Ch08.desire_excludes_release` and `Ch08.no_return_is_release`.
-Bridge: `interp_action_bondage_is_rebirth`. -/
-theorem bg_9_24 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Ch06.Textual]
+Bridges: `interp_bg_3_clinging_binds`,
+`interp_action_bondage_is_rebirth`. -/
+theorem bg_9_24 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch03.Interp]
     [Ch07.Textual] [Ch08.Textual] (p : Person) (t : Time) (r : ResortsToOthers p t) :
     ¬ KnowsKrishna p t ∧ (AtLifesEnd p t → Returns p t) :=
   ⟨(Ch07.bg_7_20 p t r).2.2, fun e => Classical.byContradiction fun n =>
@@ -437,11 +444,13 @@ theorem bg_9_28 [Ch04.Interp] [Textual] (t : Time) (o : OffersAll arjuna t) :
   let ⟨t', l, n, u, lu, a⟩ := Textual.bg_9_28 t o
   ⟨t', l, n, u, lu, a, Ch04.Interp.interp_bg_4_attaining_releases _ u a⟩
 
-/-- 9.27 with 3.9: why everything must be offered. An act that is not done for God binds. So at any time
-when Arjuna is unbound, he is offering all. Uses `bg_3_9`. -/
-theorem unbound_offers_all [Ch03.Textual] (p : Person) (t : Time) (n : ¬ BoundByAction p t) :
-    OffersAll p t :=
-  fun a h => Classical.byContradiction fun g => n (bg_3_9 p a t h g)
+/-- 9.27 with 3.9: why everything might have to be offered. An act that is not done for sacrifice binds. *If* whatever is
+done for sacrifice is done for Krishna, whom 9.24 calls the enjoyer of all sacrifices, then at any time when one is unbound,
+one is offering him all. The link is not a premise, because no verse states it of every act done for sacrifice.
+Uses `Ch03.freedom_is_through_action`. -/
+theorem unbound_offers_all [Ch03.Textual] (link : ∀ p a t, ForSacrifice p a t → ForGod p a t)
+    (p : Person) (t : Time) (n : ¬ BoundByAction p t) : OffersAll p t :=
+  fun a h => link p a t ((freedom_is_through_action p t n).2 a h)
 
 /-! ## Block 7: impartial, and open to all (9.29–9.34) -/
 

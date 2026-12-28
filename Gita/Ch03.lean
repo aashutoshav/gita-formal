@@ -45,8 +45,10 @@ class ActionVocab [World] where
   **Accepted by the project author:** the sage has nothing left to do for his own sake, and
   still ought to act for the world. -/
   NeedsToDo : Person → Act → Time → Prop
-  /-- Done for God (3.9, 3.30). The Sanskrit of 3.9 has *yajña*, "sacrifice"; "God" is the
-  translator's reading. -/
+  /-- Done for sacrifice (*yajña*, 3.9, 4.23). Kept apart from `ForGod`: that acting for sacrifice is acting for
+  Krishna is said nowhere in these verses. -/
+  ForSacrifice : Person → Act → Time → Prop
+  /-- Dedicated to Krishna, or to Brahman (3.30, 5.10, 9.27). -/
   ForGod : Person → Act → Time → Prop
   /-- The guna does the action through the person (3.5, 3.27). -/
   Impels : Guna → Person → Act → Time → Prop
@@ -68,6 +70,9 @@ class ActionVocab [World] where
   Superior : Person → Prop
   /-- Finds fault with the teaching and does not follow it (3.32). -/
   FaultFinder : Person → Time → Prop
+  /-- Is attached to the act itself (*saṅga*: 3.28–29, 14.7, 18.9–10, 18.23). Distinct from seeking its result
+  (`SeeksResult`); 18.9 names the two side by side. -/
+  ClingsToAct : Person → Act → Time → Prop
   /-- Knowledge is veiled (3.39–40). -/
   KnowledgeCovered : Person → Time → Prop
   /-- Understands the Self as superior to the intellect (3.43). -/
@@ -79,17 +84,19 @@ class ActionVocab [World] where
   /-- `HigherThan x y`: `x` is immediately ranked above `y` (3.42). -/
   HigherThan : Faculty → Faculty → Prop
 
-export ActionVocab (Obligatory NeedsToDo ForGod Impels ThinksDoer KnowsGunas OrgansRestrained
-  Hypocrite Excels EatsRemnants CooksForSelf FollowsWheel LivesInVain Superior FaultFinder
+export ActionVocab (Obligatory NeedsToDo ForSacrifice ForGod Impels ThinksDoer KnowsGunas OrgansRestrained
+  Hypocrite Excels EatsRemnants CooksForSelf FollowsWheel LivesInVain Superior FaultFinder ClingsToAct
   KnowledgeCovered KnowsSelfBeyondIntellect alms ArisesFrom HigherThan)
 
 variable [World] [GunaVocab] [ActionVocab]
 
-/-- *asakta*, "unattached" (3.7, 3.19, 3.25): attached neither to objects nor to the results of
-one's work. Both parts are chapter 2 notions (2.57, 2.47). -/
+/-- *asakta*, "unattached" (3.7, 3.19, 3.25): attached neither to objects, nor to the results of
+one's work, nor to the work itself. The first two are chapter 2 notions (2.57, 2.47). The third is said by 3.25, which sets
+the *asakta* against those "attached to work" (*saktāḥ karmaṇi*), and by 3.28–29 and 6.4. -/
 structure Unattached (p : Person) (t : Time) : Prop where
   objects : ∀ o, ¬ AttachedTo p o t
   results : ∀ a, ¬ SeeksResult p a t
+  acts : ∀ a, ¬ ClingsToAct p a t
 
 /-- 3.30: dedicate all actions to Me, mind intent on the Self, free from the fever of the soul,
 from expectations and from egoism. "And engage in battle" is not part of the definition; it
@@ -119,10 +126,17 @@ class Textual : Prop where
   /-- 3.8, 3.19: "You should perform your obligatory duties." Addressed to Arjuna. -/
   bg_3_8 : ∀ a t, Obligatory arjuna a → Occasion arjuna a t → Ought arjuna a t
   -- Sacrifice and the wheel
-  /-- 3.9: one is bound by actions other than those done for God. -/
-  bg_3_9 : ∀ p a t, Performs p a t → ¬ ForGod p a t → BoundByAction p t
-  /-- 3.13: those who partake of the remnants of sacrifice are freed from sins. -/
-  bg_3_13_remnants : ∀ p t, EatsRemnants p t → ¬ IncursSin p t
+  /-- 3.9: one is bound by actions other than those done for sacrifice (*yajña*). The English of the data has "for
+  God", and an earlier version followed it. Corrected at the project author's
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
+  bg_3_9 : ∀ p a t, Performs p a t → ¬ ForSacrifice p a t → BoundByAction p t
+  /-- 3.13: those who partake of the remnants of sacrifice are freed from *all* sins (*sarva-kilbiṣaiḥ*).
+
+  An earlier version said only that they incur none. Corrected at the project author's
+  decision, after the comparison with the seven translators. -/
+  bg_3_13_remnants : ∀ p t, EatsRemnants p t → FreeOfSin p t
   /-- 3.13: those who cook for themselves incur sin. -/
   bg_3_13_selfish : ∀ p t, CooksForSelf p t → IncursSin p t
   /-- 3.14: creatures arise from food. -/
@@ -169,9 +183,11 @@ class Textual : Prop where
   bg_3_27 : ∀ p t, ThinksDoer p t → Deluded p t
   /-- 3.28: the knower of the gunas and actions does not become attached. -/
   bg_3_28 : ∀ p t, KnowsGunas p t → Unattached p t
-  /-- 3.29: the deluded become attached to the activities of the gunas. "Attached to work" is
-  read as seeking its result, as in 3.25. -/
-  bg_3_29 : ∀ p t, Deluded p t → ∃ a, SeeksResult p a t
+  /-- 3.29: the deluded become attached to the *activities* of the gunas (*sajjante guṇa-karmasu*).
+
+  An earlier version said that they seek results, which is a different attachment. Corrected at the project author's
+  decision, after the comparison with the seven translators. -/
+  bg_3_29 : ∀ p t, Deluded p t → ∃ a, ClingsToAct p a t
   /-- 3.31: those who *constantly* (*nityam*) follow this teaching are freed from their actions. "Constantly" is read as: from
   that time on.
 
@@ -229,6 +245,18 @@ class Interp : Prop where
   **Accepted by the project author.** -/
   -- forward-ref: possibly discharged in Ch 14 (14.10, sattva increases by subduing rajas)
   interp_bg_3_sattva_excludes_rajas : ∀ p t, GunaVocab.Predominates p .sattva t → ¬ GunaVocab.Predominates p .rajas t
+  /-- Whoever is attached to an act is bound by action. No verse says it in these words, but four lean on it: 3.9 names
+  the bondage of action and at once adds "act *free from attachment*"; 3.29 and 3.31 set those attached to activity
+  against those freed from actions; in 9.9 actions do not bind Krishna, who is "unattached to those actions"; and by
+  14.7 rajas binds "*through* attachment to action". Needed since 3.29 speaks of this attachment, and not of seeking
+  results, to conclude that the deluded, and with them whoever desires or sins, are bound.
+
+  It is a real assumption: `Model.clinging_bridge_is_independent` proves that it does not follow from the other premises, not
+  even for the deluded alone. Without it, `Ch06.sin_binds_in_duty` still shows that whoever desires or sins while doing an
+  obligatory duty is bound.
+
+  **Accepted by the project author.** -/
+  interp_bg_3_clinging_binds : ∀ p a t, ClingsToAct p a t → BoundByAction p t
 
 open Ch02.Textual Ch02.Interp Textual Interp
 
@@ -240,15 +268,15 @@ theorem nobody_is_actionless [Textual] : ¬ ∃ p t, ∀ a, ¬ Performs p a t :=
   fun ⟨p, t, h⟩ => let ⟨a, ha⟩ := bg_3_5 p t; h a ha
 
 /-- 3.5 with 3.9: since everyone acts, whoever is free from the bondage of action is free
-*through* actions done for God. Inaction is not a route. -/
+*through* actions done for sacrifice. Inaction is not a route. -/
 theorem freedom_is_through_action [Textual] (p : Person) (t : Time) (f : ¬ BoundByAction p t) :
-    (∃ a, Performs p a t) ∧ ∀ a, Performs p a t → ForGod p a t :=
+    (∃ a, Performs p a t) ∧ ∀ a, Performs p a t → ForSacrifice p a t :=
   ⟨bg_3_5 p t, fun a h => Classical.byContradiction fun n => f (bg_3_9 p a t h n)⟩
 
-/-- 3.9 with 2.39: everything a karma-yogi does is done for God. The premises never say this
+/-- 3.9 with 2.39: everything a karma-yogi does is done for sacrifice. The premises never say this
 directly. Uses `Ch02.bg_2_39`. Bridge: `interp_action_bondage_is_rebirth`. -/
 theorem karma_yogi_dedicates [Ch02.Textual] [Ch02.Interp] [Textual] (p : Person) (t : Time)
-    (k : KarmaYoga p t) (a : Act) (h : Performs p a t) : ForGod p a t :=
+    (k : KarmaYoga p t) (a : Act) (h : Performs p a t) : ForSacrifice p a t :=
   (freedom_is_through_action p t (bg_2_39 p t k)).2 a h
 
 /-- 3.6 with 2.62–63 and 2.72: the hypocrite is headed for ruin and is not established in
@@ -259,7 +287,7 @@ theorem hypocrite_falls [Ch02.Textual] [Textual] (p : Person) (o : Obj) (t : Tim
   have ⟨h, dl⟩ := bg_3_6 p o t r d
   ⟨h, fun b => bg_2_72_undeluded p t b t (Sorts.le_refl t) dl, bg_2_63 p o t d⟩
 
-omit [GunaVocab] [ActionVocab] in
+omit [GunaVocab] in
 /-- 3.7 with 2.57: the karma-yogi without attachment *is* the person of steady wisdom. This
 joins 2.47–51 to 2.55–72 with no bridge. -/
 theorem karma_yogi_is_steady [Ch02.Textual] (p : Person) (t : Time) (k : KarmaYoga p t)
@@ -291,25 +319,27 @@ theorem bg_3_15 [Textual] :
 wheel unless content in the Self. Uses `bg_2_50`. -/
 theorem yoga_keeps_the_wheel [Ch02.Textual] [Textual] (p : Person) (t : Time) (y : Yoga p t) :
     ¬ CooksForSelf p t ∧ (¬ ContentInSelf p t → FollowsWheel p t) :=
-  have s := (bg_2_50 p t y).2
+  have s := (bg_2_50 p t y).2.incurs_none
   ⟨fun c => s (bg_3_13_selfish p t c),
    fun n => Classical.byContradiction fun w => s (bg_3_16 p t w n).2.1⟩
 
-/-- 3.16 with 2.44: one who neither follows the wheel nor is content in the Self lacks
-one-pointed conviction. Uses `bg_2_44`. -/
+/-- 3.16 with 2.44: one who neither follows the wheel nor is content in the Self delights in enjoyment, and if also
+carried away by the speech of 2.42–43, lacks one-pointed conviction. Uses `bg_2_44`. -/
 theorem off_the_wheel_not_one_pointed [Ch02.Textual] [Textual] (p : Person) (t : Time)
-    (w : ¬ FollowsWheel p t) (n : ¬ ContentInSelf p t) : ¬ OnePointed p t :=
-  bg_2_44 p t (bg_3_16 p t w n).2.2
+    (w : ¬ FollowsWheel p t) (n : ¬ ContentInSelf p t) (c : CarriedAway p t) : ¬ OnePointed p t :=
+  bg_2_44 p t (bg_3_16 p t w n).2.2 c
 
 /-! ## Block 3: acting with nothing left to gain (3.17–3.26) -/
 
-/-- 3.18 with 2.51: the person of steady wisdom is enlightened and released. Chapter 2 alone
+/-- 3.18 with 2.51: the person of steady wisdom is wise and released. Chapter 2 alone
 does not yield this; 3.18 supplies that they seek no result.
-Uses `Ch02.steady_has_yoga` and `bg_2_51`.
+Uses `Ch02.steady_has_yoga`, `bg_2_51` and `bg_2_51_wise`.
 Bridges: `interp_2_55_marks`, `interp_disciplined_is_yoga`. -/
 theorem steady_is_released [Ch02.Textual] [Ch02.Interp] [Textual] (p : Person) (t : Time)
     (s : Steady p t) : Enlightened p t ∧ Released p t :=
-  bg_2_51 p t (steady_has_yoga p t s).1 (bg_3_18 p t (interp_2_55_marks p t s).2)
+  have y := (steady_has_yoga p t s).1
+  have n := bg_3_18 p t (interp_2_55_marks p t s).2
+  ⟨bg_2_51_wise p t y n, bg_2_51 p t y n⟩
 
 /-- 3.17 with 3.25: the steady have no duty left for their own sake, and still ought to do
 their obligatory work. This is the chapter's answer to Arjuna's question in 3.1.
@@ -319,7 +349,7 @@ theorem steady_still_acts [Ch02.Textual] [Ch02.Interp] [Textual] (p : Person) (a
     ¬ NeedsToDo p a t ∧ Ought p a t :=
   ⟨bg_3_17 p t (interp_2_55_marks p t s).2 a, bg_3_25 p a t (steady_is_released p t s).1 ob oc⟩
 
-omit [GunaVocab] [ActionVocab] in
+omit [GunaVocab] in
 /-- Why `NeedsToDo` is not `Ought`. Suppose 3.17's "no duty" meant that there is nothing one
 ought to do. Then Arjuna could never do as told on an occasion of battle: with yoga and
 without attachment he would be steady, hence content in the Self, hence not obliged to fight,
@@ -354,18 +384,18 @@ theorem brahman_ends_doership [Ch02.Textual] [Textual] (p : Person) (t : Time)
     (b : InBrahman p t) (t' : Time) (l : t ≼ t') : ¬ ThinksDoer p t' :=
   fun d => bg_2_72_undeluded p t b t' l (bg_3_27 p t' d)
 
-/-- 3.27, 3.29 with 2.49: whoever thinks "I am the doer" thirsts for some result and is
-pitiable. Uses `bg_2_49`. -/
-theorem doership_is_pitiable [Ch02.Textual] [Textual] (p : Person) (t : Time)
-    (d : ThinksDoer p t) : (∃ a, SeeksResult p a t) ∧ Pitiable p t :=
+/-- 3.27, 3.29: whoever thinks "I am the doer" is attached to some act, and so is bound by action.
+Bridge: `interp_bg_3_clinging_binds`. -/
+theorem doership_binds [Textual] [Interp] (p : Person) (t : Time) (d : ThinksDoer p t) :
+    (∃ a, ClingsToAct p a t) ∧ BoundByAction p t :=
   have ⟨a, h⟩ := bg_3_29 p t (bg_3_27 p t d)
-  ⟨⟨a, h⟩, bg_2_49 p a t h⟩
+  ⟨⟨a, h⟩, interp_bg_3_clinging_binds p a t h⟩
 
 /-- 3.28–29 with 3.27: the knower of the gunas is not deluded and does not think "I am the
 doer". -/
 theorem bg_3_28_not_doer [Textual] (p : Person) (t : Time) (k : KnowsGunas p t) :
     ¬ Deluded p t ∧ ¬ ThinksDoer p t :=
-  have nd : ¬ Deluded p t := fun d => let ⟨a, h⟩ := bg_3_29 p t d; (bg_3_28 p t k).results a h
+  have nd : ¬ Deluded p t := fun d => let ⟨a, h⟩ := bg_3_29 p t d; (bg_3_28 p t k).acts a h
   ⟨nd, fun d => nd (bg_3_27 p t d)⟩
 
 omit [GunaVocab] in

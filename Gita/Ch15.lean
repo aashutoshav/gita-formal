@@ -285,11 +285,11 @@ theorem bg_15_6 [Ch02.Textual] [Ch08.Textual] (p : Person) (t : Time) (g : AtHig
   have n := bg_8_21 p t g
   ⟨n, fun e => (no_return_is_release p t e).2 n⟩
 
-/-- 15.6: with the link, all paths have one end. Whoever has the marks of 15.5, seeks the state of 15.4, takes refuge (9.32) or strives (6.45) attains Krishna, and
+/-- 15.6: with the link, all paths have one end. Whoever has the marks of 15.5, seeks the state of 15.4, takes refuge (9.32) or keeps striving (6.45) attains Krishna, and
 whoever is devoted (7.23) or has Knowledge (7.19) reaches the highest Goal; then or later. Compare `Ch08.highest_goal_if_krishnas_abode`. Uses `bg_6_45`,
 `bg_7_19`, `bg_7_23_devotees` and `Ch09.Textual.bg_9_32`. Bridge: `interp_bg_15_goal_is_attaining_krishna`. -/
 theorem all_paths_have_one_end [Ch06.Textual] [Ch07.Textual] [Ch09.Textual] [Textual] [Interp] (p : Person) (t : Time) :
-    (MarksOfUndeluded p t ∨ SeeksState p t ∨ TakesRefuge p t ∨ Strives p t → ∃ t', t ≼ t' ∧ AttainsKrishna p t') ∧
+    (MarksOfUndeluded p t ∨ SeeksState p t ∨ TakesRefuge p t ∨ (∀ u, t ≼ u → Strives p u) → ∃ t', t ≼ t' ∧ AttainsKrishna p t') ∧
       (DevotionVocab.Devoted p t ∨ HasKnowledge p t → ∃ t', t ≼ t' ∧ AtHighestGoal p t') := by
   constructor
   · intro h
@@ -366,8 +366,9 @@ theorem departing_is_not_moving_away [Ch02.Textual]
   misreading p b t t' l w n (bg_2_24_omnipresent _ _)
 
 /-- 15.9 against 6.4 and 2.64: experiencing objects is not desiring them. The data has "enjoys". If it were desire, nobody released could experience anything.
-Uses `Ch08.desire_excludes_release`. Bridge: `interp_action_bondage_is_rebirth`. -/
-theorem experiencing_is_not_desiring [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Ch06.Textual]
+Uses `Ch08.desire_excludes_release`. Bridges: `interp_bg_3_clinging_binds`,
+`interp_action_bondage_is_rebirth`. -/
+theorem experiencing_is_not_desiring [Ch02.Interp] [Ch03.Textual] [Ch03.Interp]
     (misreading : ∀ p o t, ExperiencesObject p o t → Desires p o t) :
     ¬ ∃ p o t, Released p t ∧ ExperiencesObject p o t :=
   fun ⟨p, o, t, r, x⟩ => desire_excludes_release p t (.inr ⟨o, misreading p o t x⟩) r
@@ -394,13 +395,13 @@ theorem striving_is_not_enough [Textual] (misreading : ∀ p t, Strives p t → 
     ¬ ∃ p t, Strives p t ∧ Unprepared p t :=
   fun ⟨p, t, s, u⟩ => bg_15_11_unprepared p t u (misreading p t s)
 
-/-- 15.11 with 6.45: and yet their striving is not in vain. They do not see it now, are not yet yogis, and will reach the highest Goal. Uses
-`bg_6_45`. -/
-theorem the_unprepared_striver_arrives [Ch06.Textual] [Textual] (p : Person) (t : Time) (s : Strives p t) (u : Unprepared p t) :
+/-- 15.11 with 6.45: and yet their striving is not in vain. They do not see it now, are not yet yogis, and, if they keep striving, will reach the highest Goal.
+Uses `bg_6_45`. -/
+theorem the_unprepared_striver_arrives [Ch06.Textual] [Textual] (p : Person) (t : Time) (s : ∀ t', t ≼ t' → Strives p t') (u : Unprepared p t) :
     ¬ SeesSoul p t ∧ ¬ Disciplined p t ∧ ∃ t', t ≼ t' ∧ AtHighestGoal p t' :=
   have n := bg_15_11_unprepared p t u
   let ⟨t', l, _, g⟩ := bg_6_45 p t s
-  ⟨n, fun d => n (bg_15_11_yogis p t s d), t', l, g⟩
+  ⟨n, fun d => n (bg_15_11_yogis p t (s t (Sorts.le_refl t)) d), t', l, g⟩
 
 /-! ## Block 3: Krishna in the world (15.12–15.15) -/
 

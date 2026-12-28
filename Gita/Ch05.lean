@@ -39,7 +39,7 @@ inductive Path | renunciation | karmaYoga
   deriving DecidableEq, Repr
 
 /-- What the Self does not create for anyone (5.14). -/
-inductive Bond | agency | objectsOfDesire | results
+inductive Bond | agency | actions | results
   deriving DecidableEq, Repr
 
 class RenunciationVocab [World] where
@@ -132,7 +132,7 @@ class Textual : Prop where
   bg_5_6 : ∀ p t, Meditative p t → KarmaYoga p t → ∃ t', t ≼ t' ∧ InBrahman p t'
   -- Acting without being a doer
   /-- 5.10: one who acts dedicating actions to Brahman, without attachment, is not polluted by
-  sin. "Dedicated to Brahman" reuses `ForGod` (3.9, 3.30). -/
+  sin. "Dedicated to Brahman" reuses `ForGod` (3.30). -/
   bg_5_10 : ∀ p t, (∀ a, Performs p a t → ForGod p a t) → Unattached p t → ¬ IncursSin p t
   /-- 5.11: giving up attachment, the yogis work for their own purification. "The yogis" are
   those in karma-yoga. -/
@@ -151,8 +151,12 @@ class Textual : Prop where
   `bg_5_13`.) -/
   bg_5_13_not_causing : ∀ p t, SensesControlled p t → RenouncesMentally p t →
     ∀ q a, ¬ CausesToAct p q a t
-  /-- 5.14: the Self creates neither agency nor objects of desire for anyone, nor the link with
-  the results of actions. -/
+  /-- 5.14: the Self creates neither agency nor *actions* (*karmāṇi*) for anyone, nor the link with
+  the results of actions. The English of the data has "objects of desire", which the Sanskrit does not, and an earlier
+  version followed it. Corrected at the project author's
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
   bg_5_14 : ∀ s b p, ¬ CreatesFor s b p
   -- Ignorance and knowledge
   /-- 5.15: the Omnipresent accepts no one's sin. "The Omnipresent" is read as whatever Self is
@@ -205,8 +209,8 @@ class Textual : Prop where
   bg_5_24_absorbed : ∀ p t, ContentInSelf p t → PleasureWithin p t → LightWithin p t →
     ∃ t', t ≼ t' ∧ OneWithBrahman p t'
   /-- 5.25: seers free of sin and doubt, with senses under control, doing good to all, attain
-  absorption. "Attenuated" sins are read as sins no longer incurred. -/
-  bg_5_25 : ∀ p t, ¬ IncursSin p t → ¬ Doubting p t → SensesControlled p t → DoesGoodToAll p t →
+  absorption. "Attenuated" sins (*kṣīṇa*) are read as sins neither carried nor incurred any more. -/
+  bg_5_25 : ∀ p t, FreeOfSin p t → ¬ Doubting p t → SensesControlled p t → DoesGoodToAll p t →
     ∃ t', t ≼ t' ∧ OneWithBrahman p t'
   /-- 5.26: for those controlled, free from desire and anger, who have known the Self, there is
   absorption into Brahman "either way". Read as: already now, without the condition of life's end
@@ -357,12 +361,13 @@ theorem bg_5_8 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch04.Textual] (p : P
   have s := bg_2_57 p t (bg_3_28 p t k).objects (interp_disciplined_is_yoga p t d _)
   ⟨(bg_3_28_not_doer p t k).2, steady_inaction_in_action p t s⟩
 
-/-- 5.10 with 3.30–31: one who follows the teaching of 3.30 from now on, and is attached to no object, is
+/-- 5.10 with 3.30–31: one who follows the teaching of 3.30 from now on, and is attached to no object and no act, is
 neither bound nor touched by sin. Uses `bg_3_31`. -/
 theorem bg_5_10_teaching [Ch03.Textual] [Textual] (p : Person) (t : Time)
-    (h : ∀ t', t ≼ t' → Teaching p t') (n : ∀ o, ¬ AttachedTo p o t) : ¬ IncursSin p t ∧ ¬ BoundByAction p t :=
+    (h : ∀ t', t ≼ t' → Teaching p t') (n : ∀ o, ¬ AttachedTo p o t) (c : ∀ a, ¬ ClingsToAct p a t) :
+    ¬ IncursSin p t ∧ ¬ BoundByAction p t :=
   have now := h t (Sorts.le_refl t)
-  ⟨bg_5_10 p t now.dedicated ⟨n, now.no_expectation⟩, bg_3_31 p t h⟩
+  ⟨bg_5_10 p t now.dedicated ⟨n, now.no_expectation, c⟩, bg_3_31 p t h⟩
 
 /-- Why working for purification is not seeking a result. If it were, 5.11's yogis would by 3.5
 always be seeking some result, which karma-yoga excludes, so there would be none. Uses
@@ -374,20 +379,26 @@ theorem purification_is_not_a_sought_result [Ch03.Textual] [Textual]
   obtain ⟨a, h⟩ := bg_3_5 p t
   exact k.no_result_seeking a (misreading p a t (bg_5_11 p a t k u h))
 
-/-- 5.12 with 3.37–40: whoever sins is bound, and so not released. The premises had not linked
-sin to bondage before: sin comes with desire, desire deludes, the deluded seek results, and 5.12
-does the rest. Uses `bg_2_50`, `bg_3_29`, `bg_3_37_sin` and `Ch03.anatomy_of_sin`.
-Bridges: `interp_disciplined_is_yoga`, `interp_action_bondage_is_rebirth`. -/
-theorem sin_binds [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Textual] (p : Person) (t : Time)
-    (s : IncursSin p t) : BoundByAction p t ∧ ¬ Released p t :=
-  have b := bg_5_12_bound p t
-    (fun d => (bg_2_50 p t (interp_disciplined_is_yoga p t d)).2 s)
-    (bg_3_37_sin p t s) (bg_3_29 p t (anatomy_of_sin p t s).2.2.1)
+/-- 3.29 with 3.31: the deluded are bound by action, and so not released, since they are attached to some act.
+Uses `bg_3_29`. Bridges: `interp_bg_3_clinging_binds`, `interp_action_bondage_is_rebirth`. -/
+theorem delusion_binds [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] (p : Person) (t : Time) (d : Deluded p t) :
+    BoundByAction p t ∧ ¬ Released p t :=
+  let ⟨a, c⟩ := bg_3_29 p t d
+  have b := Ch03.Interp.interp_bg_3_clinging_binds p a t c
   ⟨b, interp_action_bondage_is_rebirth p t b⟩
 
-/-- 5.12 with 2.33: renouncing *this* battle would bind Arjuna, not free him. This is where the
+/-- 3.29 with 3.37–40: whoever sins is bound, and so not released. The premises had not linked
+sin to bondage before: sin comes with desire, desire deludes, the deluded are attached to action, and that binds.
+Uses `bg_3_37_sin`, `bg_3_39`, `bg_3_40` and `delusion_binds`.
+Bridges: `interp_bg_3_clinging_binds`, `interp_action_bondage_is_rebirth`. -/
+theorem sin_binds [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] (p : Person) (t : Time)
+    (s : IncursSin p t) : BoundByAction p t ∧ ¬ Released p t :=
+  let ⟨o, d⟩ := bg_3_37_sin p t s
+  delusion_binds p t (bg_3_40 p t (bg_3_39 p o t d))
+
+/-- 3.29 with 2.33: renouncing *this* battle would bind Arjuna, not free him. This is where the
 chapter answers his question in 5.1. Uses `bg_2_33_sin`. Bridges: those of `sin_binds`. -/
-theorem refusal_binds [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Textual] (t : Time)
+theorem refusal_binds [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] (t : Time)
     (oc : Occasion arjuna battle t) (n : ¬ Performs arjuna battle t) :
     BoundByAction arjuna t ∧ ¬ Released arjuna t :=
   sin_binds _ t (bg_2_33_sin t oc n)
@@ -420,14 +431,14 @@ theorem bg_5_15 [Ch02.Textual] [Ch03.Textual] [Textual] :
    fun p t i => bg_3_40 p t (bg_5_15_covered p t i)⟩
 
 /-- Why "ignorant" is not "without Knowledge". If it were, everyone lacking Knowledge would be
-deluded, so would seek results (3.29). A karma-yogi seeks none, and so would have Knowledge from
-the start, leaving nothing to be reached "over time" as 4.38 says. Uses `bg_3_29`. -/
-theorem ignorance_is_not_lack_of_knowledge [Ch02.Textual] [Ch03.Textual] [Textual]
+deluded, and so bound (3.29). A karma-yogi is not (2.39), and so would have Knowledge from
+the start, leaving nothing to be reached "in time" as 4.38 says. Uses `Ch02.bg_2_39` and `delusion_binds`.
+Bridges: `interp_bg_3_clinging_binds`, `interp_action_bondage_is_rebirth`. -/
+theorem ignorance_is_not_lack_of_knowledge [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Textual]
     (misreading : ∀ p t, ¬ HasKnowledge p t → Ignorant p t) (p : Person) (t : Time)
     (k : KarmaYoga p t) : HasKnowledge p t :=
   Classical.byContradiction fun n =>
-    let ⟨a, h⟩ := bg_3_29 p t (bg_5_15.2 p t (misreading p t n))
-    k.no_result_seeking a h
+    bg_2_39 p t k (delusion_binds p t (bg_5_15.2 p t (misreading p t n))).1
 
 /-- 5.16: Knowledge destroys ignorance and reveals the Supreme, and then even the taste for
 objects is gone. That ignorance is destroyed is proved: it would bring delusion back, against
@@ -481,12 +492,12 @@ theorem bg_5_24 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Textual] (p : Perso
     Released p t ∧ ∃ t', t ≼ t' ∧ OneWithBrahman p t' :=
   ⟨(in_brahman_is_released p t (bg_5_24_become p t c d l)).2.1, bg_5_24_absorbed p t c d l⟩
 
-/-- 5.25: given control of the senses, freedom from sin need not be asked for separately. Uses
-`Ch03.bg_3_41`. Bridge: `interp_2_55_marks`. -/
-theorem bg_5_25 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Textual] (p : Person) (t : Time)
+/-- 5.25: given control of the senses, freedom from sin need not be asked for separately: by 2.61 the controlled are
+steady, and so have cast off sin. Uses `bg_2_61` and `Ch02.steady_has_yoga`. Bridge: `interp_disciplined_is_yoga`. -/
+theorem bg_5_25 [Ch02.Textual] [Ch02.Interp] [Textual] (p : Person) (t : Time)
     (c : SensesControlled p t) (d : ¬ Doubting p t) (g : DoesGoodToAll p t) :
     ∃ t', t ≼ t' ∧ OneWithBrahman p t' :=
-  Textual.bg_5_25 p t (bg_3_41 p t c).2 d c g
+  Textual.bg_5_25 p t (steady_has_yoga p t (bg_2_61 p t c)).2.2 d c g
 
 /-- 5.26, shortened: control of the senses and Knowledge are enough for absorption in Brahman,
 now and not only at life's end. Freedom from desire and anger follows from Knowledge. Uses

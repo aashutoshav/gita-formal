@@ -107,9 +107,13 @@ class Textual : Prop where
   /-- 4.9: "He attains Me." -/
   bg_4_9_attains : ∀ p t, KnowsDivineBirth p t → ∃ t', t ≼ t' ∧ AttainsKrishna p t'
   /-- 4.10: devoid of attachment, fear and anger, absorbed in Me and purified by the austerity
-  of knowledge, many attained My state. Read as a general rule. -/
-  bg_4_10 : ∀ p t, (∀ o, ¬ AttachedTo p o t) → ¬ Fearful p t → ¬ Angry p t →
-    DevotionVocab.Devoted p t → Purified p t → ∃ t', t ≼ t' ∧ AttainsKrishna p t'
+  of knowledge, *many* have attained My state. "Many" is reduced to: someone, other than Krishna, did. That it was
+  before the time of speaking is not encoded.
+
+  An earlier version made it a rule for everyone with these marks. Corrected at the project author's
+  decision, after the comparison with the seven translators. (7.23 does promise it to every devotee.) -/
+  bg_4_10 : ∃ p t, p ≠ krishna ∧ (∀ o, ¬ AttachedTo p o t) ∧ ¬ Fearful p t ∧ ¬ Angry p t ∧
+    DevotionVocab.Devoted p t ∧ Purified p t ∧ ∃ t', t ≼ t' ∧ AttainsKrishna p t'
   -- Action and the agent
   /-- 4.13: Krishna is the agent of the classification into four castes. -/
   bg_4_13_agent : ∃ t, Performs krishna classification t
@@ -130,10 +134,11 @@ class Textual : Prop where
   really do anything though engaged in action. "Ever-content" is read as content in the Self. -/
   bg_4_20 : ∀ p t, (∀ a, ¬ SeeksResult p a t) → ContentInSelf p t → ∀ a, ¬ ReallyDoes p a t
   /-- 4.23: for the liberated and unattached, mind fixed in knowledge, an action done for
-  sacrifice is wholly dissolved. "Sacrifice" is *yajña*, which the translator renders "God" in
-  3.9, so `ForGod` is reused. -/
+  sacrifice (*yajña*, the word of 3.9) is wholly dissolved.
+
+  **Accepted by the project author.** -/
   bg_4_23 : ∀ p a t, Released p t → (∀ o, ¬ AttachedTo p o t) → HasKnowledge p t →
-    Performs p a t → ForGod p a t → Burned p a t
+    Performs p a t → ForSacrifice p a t → Burned p a t
   -- Sacrifice
   /-- 4.24: one absorbed in the offering as Brahman reaches Brahman. -/
   bg_4_24 : ∀ p t, SeesOfferingAsBrahman p t → ∃ t', t ≼ t' ∧ InBrahman p t'
@@ -145,11 +150,19 @@ class Textual : Prop where
   /-- 4.35: and one will see all beings in the Self and in Me. What this implies about whether
   selves are one or many is left open. -/
   bg_4_35_sees : ∀ p t, HasKnowledge p t → ∃ t', t ≼ t' ∧ SeesAllInSelf p t'
+  /-- 4.36: by the raft of Knowledge one crosses over *all* wickedness (*sarvaṁ vṛjinam*). Read as: from then on none of
+  it is carried any more. (That none is incurred either is proved in `bg_4_36`.) Added when 2.50, 3.13 and 18.66
+  received a word for past sins. -/
+  bg_4_36 : ∀ p t, HasKnowledge p t → ∀ t', t ≼ t' → ¬ BearsSin p t'
   /-- 4.37: the fire of Knowledge reduces all actions to ashes. -/
   bg_4_37 : ∀ p t, HasKnowledge p t → ∀ a, Performs p a t → Burned p a t
-  /-- 4.38: one perfected over time through yoga realizes it. "Perfected through yoga" is read
-  as practicing the karma-yoga of 2.47–48. -/
-  bg_4_38 : ∀ p t, KarmaYoga p t → ∃ t', t ≼ t' ∧ HasKnowledge p t'
+  /-- 4.38: one *perfected* through yoga realizes it in time. Perfection takes time, so this is read as: one who
+  keeps to the karma-yoga of 2.47–48 from now on, like "constantly" in 3.31. Whether one is perfected, the logic does
+  not say separately.
+
+  An earlier version asked for a single moment of karma-yoga. Corrected at the project author's
+  decision, after the comparison with the seven translators. -/
+  bg_4_38 : ∀ p t, (∀ t', t ≼ t' → KarmaYoga p t') → ∃ t', t ≼ t' ∧ HasKnowledge p t'
   /-- 4.39: the faithful and diligent, with controlled organs, attain Knowledge. -/
   bg_4_39_knowledge : ∀ p t, Faithful p t → Diligent p t → SensesControlled p t →
     ∃ t', t ≼ t' ∧ HasKnowledge p t'
@@ -200,7 +213,7 @@ Uses `bg_2_51`, `bg_2_51_unborn` and `bg_3_22_nothing_sought`. -/
 theorem descent_is_not_rebirth [Ch02.Textual] [Ch03.Textual] [Textual]
     (misreading : ∀ b t, TakesForm b t ↔ Wears krishna b t) : ¬ ∃ t, Yoga krishna t := by
   rintro ⟨t, y⟩
-  have r := (bg_2_51 _ t y (bg_3_22_nothing_sought · t)).2
+  have r := bg_2_51 _ t y (bg_3_22_nothing_sought · t)
   obtain ⟨t', b, l, h, n⟩ := bg_4_8 t
   exact n ((misreading b t).2 (bg_2_51_unborn _ t r t' b l ((misreading b t').1 h)))
 
@@ -215,16 +228,14 @@ theorem bg_4_9 [Ch02.Textual] [Textual] (p : Person) (t : Time) (k : KnowsDivine
     (t' : Time) (b : Body) (l : t ≼ t') (w : Wears p b t') : Wears p b t :=
   bg_2_51_unborn p t (bg_4_9_no_rebirth p t k) t' b l w
 
-/-- 4.10 with 2.56: the devotees it describes, if also unperturbed and free from longing, have
-steady wisdom, and all of them come to be released. Uses `bg_2_56`.
+/-- 4.10 with 2.56: someone other than Krishna, devoted to him, came to be released; and if also unperturbed and free
+from longing, had steady wisdom before that. Uses `bg_2_56`.
 Bridge: `interp_bg_4_attaining_releases`. -/
-theorem bg_4_10_released [Ch02.Textual] [Textual] [Interp] (p : Person) (t : Time)
-    (a : ∀ o, ¬ AttachedTo p o t) (f : ¬ Fearful p t) (g : ¬ Angry p t)
-    (d : DevotionVocab.Devoted p t) (k : Purified p t) :
-    (¬ Perturbed p t → ¬ Longs p t → Steady p t) ∧ ∃ t', t ≼ t' ∧ Released p t' :=
-  ⟨fun u l => bg_2_56 p t u l a f g,
-   let ⟨t', l, h⟩ := bg_4_10 p t a f g d k
-   ⟨t', l, interp_bg_4_attaining_releases p t' h⟩⟩
+theorem bg_4_10_released [Ch02.Textual] [Textual] [Interp] :
+    ∃ p t, p ≠ krishna ∧ DevotionVocab.Devoted p t ∧ (¬ Perturbed p t → ¬ Longs p t → Steady p t) ∧
+      ∃ t', t ≼ t' ∧ Released p t' :=
+  let ⟨p, t, n, a, f, g, d, _, t', l, h⟩ := bg_4_10
+  ⟨p, t, n, d, fun u l => bg_2_56 p t u l a f g, t', l, interp_bg_4_attaining_releases p t' h⟩
 
 /-! ## Block 2: inaction in action (4.11–4.23) -/
 
@@ -238,7 +249,7 @@ theorem performing_is_not_doing [Textual] : ¬ ∀ p a t, Performs p a t ↔ Rea
 sacrifice (*yajña*). Uses `bg_3_22_nothing_sought` and `Ch03.freedom_is_through_action`. -/
 theorem bg_4_14 [Ch03.Textual] [Textual] (t : Time) :
     (∀ a, ¬ SeeksResult krishna a t) ∧ ¬ BoundByAction krishna t ∧
-      ∀ a, Performs krishna a t → ForGod krishna a t :=
+      ∀ a, Performs krishna a t → ForSacrifice krishna a t :=
   have n := bg_4_14_untainted t
   ⟨(bg_3_22_nothing_sought · t), n, (freedom_is_through_action _ t n).2⟩
 
@@ -257,7 +268,7 @@ Yoga of 2.48 and is beyond virtue and vice. Uses `bg_2_50`.
 Bridge: `interp_disciplined_is_yoga`. -/
 theorem bg_4_18_yoga [Ch02.Textual] [Ch02.Interp] [Textual] (p : Person) (t : Time)
     (i : SeesInactionInAction p t) (a : SeesActionInInaction p t) :
-    Yoga p t ∧ ¬ AccruesVirtue p t ∧ ¬ IncursSin p t :=
+    Yoga p t ∧ FreeOfVirtue p t ∧ FreeOfSin p t :=
   have y := interp_disciplined_is_yoga p t (bg_4_18 p t i a).2
   ⟨y, bg_2_50 p t y⟩
 
@@ -290,7 +301,7 @@ Bridge: `interp_action_bondage_is_rebirth`. -/
 theorem bg_4_22 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] (p : Person) (t : Time)
     (y : Yoga p t) (n : ∀ a, ¬ SeeksResult p a t) :
     (∃ a, Performs p a t) ∧ ¬ BoundByAction p t :=
-  ⟨bg_3_5 p t, fun b => interp_action_bondage_is_rebirth p t b (bg_2_51 p t y n).2⟩
+  ⟨bg_3_5 p t, fun b => interp_action_bondage_is_rebirth p t b (bg_2_51 p t y n)⟩
 
 /-! ## Block 3: sacrifice (4.24–4.33) -/
 
@@ -302,10 +313,10 @@ theorem bg_4_24_no_relapse [Ch02.Textual] [Textual] (p : Person) (t : Time)
   let ⟨t', l, b⟩ := bg_4_24 p t s
   ⟨t', l, fun u lu => have h := bg_2_72_no_relapse p t' b u lu; ⟨h.1, fun o => (h.2 o).1⟩⟩
 
-/-- 4.30–31 with 3.13: those who partake of the remnants are free of sin and reach Brahman.
+/-- 4.30–31 with 3.13: those who partake of the remnants are freed from all sins and reach Brahman.
 Uses `bg_3_13_remnants`. -/
 theorem bg_4_30 [Ch03.Textual] [Textual] (p : Person) (t : Time) (e : EatsRemnants p t) :
-    ¬ IncursSin p t ∧ ∃ t', t ≼ t' ∧ InBrahman p t' :=
+    FreeOfSin p t ∧ ∃ t', t ≼ t' ∧ InBrahman p t' :=
   ⟨bg_3_13_remnants p t e, bg_4_31 p t e⟩
 
 /-- 4.32: all the kinds of sacrifice are born of action. This is 3.14 again
@@ -313,9 +324,9 @@ theorem bg_4_30 [Ch03.Textual] [Textual] (p : Person) (t : Time) (e : EatsRemnan
 theorem bg_4_32 [Ch03.Textual] : ArisesFrom .sacrifice .action :=
   bg_3_14_action
 
-/-- 4.33 with 4.37–38: action culminates in knowledge. Karma-yoga leads to a time when one has
+/-- 4.33 with 4.37–38: action culminates in knowledge. Karma-yoga, kept up, leads to a time when one has
 Knowledge and every act is burned. This joins the two paths of 3.3. -/
-theorem bg_4_33 [Textual] (p : Person) (t : Time) (k : KarmaYoga p t) :
+theorem bg_4_33 [Textual] (p : Person) (t : Time) (k : ∀ t', t ≼ t' → KarmaYoga p t') :
     ∃ t', t ≼ t' ∧ HasKnowledge p t' ∧ ∀ a, Performs p a t' → Burned p a t' :=
   let ⟨t', l, h⟩ := bg_4_38 p t k
   ⟨t', l, h, bg_4_37 p t' h⟩
@@ -331,18 +342,18 @@ theorem knowledge_ends_desire [Ch03.Textual] [Textual] (p : Person) (t : Time)
     bg_4_35_undeluded p t k t' l (bg_3_40 p t' (bg_3_39 p o t' h))
   ⟨d, no_desire_no_sin p t' d⟩
 
-/-- 4.36: *even* one who has sinned before crosses over all wickedness by Knowledge. The verse
-is not a new premise. The earlier sin is stated only because the verse stresses it; the proof
-does not need it. -/
+/-- 4.36: *even* one who has sinned before crosses over all wickedness by Knowledge: what was done is
+carried no more, and none is added. The second half is proved. The earlier sin is stated only because the verse stresses
+it; the proof does not need it. -/
 theorem bg_4_36 [Ch03.Textual] [Textual] (p : Person) (t : Time)
     (_ : ∃ s, s ≼ t ∧ IncursSin p s) (k : HasKnowledge p t) :
-    ∀ t', t ≼ t' → ¬ IncursSin p t' :=
-  fun t' l => (knowledge_ends_desire p t k t' l).2
+    ∀ t', t ≼ t' → FreeOfSin p t' :=
+  fun t' l => ⟨Textual.bg_4_36 p t k t' l, (knowledge_ends_desire p t k t' l).2⟩
 
 /-- 4.37, 4.41 with 3.9: actions do not bind one who has Knowledge, and so all of them are done
-for God. Uses `Ch03.freedom_is_through_action`. Bridge: `interp_bg_4_burned_does_not_bind`. -/
+for sacrifice. Uses `Ch03.freedom_is_through_action`. Bridge: `interp_bg_4_burned_does_not_bind`. -/
 theorem bg_4_37_unbound [Ch03.Textual] [Textual] [Interp] (p : Person) (t : Time)
-    (k : HasKnowledge p t) : ¬ BoundByAction p t ∧ ∀ a, Performs p a t → ForGod p a t :=
+    (k : HasKnowledge p t) : ¬ BoundByAction p t ∧ ∀ a, Performs p a t → ForSacrifice p a t :=
   have n := interp_bg_4_burned_does_not_bind p t (bg_4_37 p t k)
   ⟨n, (freedom_is_through_action p t n).2⟩
 
@@ -372,13 +383,13 @@ theorem bg_4_40 [Textual] (p : Person) (t : Time) :
   · exact .inl f
   · exact .inr fun d => n (bg_4_40_ruin p t (fun k => bg_4_42 p t k d) f d)
 
-/-- 4.42, "take recourse to yoga and rise up": with the battle before him, an Arjuna in
-karma-yoga fights, and comes to a Knowledge that cuts away his doubt.
+/-- 4.42, "take recourse to yoga and rise up": with the battle before him, an Arjuna who
+keeps to karma-yoga fights, and comes to a Knowledge that cuts away his doubt.
 Uses `Ch02.arjuna_in_yoga_fights`. -/
 theorem bg_4_42_rise [Ch02.Textual] [Textual] (t : Time) (o : Occasion arjuna battle t)
-    (k : KarmaYoga arjuna t) :
+    (k : ∀ t', t ≼ t' → KarmaYoga arjuna t') :
     Performs arjuna battle t ∧ ∃ t', t ≼ t' ∧ HasKnowledge arjuna t' ∧ ¬ Doubting arjuna t' :=
-  ⟨arjuna_in_yoga_fights t o k.even,
+  ⟨arjuna_in_yoga_fights t o (k t (Sorts.le_refl t)).even,
    let ⟨t', l, h⟩ := bg_4_38 _ t k
    ⟨t', l, h, bg_4_42 _ t' h⟩⟩
 

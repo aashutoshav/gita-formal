@@ -354,10 +354,10 @@ open Ch02.Textual Ch02.Interp Ch03.Textual Ch04.Textual Ch05.Textual Ch06.Textua
 
 /-- 17.1, what the verses do settle. The faith of the people asked about shows in whom they sacrifice to (17.4). And if they desire anything, rajas predominates in them,
 and by 16.23 they have neither perfection, nor happiness, nor the highest Goal. What of those among them who desire nothing? That is left open. Uses `Ch16.bg_16_23` and
-`bg_3_37_rajas`. Bridges: `interp_action_bondage_is_rebirth`, `interp_bg_6_highest_goal_releases`.
+`bg_3_37_rajas`. Bridges: `interp_bg_3_clinging_binds`, `interp_action_bondage_is_rebirth`, `interp_bg_6_highest_goal_releases`.
 
 **Accepted by the project author:** the question stays open. -/
-theorem bg_17_1 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Ch06.Textual] [Ch06.Interp] [Ch16.Textual] [Textual]
+theorem bg_17_1 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Ch06.Interp] [Ch16.Textual] [Textual]
     (p : Person) (t : Time) (h : AskedAbout p t) :
     (∃ r, SacrificesTo p r t ∧ FaithOf p (kindOf r) t) ∧
       ((∃ o, Desires p o t) → GunaVocab.Predominates p .rajas t ∧ ¬ Perfected p t ∧ ¬ Happy p t ∧ ¬ AtHighestGoal p t) :=
@@ -415,8 +415,9 @@ theorem the_devotee_goes_beyond [Ch14.Textual] [Textual] (p : Person) (b : Body)
 /-! ## Block 3: harsh austerity (17.5–17.6) -/
 
 /-- 17.5–6: the harsh ascetics are of demoniac resolve and torment the body and Krishna in it. Driven by desire, they are deluded (*acetasaḥ*, "senseless"), under rajas, and
-not released as long as they are so. Uses `bg_3_37_rajas`, `bg_3_39`, `bg_3_40` and `Ch08.desire_excludes_release`. Bridge: `interp_action_bondage_is_rebirth`. -/
-theorem bg_17_6 [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Ch06.Textual] [Textual] (p : Person) (t : Time) (h : HarshAscetic p t) :
+not released as long as they are so. Uses `bg_3_37_rajas`, `bg_3_39`, `bg_3_40` and `Ch08.desire_excludes_release`. Bridges: `interp_bg_3_clinging_binds`,
+`interp_action_bondage_is_rebirth`. -/
+theorem bg_17_6 [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Textual] (p : Person) (t : Time) (h : HarshAscetic p t) :
     DemoniacResolve p t ∧ TormentsBody p t ∧ TormentsKrishna p t ∧ Deluded p t ∧ GunaVocab.Predominates p .rajas t ∧ ¬ Released p t :=
   let ⟨o, d⟩ := h.desire
   let ⟨x, y⟩ := bg_17_6_torments p t h
@@ -479,14 +480,16 @@ theorem with_every_austerity_he_fights [Ch02.Textual] [Ch02.Interp] [Ch03.Textua
     let ⟨o, d⟩ := refusal_is_desire t oc n
     (interp_2_55_marks arjuna t (bg_2_61 arjuna t (h .selfRestraint))).1 o d⟩
 
-/-- 17.16: two parts of the austerity of the mind are, by chapter 2, much more than steps. Whoever has serenity (2.65) or self-restraint (2.61) is of steady wisdom, desires
-nothing and is released. The other twelve parts prove nothing of the kind. Uses `bg_2_65_steady`, `bg_2_61`, `bg_2_66_wisdom` and `Ch06.yogi_is_released`. Bridges: `interp_2_55_marks` and those of that
+/-- 17.16: two parts of the austerity of the mind are, by chapter 2, much more than steps. Whoever has self-restraint is of steady wisdom (2.61), desires
+nothing and is released; whoever has serenity soon is (2.65). The other twelve parts prove nothing of the kind. Uses `bg_2_65_steady`, `bg_2_61`, `bg_2_66_wisdom` and `Ch06.yogi_is_released`. Bridges: `interp_2_55_marks` and those of that
 theorem. -/
-theorem serenity_and_restraint_are_already_steadiness [Ch02.Textual] [Ch02.Interp] [Ch06.Textual] [Ch06.Interp] (p : Person) (t : Time)
-    (h : Practises p t .serenity ∨ Practises p t .selfRestraint) : Steady p t ∧ (∀ o, ¬ Desires p o t) ∧ Released p t :=
-  have s : Steady p t := h.elim (bg_2_65_steady p t) (bg_2_61 p t)
-  have d : Disciplined p t := Classical.byContradiction fun n => bg_2_66_wisdom p t n s
-  ⟨s, (interp_2_55_marks p t s).1, (yogi_is_released p t d).2.2.2.1⟩
+theorem serenity_and_restraint_steady [Ch02.Textual] [Ch02.Interp] [Ch06.Textual] [Ch06.Interp] (p : Person) (t : Time) :
+    (Practises p t .selfRestraint → Steady p t ∧ (∀ o, ¬ Desires p o t) ∧ Released p t) ∧
+      (Practises p t .serenity → ∃ t', t ≼ t' ∧ Steady p t' ∧ (∀ o, ¬ Desires p o t') ∧ Released p t') :=
+  have k : ∀ u, Steady p u → Steady p u ∧ (∀ o, ¬ Desires p o u) ∧ Released p u := fun u s =>
+    have d : Disciplined p u := Classical.byContradiction fun n => bg_2_66_wisdom p u n s
+    ⟨s, (interp_2_55_marks p u s).1, (yogi_is_released p u d).2.2.2.1⟩
+  ⟨fun c => k t (bg_2_61 p t c), fun s => let ⟨t', l, x⟩ := bg_2_65_steady p t s; ⟨t', l, k t' x⟩⟩
 
 /-- 17.17, the misreading of *yukta* as the "disciplined" of chapter 2. Then only the released could practice sattvic austerity, and it would lead nowhere. Not a contradiction.
 Uses `Ch06.yogi_is_released`. Bridges: those of that theorem. -/
@@ -509,12 +512,13 @@ theorem offered_to_krishna_they_free [Ch04.Interp] [Ch09.Textual] (t : Time) (o 
 
 /-! ## Block 6: Om, Tat, Sat (17.23–17.27) -/
 
-/-- 17.24 beside 8.13: "Om" at the beginning of a rite does not by itself free anyone. For that, 8.13 also asks for life's end and the mind on Krishna. Then it leads to the highest
-Goal. Uses `Ch08.Textual.bg_8_13`. -/
+/-- 17.24 beside 8.13: "Om" at the beginning of a rite does not by itself free anyone. For that, 8.12–13 ask for the whole departure in yoga: life's end, the senses and the
+mind held, and the mind on Krishna. Then it leads to the highest Goal. Uses `Ch08.Textual.bg_8_13`. -/
 theorem bg_17_24 [Ch08.Textual] [Textual] (p : Person) (a : Act) (t : Time) (v : ExpoundsVeda p t) (i : IsPractice a) (e : ScriptureEnjoins p a)
-    (h : Performs p a t) : UttersOm p t ∧ (AtLifesEnd p t → MindOnKrishna p t → ∃ t', t ≼ t' ∧ AtHighestGoal p t') :=
+    (h : Performs p a t) : UttersOm p t ∧ (AtLifesEnd p t → SensesControlled p t → MindControlled p t → HoldsBreathInYoga p t → MindOnKrishna p t →
+      ∃ t', t ≼ t' ∧ AtHighestGoal p t') :=
   have o := Textual.bg_17_24 p a t v i e h
-  ⟨o, fun l m => Ch08.Textual.bg_8_13 p t l o m⟩
+  ⟨o, fun l c m b k => Ch08.Textual.bg_8_13 p t ⟨l, c, m, b, o, k⟩⟩
 
 /-- 17.25, "aspiring to liberation" is not seeking a result (2.47): the same verse says that they do not. If it were one, nobody who aspires to liberation could ever sacrifice,
 give or practice austerity. -/
@@ -523,8 +527,9 @@ theorem aspiring_is_not_seeking_a_result [Textual] (misreading : ∀ p a t, Aspi
   fun ⟨p, a, t, m, i, h⟩ => (bg_17_25 p a t m i h).2 (misreading p a t m h)
 
 /-- Nor is it a desire (*kāma*). If it were, rajas would predominate in everyone who aspires to liberation, never sattva, and he would not be released as long as he does. Not a
-contradiction. Uses `bg_3_37_rajas`, `bg_14_10` and `Ch08.desire_excludes_release`. Bridge: `interp_action_bondage_is_rebirth`. -/
-theorem if_aspiring_were_desire [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Ch06.Textual] [Ch14.Textual]
+contradiction. Uses `bg_3_37_rajas`, `bg_14_10` and `Ch08.desire_excludes_release`. Bridges: `interp_bg_3_clinging_binds`,
+`interp_action_bondage_is_rebirth`. -/
+theorem if_aspiring_were_desire [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Ch14.Textual]
     (misreading : ∀ p t, AspiresToLiberation p t → ∃ o, Desires p o t) (p : Person) (t : Time) (h : AspiresToLiberation p t) :
     ¬ GunaVocab.Predominates p .sattva t ∧ ¬ Released p t :=
   let ⟨o, d⟩ := misreading p t h

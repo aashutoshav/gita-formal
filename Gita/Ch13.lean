@@ -219,15 +219,15 @@ class Textual : Prop where
   **Accepted by the project author.** -/
   bg_13_24 : ∀ p t, KnowsPersonAndNature p t → ∀ t', t ≼ t' → ¬ Returns p t'
   -- Ways to realize the Self
-  /-- 13.25: some realize the Self through meditation. Read as: constant practice of it leads there.
-  **Accepted by the project author.** -/
-  bg_13_25_meditation : ∀ p t, (∀ t', t ≼ t' → Practices p t') → ∃ t', t ≼ t' ∧ SeesSelf p t'
-  /-- 13.25: others through Sankhya-Yoga.
-  **Accepted by the project author.** -/
-  bg_13_25_sankhya : ∀ p t, FollowsSankhya p t → ∃ t', t ≼ t' ∧ SeesSelf p t'
-  /-- 13.25: still others through Karma-Yoga.
-  **Accepted by the project author.** -/
-  bg_13_25_karma : ∀ p t, KarmaYoga p t → ∃ t', t ≼ t' ∧ SeesSelf p t'
+  /-- 13.25: *some* (*kecit*) realize the Self through meditation, that is, by constant practice of it.
+
+  An earlier version said in all three clauses that everyone who goes that way arrives. Corrected at the project author's
+  decision, after the comparison with the seven translators. -/
+  bg_13_25_meditation : ∃ p t, (∀ t', t ≼ t' → Practices p t') ∧ ∃ t', t ≼ t' ∧ SeesSelf p t'
+  /-- 13.25: others (*anye*) through Sankhya-Yoga. That they are other persons than the first is not encoded. -/
+  bg_13_25_sankhya : ∃ p t, FollowsSankhya p t ∧ ∃ t', t ≼ t' ∧ SeesSelf p t'
+  /-- 13.25: still others (*apare*) through Karma-Yoga. -/
+  bg_13_25_karma : ∃ p t, KarmaYoga p t ∧ ∃ t', t ≼ t' ∧ SeesSelf p t'
   /-- 13.26: others, who do not know thus but have heard from others and are devoted to hearing, certainly overcome death too.
   **Accepted by the project author.** -/
   bg_13_26 : ∀ p t, FollowsHearing p t → ∃ t', t ≼ t' ∧ Immortal p t'
@@ -450,8 +450,9 @@ theorem bg_13_23 [Ch02.Textual] [Ch09.Textual] [Textual] (b : Body) :
 
 /-- 13.24: "however he may live" is not a license. Whoever knows the Person and Nature is, at any later life's end, released, and so by
 then neither desires nor sins, nor is attached to the qualities. Uses `Ch08.no_return_is_release` and `Ch08.desire_excludes_release`.
-Bridge: `interp_action_bondage_is_rebirth`. -/
-theorem bg_13_24 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Ch06.Textual] [Ch08.Textual] [Textual]
+Bridges: `interp_bg_3_clinging_binds`,
+`interp_action_bondage_is_rebirth`. -/
+theorem bg_13_24 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Ch08.Textual] [Textual]
     (p : Person) (t : Time) (k : KnowsPersonAndNature p t) (t' : Time) (l : t ≼ t') (e : AtLifesEnd p t') :
     Released p t' ∧ ¬ AttachedToGunas p t' ∧ (∀ o, ¬ Desires p o t') ∧ ¬ IncursSin p t' :=
   have n := Textual.bg_13_24 p t k t' l
@@ -459,10 +460,12 @@ theorem bg_13_24 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Ch0
   ⟨r, fun a => n ((bg_13_22_cause p t' e).2 a), fun o d => desire_excludes_release p t' (.inr ⟨o, d⟩) r,
     fun s => desire_excludes_release p t' (.inl s) r⟩
 
-/-- 13.25: three ways to the realization of the Self. The way of works is one of them, on a level with the others. -/
-theorem bg_13_25 [Textual] (p : Person) (t : Time)
-    (h : (∀ t', t ≼ t' → Practices p t') ∨ FollowsSankhya p t ∨ KarmaYoga p t) : ∃ t', t ≼ t' ∧ SeesSelf p t' :=
-  h.elim (bg_13_25_meditation p t) fun h => h.elim (bg_13_25_sankhya p t) (bg_13_25_karma p t)
+/-- 13.25: each of the three ways has led someone to the realization of the Self. The way of works is one of them, on a level with the
+others. -/
+theorem bg_13_25 [Textual] :
+    (∃ p t, (∀ t', t ≼ t' → Practices p t') ∧ ∃ t', t ≼ t' ∧ SeesSelf p t') ∧
+      (∃ p t, FollowsSankhya p t ∧ ∃ t', t ≼ t' ∧ SeesSelf p t') ∧ ∃ p t, KarmaYoga p t ∧ ∃ t', t ≼ t' ∧ SeesSelf p t' :=
+  ⟨bg_13_25_meditation, bg_13_25_sankhya, bg_13_25_karma⟩
 
 /-- 13.26: whoever only hears from others and worships accordingly is released too, then or later. No Knowledge is required at the
 start. Bridge: `interp_bg_13_immortality_releases`. -/
@@ -503,8 +506,8 @@ theorem bg_13_30 [Ch03.Textual] [Textual] (p : Person) (a : Act) (t : Time) (h :
 
 /-- 13.30 and 13.32 do not excuse anyone. The Self does nothing in every case, yet if the battle falls to Arjuna and he does not fight,
 he sins and is bound. Uses `bg_2_33_sin` and `Ch05.sin_binds`. Bridges: `interp_action_bondage_is_rebirth`, and
-`interp_disciplined_is_yoga`. -/
-theorem the_self_as_non_agent_excuses_no_one [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Textual]
+`interp_bg_3_clinging_binds`. -/
+theorem the_self_as_non_agent_excuses_no_one [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Textual]
     (t : Time) (oc : Occasion arjuna battle t) (n : ¬ Performs arjuna battle t) :
     (∀ a, ¬ SelfDoes (selfOf arjuna) a t) ∧ IncursSin arjuna t ∧ BoundByAction arjuna t :=
   have s := bg_2_33_sin t oc n

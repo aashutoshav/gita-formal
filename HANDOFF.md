@@ -4,8 +4,8 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 
 ## Where things stand
 
-- **All 18 chapters are formalized** and proved consistent together (`Ch18.consistent`): 701 verses, 498 formalized and 203 kept as data; 448 textual premises, 31 bridges, 545 theorems in the chapter files.
-- All chapters are accepted by the user and pushed to `main`.
+- **All 18 chapters are formalized** and proved consistent together (`Ch18.consistent`): 701 verses, 499 formalized and 202 kept as data; 451 textual premises, 32 bridges, 547 theorems in the chapter files.
+- All chapters were accepted by the user and pushed to `main`. **The corrections after the comparison with the translators (decisions 215–224) are built, proved consistent, audited and pushed.**
 - With chapter 8 the user had 2.22 in `Ch02.lean` and 6.41 and 6.43 in `Ch06.lean` corrected.
 - At Chapter 13 the user decided that **one Self or many stays open** (decision 114).
 - **The user wants the corrected meaning formalized, never a mistake in the English.** Where the Sanskrit and the English differ, follow
@@ -22,25 +22,28 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
   They know that the fit is then no evidence that the poem agrees with itself.
 - **Rule from the user (decision 200): the Gita is what Krishna says.** Arjuna's words tell us only about Arjuna, whether said before or after the teaching. `Ch10.Textual.bg_10_15` rests on Arjuna's words; the user was offered a note there and has not answered.
 - Decisions 201–214 are accepted too. **Next:** nothing is agreed; see "Ideas for what comes next".
+- **All premises were compared with the seven translators** at the user's request; the report is `TRANSLATIONS.md`. The user then had 13 premises corrected, 9 guarantees softened, and 3.9 (with 4.23) and 2.51 corrected: decisions 215–224.
+  They accepted the new bridge `interp_bg_3_clinging_binds` (218), knowing that it is proved independent of the rest. They are reviewing the wording one decision at a time: 215 and 216 are accepted. **Waiting for their verdict:** the wording of 217–224. Still open from the report: 4.35, 3.15, 6.7, 10.15, 11.32 and 17.4. The data has translators only, no commentaries.
+- **The user's rule: an earlier "Accepted" is no reason to keep a reading.** Judge each by the Sanskrit and by how it fits the whole.
 
 | Chapter | Encoded | Data | Textual premises | Bridges | Theorems |
 |---|---|---|---|---|---|
 | 1 | 18 of 47 | 29 | 8 | 0 | 20 |
-| 2 | 51 of 72 | 21 | 61 | 12 | 47 |
-| 3 | 29 of 43 | 14 | 38 | 3 | 27 |
-| 4 | 28 of 42 | 14 | 29 | 2 | 24 |
-| 5 | 28 of 29 | 1 | 29 | 1 | 32 |
-| 6 | 34 of 47 | 13 | 32 | 4 | 31 |
+| 2 | 51 of 72 | 21 | 62 | 12 | 47 |
+| 3 | 29 of 43 | 14 | 38 | 4 | 27 |
+| 4 | 28 of 42 | 14 | 30 | 2 | 24 |
+| 5 | 28 of 29 | 1 | 29 | 1 | 33 |
+| 6 | 34 of 47 | 13 | 32 | 4 | 32 |
 | 7 | 24 of 30 | 6 | 33 | 2 | 35 |
-| 8 | 22 of 28 | 6 | 18 | 1 | 29 |
-| 9 | 29 of 34 | 5 | 22 | 0 | 27 |
-| 10 | 17 of 42 | 25 | 12 | 0 | 23 |
-| 11 | 19 of 55 | 36 | 8 | 0 | 24 |
-| 12 | 19 of 20 | 1 | 17 | 1 | 27 |
+| 8 | 23 of 28 | 5 | 18 | 1 | 29 |
+| 9 | 29 of 34 | 5 | 23 | 0 | 27 |
+| 10 | 17 of 42 | 25 | 13 | 0 | 23 |
+| 11 | 19 of 55 | 36 | 7 | 0 | 24 |
+| 12 | 19 of 20 | 1 | 16 | 1 | 27 |
 | 13 | 30 of 35 | 5 | 22 | 1 | 30 |
 | 14 | 24 of 27 | 3 | 23 | 1 | 31 |
 | 15 | 18 of 20 | 2 | 21 | 1 | 31 |
-| 16 | 18 of 24 | 6 | 23 | 1 | 24 |
+| 16 | 18 of 24 | 6 | 24 | 1 | 24 |
 | 17 | 27 of 28 | 1 | 12 | 0 | 29 |
 | 18 | 63 of 78 | 15 | 40 | 1 | 54 |
 
@@ -152,7 +155,7 @@ The grep must print nothing. The first one must end in "Build completed successf
   `AbidesInKrishna` and, since chapter 10, `MindOnKrishna`, and since chapter 12 `ForGod` and `BestYogi`.
   `TakesRefuge` is the parameter `turned` since chapter 16, and `EvilDoer` its opposite; whoever has turned is `Destined`.
 - **`COVERAGE.md`**: totals, one row per verse, forward references, and the numbered
-  interpretive decisions (1–214). Edit it directly.
+  interpretive decisions (1–224). Edit it directly.
 
 ## Steps for a new chapter
 
@@ -194,7 +197,10 @@ a verse of content:
 | `ForPurification` / `SeeksResult` | 5.11 against 2.47 | `Ch05.purification_is_not_a_sought_result` |
 | `Ignorant` / lacking `HasKnowledge` | 5.15 against 4.38 | `Ch05.ignorance_is_not_lack_of_knowledge` |
 | `Monk` / `RenouncesActions` | 6.2 against 5.2, 5.6 (empties them; not a contradiction) | `Ch06.monk_is_not_the_renouncer_of_5_2` |
-| `.inaction` as the means / performing no act | 6.3 against 3.5 | `Ch06.inaction_is_not_performing_nothing` |
+| `.calm` as the means / performing no act | 6.3 against 3.5 | `Ch06.calm_is_not_performing_nothing` |
+| `ClingsToAct` / `SeeksResult` | 3.29, 14.7 against 2.47 (different words; not a contradiction) | see decision 218 |
+| `ForSacrifice` / `ForGod` | 3.9 against 3.30, 9.27 (different words; not a contradiction) | `Ch09.unbound_offers_all` |
+| `BearsSin` / `IncursSin` | 18.66, 2.50 (sins carried, sins done; not a contradiction) | see decision 219 |
 | `SelfRevealed` / `ManifestAt` | 6.7 against 2.25 | `Ch06.revealed_is_not_manifest` |
 | `DeplorableEnd` / `Ruined` | 6.40 against 2.62–63 | `Ch06.deplorable_end_is_not_ruin` |
 | `Disciplined` / `Practices`, `Strives` | having yoga releases, but 6.41 has those who die fallen reborn | `Ch06.fallen_did_not_have_yoga` |
@@ -317,14 +323,14 @@ top of the finished base, with no chapter depending on them.
 - `Ch01.fate`: what becomes of each step of Arjuna's argument. Chapter 18 can sharpen it; the nine `unanswered` steps are the ones to look at.
 - `Ch01.if_he_sins_in_fighting`: if he sins in fighting, he desires something and lacks equanimity. `Ch01.the_chain_breaks`: fighting `FreedFromGates` refutes some link of 1.38–42.
 - `Ch01.bg_1_32`: refusing without wanting the prizes means wanting something else.
-- `Ch17.serenity_and_restraint_are_already_steadiness`: `Serene` or `SensesControlled` gives `Steady`, no desire and `Released`, at once.
+- `Ch17.serenity_and_restraint_steady`: `SensesControlled` gives `Steady`, no desire and `Released` at once, `Serene` then or later.
 - `Ch17.driven_by_desire_is_not_sattva`: whoever `ResortsToOthers` is not under sattva then.
 - `Ch17.bg_17_28`: a deed without faith is of no use, and duty without seeking any result still frees.
 - `Ch16.bg_16_22`: `FreedFromGates` (from now on no desire, anger or greed) gives no sin and no hell, and then or later `AtHighestGoal`, `AttainsKrishna` and `Released`.
 - `Ch16.bg_16_5_bondage`, `bg_16_7`: while `HasNature .demoniac`, one is bound, unreleased, deluded and without refuge.
 - `Ch16.if_one_turns`: whoever takes refuge after being demoniac is demoniac no more and reaches the highest Goal.
 - `Ch16.bg_16_23`: casting scripture aside and desiring exclude `Perfected`, `Happy` and `AtHighestGoal`.
-- `Ch15.all_paths_have_one_end`: refuge, striving, devotion and Knowledge all lead to `AttainsKrishna` and `AtHighestGoal`, which are the same by the bridge of Ch 15.
+- `Ch15.all_paths_have_one_end`: refuge, constant striving, devotion and Knowledge all lead to `AttainsKrishna` and `AtHighestGoal`, which are the same by the bridge of Ch 15.
 - `Ch15.bg_15_20`: `UnderstandsTeaching` gives, then or later, nothing left to do for oneself, and still the ought of 3.25.
 - `Ch15.bg_15_19`: undeluded and `KnowsSupremePerson` give `KnowsAll` and `Devoted` at once, `AttainsKrishna` and `Released` then or later.
 - `Ch15.bg_15_4`, `bg_15_5`: `SeeksState`, or the marks of 15.5, give `AtHighestGoal` without return, then or later.
@@ -343,12 +349,12 @@ top of the finished base, with no chapter depending on them.
 - `Ch12.bg_12_7`: `AbsorbedInKrishna` gives `DeliveredByKrishna`, `AttainsKrishna` and `Released`, then or later.
 - `Ch12.bg_12_4`: `UnmanifestMeditator` gives both `AttainsKrishna` and `AtHighestGoal`, then or later.
 - `Ch12.bg_12_14`, `bg_12_17`, `bg_12_19`: whoever has these marks is dear to Krishna and released already.
-- `Ch12.ladder`: what the steps of 12.8–10 lead to, for anyone. `bg_12_8` and `bg_12_9` add release; `bg_12_10` is about Arjuna.
-- `Ch11.bg_11_54`: `SoleDevotion` gives `KnowsKrishna`, `SeesCosmicForm`, `AttainsKrishna` and `Released`, each then or
+- `Ch12.ladder`: what 12.8 and 12.10 lead to, for anyone. `bg_12_8` adds release; `bg_12_9` (practice, once the mind strays no more) comes from 8.8; `bg_12_10` is about Arjuna.
+- `Ch11.bg_11_54`: `SoleDevotion` gives `KnowsKrishna`, `AttainsKrishna` and `Released`, each then or
   later. `Ch11.sole_devotion_brings_knowledge`: and `HasKnowledge`.
 - `Ch11.bg_11_33`: if Arjuna fights, he wins and enjoys the earth. `Ch11.two_outcomes_from_11_34` proves what the
   bridge `interp_battle_two_outcomes` assumed.
-- `Ch10.bg_10_3`: `KnowsBirthless` gives no delusion, desire or sin, at once.
+- `Ch10.bg_10_3`: `KnowsBirthless` gives no delusion, no desire and `FreeOfSin`, at once.
 - `Ch10.bg_10_7`: `KnowsMajesty` gives lasting `Disciplined` and `Released`, then or later.
 - `Ch10.bg_10_8`: `KnowsAsSource` gives `Devoted`, `MindOnKrishna` and `AbidesInKrishna` at once, and release
   in the end.
@@ -367,11 +373,12 @@ top of the finished base, with no chapter depending on them.
   being in Brahman gives `Devoted`.
 - `Ch06.yogi_is_released`: `Disciplined` (*yukta*) gives no desire, no result sought, enlightened,
   released and unbound. `Ch06.bg_6_1`: doing one's duty without seeking results gives all of that.
-- `Ch06.fallen_is_freed_in_the_end`: the whole answer to 6.37, for one still fallen at life's end.
+- `Ch06.fallen_is_freed_if_he_strives`: the answer to 6.37, for one still fallen at life's end; release only if he keeps striving.
 - `Ch05.in_brahman_is_released`: `InBrahman` gives steady, enlightened, released and unbound, at
   once. Any later verse that ends in "established in Brahman" now gets release for free.
 - `Ch05.bg_5_26`: controlled senses and Knowledge give `OneWithBrahman`.
-- `Ch05.sin_binds`: sin implies bondage and no release.
+- `Ch06.desire_binds_in_duty`, `sin_binds_in_duty`: whoever desires or sins while doing an obligatory duty is bound, *without* `interp_bg_3_clinging_binds`.
+- `Ch05.delusion_binds`, `Ch05.sin_binds`: delusion, and sin, imply bondage and no release (through `interp_bg_3_clinging_binds`).
 - `Ch03.steady_is_released`, `Ch04.knowledge_ends_desire`, `Ch02.bg_2_70_happy`.
 
 ## Decisions by the user
@@ -401,8 +408,8 @@ top of the finished base, with no chapter depending on them.
 - **Decided (Ch 13):** one Self or many stays open (decision 114). **Also accepted:**
   `interp_bg_13_immortality_releases` and decisions 115–127.
 - **Also accepted (Ch 14):** `interp_bg_14_binding_is_attachment` and decisions 128–141.
-- **Decided after Ch 14:** the corrections of 3.43, 3.31 and 3.20 (decisions 142–144). The translator's readings in 2.51, 2.53, 3.9, 3.15 and
-  3.42 were pointed out and left as they are, with no explicit verdict.
+- **Decided after Ch 14:** the corrections of 3.43, 3.31 and 3.20 (decisions 142–144). The translator's readings in 2.53, 3.15 and
+  3.42 were pointed out and left as they are, with no explicit verdict; 2.51 and 3.9 were corrected later (216, 217).
 - **Decided (Ch 15):** reaching the highest Goal is attaining Krishna (decision 145). **Also accepted:** decisions 146–159.
 - **Decided (Ch 16):** whether the demoniac are lost forever stays open (decision 160). **Also accepted:** `interp_bg_16_demoniac_is_evildoer` and decisions 161–171.
 - **Decided (Ch 17):** 17.1 stays open (decision 172). **Also accepted:** decisions 173–183.
@@ -410,6 +417,7 @@ top of the finished base, with no chapter depending on them.
 - **Decided (Ch 18):** decisions 196–200. **Also accepted:** `interp_bg_18_battle_still_before_him` and decisions 201–214.
 - **Rule of thumb from 2.22, 6.41 and 6.43:** a premise about rebirth should apply at life's end, not at
   any moment, and should say that the body is new (decisions 51, 61 and 62).
+- **Decided after the comparison with the translators:** that the 13 premises, the 9 guarantees, 3.9 and 2.51 be corrected (decisions 215–224). The bridge of 218 and the wording of 215 and 216 are accepted; the wording of 217–224 is not yet.
 - **Presented without objection, not explicitly accepted:** the other seven Ch 2 bridges.
 
 ## Forward references
@@ -438,7 +446,7 @@ None is agreed.
 
 - Have the notes on the schools checked against the commentaries (many cells say "Check").
 - One optional file per school, on top of the finished base (see "The schools").
-- Independence models: which premises follow from the others, so that the base can be made smaller. 39 premises are used by no theorem.
+- Independence models: which premises follow from the others, so that the base can be made smaller. 41 premises are used by no theorem. Done for one bridge: `Model.clinging_bridge_is_independent`, through the parameter `unbound` of `Params`; `AllButTwo` holds everything but the bridges it and Ch 15 test.
 - A note at 10.15 that Arjuna says it (decision 200).
 
 ## Lean pitfalls met so far

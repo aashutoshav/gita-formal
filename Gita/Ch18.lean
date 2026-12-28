@@ -48,7 +48,7 @@ the poem agrees with itself. What the other readings would bring is shown in the
 
 * 18.7, 18.23: "*daily*" is added. *Niyata* is "obligatory, prescribed", as in 3.8.
 * 18.13: "in the Vedanta, in which actions terminate" is *sāṅkhye kṛtānte*, "in the *Sankhya*, in its settled conclusion".
-* 18.16: "the *Absolute Self*" is *ātmānaṁ kevalam*, "the Self *alone*".
+* 18.16: "the *Absolute Self*" is *ātmānaṁ kevalam*, "the Self *alone*" or "the *pure* Self". A choice of reading, not a flaw; four of the seven translators take it the second way.
 * 18.17: "these creatures" is *imān lokān*, "these people".
 * 18.21: "[as possessing distinct selves]" is the translator's note. So are the brackets of 18.26, 18.36, 18.42 and 18.51.
 * 18.22: "one *form*" is *kārya*, "one *effect*".
@@ -151,8 +151,6 @@ class RenounceVocab [World] where
   Agreeable : Person → Act → Time → Prop
   /-- Hates the act (18.10). -/
   HatesAct : Person → Act → Time → Prop
-  /-- Is attached to the act (*saṅga*, 18.9–10, 18.23). Said of one deed, and so less than being free of all attachment; compare decision 178. -/
-  ClingsToAct : Person → Act → Time → Prop
   /-- That kind of result accrues to the person (18.12). -/
   Accrues : Person → Fruit → Time → Prop
   /-- That cause is at work in the person's act (18.14–15). -/
@@ -232,15 +230,17 @@ class RenounceVocab [World] where
   LeftToChoose : Person → Time → Prop
   /-- Has given up all *dharmas* (18.66). **What it means is left open, by decision of the project author.** -/
   GivesUpDharmas : Person → Time → Prop
+  /-- Krishna has freed the person from sins (18.66, "I will free you"). It does not mean that he is a real agent (4.13). -/
+  FreedByKrishna : Person → Time → Prop
   /-- Hears this teaching (18.71). -/
   HearsThis : Person → Time → Prop
   /-- The moment at which Arjuna answers in 18.73. -/
   answer : Time
 
-export RenounceVocab (DesireAct FindsPainful FearsTrouble Agreeable HatesAct ClingsToAct Accrues CauseOf SeesSelfAsSoleAgent SeesRightly IntellectUntainted
+export RenounceVocab (DesireAct FindsPainful FearsTrouble Agreeable HatesAct Accrues CauseOf SeesSelfAsSoleAgent SeesRightly IntellectUntainted
   SeesOneInAll SeesManyDistinct ClingsToOneEffect FromLikeOrDislike Strenuous Disregards HasAgentMark Understands Inverts HoldsByYoga HoldsOnTo DoesNotGiveUp
   Joy AtFirst InTheEnd ByPractice FromSerenity FromContact DeludesThroughout FromSleep GunaPresent NaturalTo DevotedToWork SourceOfSin HasEvil HasWayMark
-  DevotionSupreme ByGrace CrossedDifficulties WillNotListen ResolvesNot Helplessly Turned LeftToChoose GivesUpDharmas HearsThis answer)
+  DevotionSupreme ByGrace CrossedDifficulties WillNotListen ResolvesNot Helplessly Turned LeftToChoose GivesUpDharmas FreedByKrishna HearsThis answer)
 
 -- Some theorems use only part of the vocabulary; the extra instances are harmless.
 set_option linter.unusedSectionVars false
@@ -386,16 +386,19 @@ class Textual : Prop where
   bg_18_5_purify : ∀ p a t, Enlightened p t → IsPractice a → Performs p a t → ∃ t', t ≼ t' ∧ Purified p t'
   /-- 18.7: to give up an obligatory act is not proper. Read as: when it falls to one, one ought to do it. Said of everyone, while 3.8 was said to Arjuna and 3.25 of the enlightened.
 
-  **Accepted by the project author.** -/  bg_18_7 : ∀ p a t, Obligatory p a → Occasion p a t → Ought p a t
+  **Accepted by the project author.** -/
+  bg_18_7 : ∀ p a t, Obligatory p a → Occasion p a t → Ought p a t
   /-- 18.8: whoever gives up in the rajasic way does not get the fruit of *tyāga*. The fruit is read as the peace of 12.12, "from *tyāga*, peace at once".
 
-  **Accepted by the project author.** -/  bg_18_8 : ∀ p a t, RajasicTyaga p a t → ¬ Peaceful p t
+  **Accepted by the project author.** -/
+  bg_18_8 : ∀ p a t, RajasicTyaga p a t → ¬ Peaceful p t
   /-- 18.10: the *tyāgin* filled with sattva, his doubts cut, does not hate a disagreeable act, nor is he attached to an agreeable one. "Wise" is not encoded. -/
   bg_18_10 : ∀ p a t, Tyaga p t → GunaVocab.Predominates p .sattva t → ¬ Doubting p t →
     (¬ Agreeable p a t → ¬ HatesAct p a t) ∧ (Agreeable p a t → ¬ ClingsToAct p a t)
   /-- 18.12: after death results accrue to those who are not *tyāgins*. "After death" is read from life's end on.
 
-  **Accepted by the project author.** -/  bg_18_12_accrues : ∀ p t, AtLifesEnd p t → ¬ Tyaga p t → ∃ t' f, t ≼ t' ∧ Accrues p f t'
+  **Accepted by the project author.** -/
+  bg_18_12_accrues : ∀ p t, AtLifesEnd p t → ¬ Tyaga p t → ∃ t' f, t ≼ t' ∧ Accrues p f t'
   /-- 18.12: but never to the *sannyāsins*. They are set against the non-*tyāgins*, and so are read as the *tyāgins* of 18.11.
 
   **Decided by the project author.** -/
@@ -403,33 +406,40 @@ class Textual : Prop where
   -- Who acts
   /-- 18.13–15: whatever one does, right or wrong, these five are its causes. The agent is one of the five.
 
-  **Accepted by the project author.** -/  bg_18_14 : ∀ p a t, Performs p a t → ∀ c, CauseOf c p a t
+  **Accepted by the project author.** -/
+  bg_18_14 : ∀ p a t, Performs p a t → ∀ c, CauseOf c p a t
   /-- 18.16: this being so, whoever sees the Self alone as the agent does not see.
 
-  **Accepted by the project author.** -/  bg_18_16 : ∀ p t, SeesSelfAsSoleAgent p t → ¬ SeesRightly p t
+  **Accepted by the project author.** -/
+  bg_18_16 : ∀ p t, SeesSelfAsSoleAgent p t → ¬ SeesRightly p t
   /-- 18.17: whoever is without the notion of an I that acts, with intellect untainted, does not kill even when he kills. "Does not kill" is read with 4.13 and 4.20: he performs the deed and does not
   really do it.
 
-  **Accepted by the project author.** -/  bg_18_17_kills : ∀ p a t, ¬ ThinksDoer p t → IntellectUntainted p t → Performs p a t → ¬ ReallyDoes p a t
+  **Accepted by the project author.** -/
+  bg_18_17_kills : ∀ p a t, ¬ ThinksDoer p t → IntellectUntainted p t → Performs p a t → ¬ ReallyDoes p a t
   /-- 18.17: nor is he bound.
 
-  **Accepted by the project author.** -/  bg_18_17_bound : ∀ p t, ¬ ThinksDoer p t → IntellectUntainted p t → ¬ BoundByAction p t
+  **Accepted by the project author.** -/
+  bg_18_17_bound : ∀ p t, ¬ ThinksDoer p t → IntellectUntainted p t → ¬ BoundByAction p t
   /-- 18.40: no being on earth or among the gods is free of the three qualities. Read of whoever has a body, and as: the three are present in him. That nobody is *beyond* them (14.20–26) is not
   said; see `present_is_not_binding`.
 
-  **Accepted by the project author.** -/  bg_18_40 : ∀ p b g t, Wears p b t → GunaPresent g p t
+  **Accepted by the project author.** -/
+  bg_18_40 : ∀ p b g t, Wears p b t → GunaPresent g p t
   -- One's own duty
   /-- 18.41–44: these duties are natural to those of each order. The verses trace them to the qualities born of one's own nature, and do not mention birth. (*Sahaja*, "born with one", comes in 18.48.)
 
-  **Accepted by the project author.** -/  bg_18_41 : ∀ p d, OfVarna p (dutyOf d) → NaturalTo p d
+  **Accepted by the project author.** -/
+  bg_18_41 : ∀ p d, OfVarna p (dutyOf d) → NaturalTo p d
   /-- 18.45: whoever is devoted to his own work attains perfection, then or later. -/
   bg_18_45 : ∀ p a t, Svadharma p a → DevotedToWork p a t → ∃ t', t ≼ t' ∧ Perfected p t'
-  /-- 18.46: by worshipping Him with his own work one attains perfection. "Worshipping with it" is `ForGod`, as in 3.9 and 9.27. -/
+  /-- 18.46: by worshipping Him with his own work one attains perfection. "Worshipping with it" is `ForGod`, as in 3.30 and 9.27. -/
   bg_18_46 : ∀ p a t, Svadharma p a → Performs p a t → ForGod p a t → ∃ t', t ≼ t' ∧ Perfected p t'
   /-- 18.47: one's own duty is called *niyata*, "set" by one's own nature. *Niyata* is the "obligatory" of 3.8 and 18.7. So chapter 3's bridge `interp_bg_3_own_duty_obligatory` now has a verse to
   rest on.
 
-  **Accepted by the project author.** -/  bg_18_47_niyata : ∀ p a, Svadharma p a → Obligatory p a
+  **Accepted by the project author.** -/
+  bg_18_47_niyata : ∀ p a, Svadharma p a → Obligatory p a
   /-- 18.47: doing it, one incurs no sin. Read without any condition, and of the deed: one's own duty is never the source of a sin. It does not say that the person cannot sin in some other way
   meanwhile.
 
@@ -440,47 +450,62 @@ class Textual : Prop where
   -- The way to release
   /-- 18.50: whoever has attained perfection attains Brahman, then or later. "Attains Brahman" is `InBrahman`, as in 4.31.
 
-  **Accepted by the project author.** -/  bg_18_50 : ∀ p t, Perfected p t → ∃ t', t ≼ t' ∧ InBrahman p t'
+  **Accepted by the project author.** -/
+  bg_18_50 : ∀ p t, Perfected p t → ∃ t', t ≼ t' ∧ InBrahman p t'
   /-- 18.51–53: whoever has all this is fit for becoming Brahman, in the words of 14.26.
 
-  **Accepted by the project author.** -/  bg_18_53 : ∀ p t, WayToBrahman p t → FitForBrahman p t
+  **Accepted by the project author.** -/
+  bg_18_53 : ∀ p t, WayToBrahman p t → FitForBrahman p t
   /-- 18.53–54: and becomes Brahman. 18.54 begins with the one who has. Read as: then or later. This gives the word of 14.26 its sequel; compare decision 131.
 
-  **Accepted by the project author.** -/  bg_18_54_becomes : ∀ p t, FitForBrahman p t → ∃ t', t ≼ t' ∧ InBrahman p t'
+  **Accepted by the project author.** -/
+  bg_18_54_becomes : ∀ p t, FitForBrahman p t → ∃ t', t ≼ t' ∧ InBrahman p t'
   /-- 18.54: he is serene. -/
   bg_18_54_serene : ∀ p t, InBrahman p t → Serene p t
   /-- 18.54: the same toward all beings. The converse of 5.19. -/
   bg_18_54_same : ∀ p t, InBrahman p t → SeesSameness p t
   /-- 18.54: he attains supreme devotion to Me, then or later.
 
-  **Accepted by the project author.** -/  bg_18_54_devotion : ∀ p t, InBrahman p t → ∃ t', t ≼ t' ∧ SupremeDevotion p t'
+  **Accepted by the project author.** -/
+  bg_18_54_devotion : ∀ p t, InBrahman p t → ∃ t', t ≼ t' ∧ SupremeDevotion p t'
   /-- 18.56, 18.62: whoever takes refuge in Krishna, and so reaches the eternal state, reaches it by his grace. That he reaches it is 9.32.
 
-  **Accepted by the project author.** -/  bg_18_56 : ∀ p t t', TakesRefuge p t → t ≼ t' → AtHighestGoal p t' → ByGrace p t'
+  **Accepted by the project author.** -/
+  bg_18_56 : ∀ p t t', TakesRefuge p t → t ≼ t' → AtHighestGoal p t' → ByGrace p t'
   /-- 18.58: with your mind on Me you will cross all difficulties by My grace.
 
-  **Accepted by the project author.** -/  bg_18_58_crosses : ∀ t, MindOnKrishna arjuna t → ∃ t', t ≼ t' ∧ CrossedDifficulties arjuna t' ∧ ByGrace arjuna t'
+  **Accepted by the project author.** -/
+  bg_18_58_crosses : ∀ t, MindOnKrishna arjuna t → ∃ t', t ≼ t' ∧ CrossedDifficulties arjuna t' ∧ ByGrace arjuna t'
   /-- 18.58: if out of egoism you will not listen, you will be destroyed. The verb is that of 2.63 and 4.40, so it is `Ruined`, and not the deplorable end of 6.40 and 9.31.
 
-  **Accepted by the project author.** -/  bg_18_58_ruin : ∀ t, WillNotListen arjuna t → ∃ t', t ≼ t' ∧ Ruined arjuna t'
+  **Accepted by the project author.** -/
+  bg_18_58_ruin : ∀ t, WillNotListen arjuna t → ∃ t', t ≼ t' ∧ Ruined arjuna t'
   -- Nature, the Lord and choice
   /-- 18.59–60: the resolve not to fight, made out of egoism, is vain. Your nature will drive you, and you will do helplessly what in delusion you do not wish to do.
 
-  **Accepted by the project author.** -/  bg_18_59 : ∀ t, ResolvesNot arjuna battle t → Proud arjuna t → ∃ t', t ≼ t' ∧ Performs arjuna battle t' ∧ Helplessly arjuna battle t'
+  **Accepted by the project author.** -/
+  bg_18_59 : ∀ t, ResolvesNot arjuna battle t → Proud arjuna t → ∃ t', t ≼ t' ∧ Performs arjuna battle t' ∧ Helplessly arjuna battle t'
   /-- 18.61: the Lord in the heart of all beings turns them, by Maya, as if mounted on a machine.
 
-  **Accepted by the project author.** -/  bg_18_61 : ∀ p b t, Wears p b t → Turned p t
+  **Accepted by the project author.** -/
+  bg_18_61 : ∀ p b t, Wears p b t → Turned p t
   /-- 18.62: whoever takes refuge finds supreme peace, then or later. Said to Arjuna; read of anyone, as 9.32.
 
-  **Accepted by the project author.** -/  bg_18_62 : ∀ p t, TakesRefuge p t → ∃ t', t ≼ t' ∧ Peaceful p t'
+  **Accepted by the project author.** -/
+  bg_18_62 : ∀ p t, TakesRefuge p t → ∃ t', t ≼ t' ∧ Peaceful p t'
   /-- 18.63: reflect on it fully, and do as you like.
 
-  **Accepted by the project author.** -/  bg_18_63 : LeftToChoose arjuna now
+  **Accepted by the project author.** -/
+  bg_18_63 : LeftToChoose arjuna now
   /-- 18.64–65: you are dear to Me. -/
   bg_18_64 : DearToKrishna arjuna now
-  /-- 18.66: having given up all *dharmas*, take refuge in Me alone; I will free you from all sins. Read as: from some time on, he sins no more.
+  /-- 18.66: having given up all *dharmas*, take refuge in Me *alone* (*mām ekam*); *I* will free you from *all* sins (*sarva-pāpebhyaḥ*).
+  "Alone" is read as in 7.14. Freed from all sins: he carries none from before, and incurs none. That he never sins again is not said.
 
-  **Accepted by the project author.** -/  bg_18_66 : ∀ t, GivesUpDharmas arjuna t → TakesRefuge arjuna t → ∃ t', t ≼ t' ∧ ∀ u, t' ≼ u → ¬ IncursSin arjuna u
+  An earlier version said that from some time on he sins no more, and left out the sins already committed and who frees him. Corrected at the project author's
+  decision, after the comparison with the seven translators. -/
+  bg_18_66 : ∀ t, GivesUpDharmas arjuna t → TakesRefuge arjuna t → ¬ ResortsToOthers arjuna t →
+    ∃ t', t ≼ t' ∧ FreedByKrishna arjuna t' ∧ FreeOfSin arjuna t'
   /-- 18.71: whoever hears this with faith and without caviling comes to the good worlds of those who do good deeds, the worlds of 6.41. "Freed" (*mukta*) is not encoded: it is not said from what. -/
   bg_18_71 : ∀ p t, HearsThis p t → Faithful p t → ¬ FaultFinder p t → ∃ t', t ≼ t' ∧ InRighteousWorlds p t'
   -- Arjuna's answer: an event, told by Arjuna about himself
@@ -568,13 +593,15 @@ theorem the_agent_is_not_the_self [Ch13.Textual] [Textual] (p : Person) (a : Act
   ⟨c, n, fun h => n (h c)⟩
 
 /-- **18.17: he kills and does not kill, is not bound, and does not sin.** The verse has two conditions: no notion of an I that acts, and an untainted intellect. Sinlessness follows, since whoever sins is bound
-(`Ch05.sin_binds`). -/
-theorem bg_18_17 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Textual] (p : Person) (a : Act) (t : Time) (n : ¬ ThinksDoer p t) (u : IntellectUntainted p t)
+(`Ch05.sin_binds`). Bridges: `interp_bg_3_clinging_binds`,
+`interp_action_bondage_is_rebirth`. -/
+theorem bg_18_17 [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Textual] (p : Person) (a : Act) (t : Time) (n : ¬ ThinksDoer p t) (u : IntellectUntainted p t)
     (f : Performs p a t) : ¬ ReallyDoes p a t ∧ ¬ BoundByAction p t ∧ ¬ IncursSin p t :=
   ⟨bg_18_17_kills p a t n u f, bg_18_17_bound p t n u, fun s => bg_18_17_bound p t n u (sin_binds p t s).1⟩
 
-/-- 18.17 is no license. Whoever sins, whatever he does, thinks of himself as the doer or has a tainted intellect. Uses `Ch05.sin_binds`. -/
-theorem no_license [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Textual] (p : Person) (t : Time) (s : IncursSin p t) :
+/-- 18.17 is no license. Whoever sins, whatever he does, thinks of himself as the doer or has a tainted intellect. Uses `Ch05.sin_binds`. Bridges: `interp_bg_3_clinging_binds`,
+`interp_action_bondage_is_rebirth`. -/
+theorem no_license [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Textual] (p : Person) (t : Time) (s : IncursSin p t) :
     ThinksDoer p t ∨ ¬ IntellectUntainted p t :=
   Classical.byContradiction fun h =>
     bg_18_17_bound p t (fun d => h (.inl d)) (Classical.byContradiction fun u => h (.inr u)) (sin_binds p t s).1
@@ -761,9 +788,9 @@ theorem bg_18_65 [Ch04.Textual] [Ch04.Interp] [Ch07.Textual] [Ch09.Textual] [Tex
   let ⟨t, l, a, _⟩ := arjuna_will_be_released
   ⟨bg_18_64, (Ch09.Textual.bg_9_29_impartial _ _).2, t, l, a⟩
 
-/-- 18.66: refuge alone is enough for a time without sin to come, for anyone and whatever he has given up. What the verse adds for Arjuna is that it is for good. Uses `bg_9_32`. Bridges: `interp_bg_6_highest_goal_releases`, and those
+/-- 18.66: refuge alone is enough for a time without sin to come, for anyone and whatever he has given up. What the verse adds for Arjuna is that the sins already committed are gone too, and that it is Krishna who frees him. Uses `bg_9_32`. Bridges: `interp_bg_6_highest_goal_releases`, and those
 of `Ch05.sin_binds`. -/
-theorem refuge_ends_sin [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Ch06.Interp] [Ch09.Textual] (p : Person) (t : Time) (r : TakesRefuge p t) :
+theorem refuge_ends_sin [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Ch06.Interp] [Ch09.Textual] (p : Person) (t : Time) (r : TakesRefuge p t) :
     ∃ t', t ≼ t' ∧ Released p t' ∧ ¬ IncursSin p t' :=
   let ⟨t', l, g⟩ := Ch09.Textual.bg_9_32 p t r
   have f := Ch06.Interp.interp_bg_6_highest_goal_releases p t' g

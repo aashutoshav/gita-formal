@@ -253,11 +253,6 @@ class Textual : Prop where
   **Accepted by the project author.** -/
   bg_12_8 : ∀ t, (∀ t', t ≼ t' → MindOnKrishna arjuna t') →
     ∃ t', t ≼ t' ∧ ∀ u, t' ≼ u → AbidesInKrishna arjuna u
-  /-- 12.9: if you cannot, seek to attain Me through the yoga of practice. The verse is advice; it is read as implying that
-  constant practice does lead to him. "Unable" is not encoded, since the logic has no abilities.
-
-  **Accepted by the project author.** -/
-  bg_12_9 : ∀ t, (∀ t', t ≼ t' → Practices arjuna t') → ∃ t', t ≼ t' ∧ AttainsKrishna arjuna t'
   /-- 12.10: if you cannot practice, be intent on works for Me; by them you will attain perfection.
 
   **Accepted by the project author.** -/
@@ -308,16 +303,15 @@ class Textual : Prop where
   bg_12_20 : ∀ p t, DevotionVocab.Devoted p t → Faithful p t → FollowsNectar p t →
     VeryDear p t ∧ DearToKrishna p t
 
-/-- What 12.8–10 promise, as a statement about one person. -/
+/-- What 12.8 and 12.10 promise, as a statement about one person. 12.9 is advice and promises nothing; see `bg_12_9`. -/
 structure Ladder (p : Person) : Prop where
   mind : ∀ t, (∀ t', t ≼ t' → MindOnKrishna p t') → ∃ t', t ≼ t' ∧ ∀ u, t' ≼ u → AbidesInKrishna p u
-  practice : ∀ t, (∀ t', t ≼ t' → Practices p t') → ∃ t', t ≼ t' ∧ AttainsKrishna p t'
   works : ∀ t, OffersAll p t → ∃ t', t ≼ t' ∧ Perfected p t'
 
 /-! ## Interpretive bridge -/
 
 class Interp : Prop where
-  /-- 12.8–10 say "you", to Arjuna. For him the end is certain anyway (`Ch07.arjuna_will_be_released`), so a ladder for those
+  /-- 12.8 and 12.10 say "you", to Arjuna. For him the end is certain anyway (`Ch07.arjuna_will_be_released`), so a ladder for those
   who are "unable" says little unless it is meant for others too. This reads "you" as anyone, as
   `interp_2_47_universal` did for 2.47.
 
@@ -364,8 +358,8 @@ theorem desire_bars_the_unmanifest [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] (
 
 /-- 12.1 asks which of two groups is better, but they are not closed to each other: one who meditates on the Unmanifest as in
 12.4, and is of virtuous deeds, adores Krishna as well (7.28). So 12.2 does not rank such a person below the devotees.
-Uses `bg_5_19` and `Ch07.brahman_brings_devotion`. -/
-theorem the_two_groups_meet [Ch02.Textual] [Ch03.Textual] [Ch05.Textual] [Ch07.Textual] (p : Person) (t : Time)
+Uses `bg_5_19` and `Ch07.brahman_brings_devotion`. Bridge: `interp_disciplined_is_yoga`. -/
+theorem the_two_groups_meet [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Ch07.Textual] (p : Person) (t : Time)
     (h : UnmanifestMeditator p t) (v : VirtuousDeeds p t) : DevotionVocab.Devoted p t :=
   (brahman_brings_devotion p t v (Ch05.Textual.bg_5_19 p t h.even)).1
 
@@ -411,9 +405,9 @@ theorem dwelling_in_me_is_not_9_5 [Ch09.Textual]
 
 /-! ## Block 3: the ladder (12.8–12.12) -/
 
-/-- 12.8–10 for anyone. Bridge: `interp_bg_12_you_is_anyone`. -/
+/-- 12.8 and 12.10 for anyone. Bridge: `interp_bg_12_you_is_anyone`. -/
 theorem ladder [Textual] [Interp] (p : Person) : Ladder p :=
-  Interp.interp_bg_12_you_is_anyone ⟨bg_12_8, bg_12_9, bg_12_10⟩ p
+  Interp.interp_bg_12_you_is_anyone ⟨bg_12_8, bg_12_10⟩ p
 
 /-- 12.8, for anyone: with the mind constantly on Krishna one comes to dwell in him for good, and is released after death.
 9.29 gave the dwelling to devotees, for as long as they adore him; here it lasts. Uses `Ch08.bg_8_5`.
@@ -424,13 +418,17 @@ theorem bg_12_8 [Ch04.Interp] [Ch08.Textual] [Textual] [Interp] (p : Person) (t 
       ∀ t', t ≼ t' → AtLifesEnd p t' → ∃ u, t' ≼ u ∧ AttainsKrishna p u ∧ Released p u :=
   ⟨(ladder p).mind t m, fun t' l e => bg_8_5 p t' e (m t' l)⟩
 
-/-- 12.9, for anyone: constant practice leads to Krishna and to release. 8.8 asked for a mind that never strays as well; that
-is just what the person of 12.9 is unable to do.
-Bridges: `interp_bg_12_you_is_anyone`, `interp_bg_4_attaining_releases`. -/
-theorem bg_12_9 [Ch04.Interp] [Textual] [Interp] (p : Person) (t : Time)
-    (h : ∀ t', t ≼ t' → Practices p t') : ∃ t', t ≼ t' ∧ AttainsKrishna p t' ∧ Released p t' :=
-  let ⟨t', l, a⟩ := (ladder p).practice t h
-  ⟨t', l, a, Ch04.Interp.interp_bg_4_attaining_releases p t' a⟩
+/-- 12.9: whoever cannot yet keep the mind on Krishna should *seek* to attain him through the yoga of practice. That is advice,
+and the verse does not say that practice alone gets there. What 8.8 promises is this: if whoever practices constantly comes to a
+time from which the mind no longer strays from Krishna, he attains him and is released. So practice leads to him by way of the
+steadiness of 12.8. An earlier version had a premise that constant practice always attains him. Corrected at the project
+author's decision, after the comparison with the seven translators. Uses `bg_8_8`. Bridge: `interp_bg_4_attaining_releases`. -/
+theorem bg_12_9 [Ch04.Interp] [Ch08.Textual] (p : Person) (t : Time)
+    (h : ∀ t', t ≼ t' → Practices p t') (s : ∃ u, t ≼ u ∧ ∀ v, u ≼ v → MindOnKrishna p v) :
+    ∃ t', t ≼ t' ∧ AttainsKrishna p t' ∧ Released p t' :=
+  let ⟨u, l, m⟩ := s
+  let ⟨t', l', a⟩ := bg_8_8 p u fun v lv => ⟨h v (Sorts.le_trans l lv), m v lv⟩
+  ⟨t', Sorts.le_trans l l', a, Ch04.Interp.interp_bg_4_attaining_releases p t' a⟩
 
 /-- 12.10, for Arjuna: working for Krishna brings perfection, and by 9.28 also brings him to Krishna and to release. For others
 only the perfection is claimed. Uses `Ch09.bg_9_28`. Bridge: `interp_bg_4_attaining_releases`. -/
@@ -469,13 +467,14 @@ theorem bg_12_12_ranking [Textual] (x : Rung) (n : x ≠ .renunciationOfResults)
   · exact absurd rfl n
 
 /-- 12.12 against 4.33 and 4.38, "nothing purifying here comparable to Knowledge". They fit: ranking the renunciation of results first
-does not set it against Knowledge, for by 4.38 it brings Knowledge, provided one is not inclined to inaction. Uses `bg_4_38`. -/
+does not set it against Knowledge, for by 4.38, kept up, it brings Knowledge, provided one is not inclined to inaction. Uses `bg_4_38`. -/
 theorem renouncing_results_brings_knowledge [Ch02.Textual] [Ch02.Interp] [Ch04.Textual] [Textual] (p : Person)
-    (t : Time) (r : RenouncesResults p t) (n : ¬ InclinedToInaction p t) :
+    (t : Time) (r : ∀ t', t ≼ t' → RenouncesResults p t') (n : ∀ t', t ≼ t' → ¬ InclinedToInaction p t') :
     ∃ t', t ≼ t' ∧ HasKnowledge p t' :=
-  have q := bg_12_12_peace p t r
-  have d : Disciplined p t := Classical.byContradiction fun n => bg_2_66_peace p t (bg_2_66_meditation p t n) q
-  bg_4_38 p t ⟨Ch02.Interp.interp_disciplined_is_yoga p t d, r.no_result, n⟩
+  bg_4_38 p t fun u l =>
+    have q := bg_12_12_peace p u (r u l)
+    have d : Disciplined p u := Classical.byContradiction fun n => bg_2_66_peace p u (bg_2_66_meditation p u n) q
+    ⟨Ch02.Interp.interp_disciplined_is_yoga p u d, (r u l).no_result, n u l⟩
 
 /-- 12.12 ranks ways of practice, not persons. Suppose "renunciation of results surpasses knowledge" meant that whoever seeks no
 results is above whoever has the Knowledge of 4.34–39. The devoted man of Knowledge himself seeks no results (7.17, 6.2), so

@@ -102,6 +102,8 @@ class DepartureVocab [World] where
   EngrossedIn : Person → Thought → Time → Prop
   /-- Is uttering the single syllable Om (8.13). -/
   UttersOm : Person → Time → Prop
+  /-- Has fixed the vital force in the head, and is firm in concentration in yoga (8.12). -/
+  HoldsBreathInYoga : Person → Time → Prop
   /-- Is in the world of Brahma (8.16). -/
   InBrahmaWorld : Person → Time → Prop
   /-- It is Brahma's night (8.17–19). All other time is his day. -/
@@ -119,7 +121,7 @@ class DepartureVocab [World] where
   /-- Knows the two courses (8.27). -/
   KnowsCourses : Person → Time → Prop
 
-export DepartureVocab (KnowsBrahman ThinksOfEntity GoesToEntity EngrossedIn UttersOm InBrahmaWorld
+export DepartureVocab (KnowsBrahman ThinksOfEntity GoesToEntity EngrossedIn UttersOm HoldsBreathInYoga InBrahmaWorld
   Night EmergesFrom DissolvedIn Persists DepartsBy InLunarLight KnowsCourses)
 
 -- Some theorems use only part of the vocabulary; the extra instances are harmless.
@@ -147,6 +149,16 @@ def InRealm (p : Person) : Realm → Time → Prop
 /-- 8.23, 8.26: the state of return. From `t`, a birth in a new body lies ahead. -/
 def Returns (p : Person) (t : Time) : Prop := ∃ t', t ≼ t' ∧ NewBodyAt p t t'
 
+/-- 8.12–13: departs in yoga. The two verses are one sentence: with all the gates controlled (*saṁyamya*, the word of 2.61),
+the mind confined in the heart and the vital force in the head, firm in yoga, uttering Om and thinking of Krishna. -/
+structure DepartsInYoga (p : Person) (t : Time) : Prop where
+  dying : AtLifesEnd p t
+  controlled : SensesControlled p t
+  mind_held : MindControlled p t
+  breath : HoldsBreathInYoga p t
+  om : UttersOm p t
+  mind : MindOnKrishna p t
+
 /-! ## Textual premises -/
 
 class Textual : Prop where
@@ -161,9 +173,12 @@ class Textual : Prop where
   one reaches the supreme Person. "Practice" is `Practices`, *abhyāsa* as in 6.35. -/
   bg_8_8 : ∀ p t, (∀ t', t ≼ t' → Practices p t' ∧ MindOnKrishna p t') →
     ∃ t', t ≼ t' ∧ AttainsKrishna p t'
-  /-- 8.13: whoever departs uttering Om and thinking of Me attains the supreme Goal. The disciplines
-  of 8.12 are data, since the English puts them in a separate sentence. -/
-  bg_8_13 : ∀ p t, AtLifesEnd p t → UttersOm p t → MindOnKrishna p t →
+  /-- 8.12–13: whoever departs in yoga, uttering Om and thinking of Me, attains the supreme Goal.
+
+  An earlier version kept 8.12 as data, since the English puts it in a separate sentence, and so left out its conditions.
+  Corrected at the project author's
+  decision, after the comparison with the seven translators. -/
+  bg_8_13 : ∀ p t, DepartsInYoga p t →
     ∃ t', t ≼ t' ∧ AtHighestGoal p t'
   /-- 8.14: the yogi of constant concentration who remembers Me uninterruptedly attains Me.
   "Constant concentration" is *nitya-yukta*, constant `Disciplined`, as in 7.17. "Easily" is not
@@ -299,25 +314,23 @@ theorem bg_8_16 [Ch02.Textual] [Textual] (w : Realm) :
 
 /-- What linking two words would do. If reaching the supreme Goal, which 8.21 calls "My supreme
 abode", *is* attaining Krishna, then `interp_bg_6_highest_goal_releases` is just a case of
-`interp_bg_4_attaining_releases`, and every striver of 6.45 attains Krishna. The schools read "abode"
+`interp_bg_4_attaining_releases`, and whoever keeps striving attains Krishna. The schools read "abode"
 differently, so this is not a premise. Uses `bg_6_45`. -/
 theorem highest_goal_if_krishnas_abode [Ch04.Interp] [Ch06.Textual]
     (stronger : ∀ p t, AtHighestGoal p t → AttainsKrishna p t) :
     (∀ p t, AtHighestGoal p t → Released p t) ∧
-      ∀ p t, Strives p t → ∃ t', t ≼ t' ∧ AttainsKrishna p t' :=
+      ∀ p t, (∀ u, t ≼ u → Strives p u) → ∃ t', t ≼ t' ∧ AttainsKrishna p t' :=
   ⟨fun p t g => Ch04.Interp.interp_bg_4_attaining_releases p t (stronger p t g),
     fun p t s => let ⟨t', l, _, g⟩ := bg_6_45 p t s; ⟨t', l, stronger p t' g⟩⟩
 
 /-- Desire excludes release, and so does sin. This speaks of the moment only: since 2.22 looks to
 life's end, one who desires or sins now can still be freed within this life; see
-`Model.freed_in_this_life_model`. Uses `bg_5_12_bound`, `bg_6_2_expectations`, `bg_6_24` and
-`Ch03`'s 3.29, 3.39 and 3.40. Bridge: `interp_action_bondage_is_rebirth`. -/
-theorem desire_excludes_release [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Ch06.Textual]
+`Model.freed_in_this_life_model`. Uses `Ch03`'s 3.37, 3.39 and 3.40, and `Ch05.delusion_binds`.
+Bridges: `interp_bg_3_clinging_binds`, `interp_action_bondage_is_rebirth`. -/
+theorem desire_excludes_release [Ch02.Interp] [Ch03.Textual] [Ch03.Interp]
     (p : Person) (t : Time) (h : IncursSin p t ∨ ∃ o, Desires p o t) : ¬ Released p t :=
   have ⟨o, d⟩ : ∃ o, Desires p o t := h.elim (Ch03.Textual.bg_3_37_sin p t) id
-  interp_action_bondage_is_rebirth p t (bg_5_12_bound p t
-    (fun y => bg_6_2_expectations p t y (bg_6_24 p o t d)) ⟨o, d⟩
-    (Ch03.Textual.bg_3_29 p t (Ch03.Textual.bg_3_40 p t (Ch03.Textual.bg_3_39 p o t d))))
+  (delusion_binds p t (Ch03.Textual.bg_3_40 p t (Ch03.Textual.bg_3_39 p o t d))).2
 
 /-! ## Block 2: the last thought (8.5–8.14) -/
 
@@ -383,21 +396,20 @@ theorem bg_8_14 [Ch04.Interp] [Textual] (p : Person) (t : Time)
   ⟨t', l, a, Ch04.Interp.interp_bg_4_attaining_releases p t' a⟩
 
 /-- 8.11: the diligent enter "that immutable Goal". It is 6.45 again: "diligent" (*yati*) has the root
-of 6.45's "assiduous". Freedom from attachment is not needed for the proof. Uses `bg_6_45`.
+of 6.45's "assiduous", and is read as one who keeps striving. Freedom from attachment is not needed for the proof. Uses `bg_6_45`.
 Bridge: `interp_bg_6_highest_goal_releases`. -/
-theorem bg_8_11 [Ch06.Textual] [Ch06.Interp] (p : Person) (t : Time) (s : Strives p t) :
+theorem bg_8_11 [Ch06.Textual] [Ch06.Interp] (p : Person) (t : Time) (s : ∀ t', t ≼ t' → Strives p t') :
     ∃ t', t ≼ t' ∧ AtHighestGoal p t' ∧ Released p t' :=
   let ⟨t', l, _, g⟩ := bg_6_45 p t s
   ⟨t', l, g, Ch06.Interp.interp_bg_6_highest_goal_releases p t' g⟩
 
-/-- 8.13 with 8.5: whoever departs with Om and with Krishna in mind reaches the supreme Goal and also
+/-- 8.12–13 with 8.5: whoever departs in yoga, with Om and with Krishna in mind, reaches the supreme Goal and also
 attains Krishna. The text does not say here that the two are one.
 Bridge: `interp_bg_6_highest_goal_releases`. -/
-theorem bg_8_13 [Ch06.Interp] [Textual] (p : Person) (t : Time) (e : AtLifesEnd p t)
-    (o : UttersOm p t) (m : MindOnKrishna p t) :
+theorem bg_8_13 [Ch06.Interp] [Textual] (p : Person) (t : Time) (d : DepartsInYoga p t) :
     (∃ t', t ≼ t' ∧ AtHighestGoal p t' ∧ Released p t') ∧ ∃ t', t ≼ t' ∧ AttainsKrishna p t' :=
-  let ⟨t', l, g⟩ := Textual.bg_8_13 p t e o m
-  ⟨⟨t', l, g, Ch06.Interp.interp_bg_6_highest_goal_releases p t' g⟩, (bg_8_6 p .krishna t e m).2⟩
+  let ⟨t', l, g⟩ := Textual.bg_8_13 p t d
+  ⟨⟨t', l, g, Ch06.Interp.interp_bg_6_highest_goal_releases p t' g⟩, (bg_8_6 p .krishna t d.dying d.mind).2⟩
 
 /-! ## Block 3: day and night, and the two Unmanifests (8.17–8.22) -/
 
@@ -474,11 +486,11 @@ theorem dark_course_yogi_does_not_have_yoga [Ch02.Textual] [Ch02.Interp] [Ch06.T
     ¬ Disciplined p t :=
   fun d => (bg_8_26 p t).2 h (yogi_is_released p t d).2.2.2.1
 
-/-- 8.25 with 6.45: for one who strives, the dark course is a detour. He reaches the lunar light and
+/-- 8.25 with 6.45: for one who keeps striving, the dark course is a detour. He reaches the lunar light and
 is born again, and in the end he reaches the highest Goal and is released. Uses `bg_6_45`.
 Bridge: `interp_bg_6_highest_goal_releases`. -/
 theorem dark_course_is_not_the_end [Ch06.Textual] [Ch06.Interp] [Textual] (p : Person)
-    (t : Time) (y : Practices p t) (s : Strives p t) (h : DepartsBy p .dark t) :
+    (t : Time) (y : Practices p t) (s : ∀ t', t ≼ t' → Strives p t') (h : DepartsBy p .dark t) :
     (∃ u t', t ≼ u ∧ u ≼ t' ∧ InLunarLight p u ∧ NewBodyAt p t t') ∧
       ∃ t', t ≼ t' ∧ AtHighestGoal p t' ∧ Released p t' :=
   ⟨bg_8_25 p t y h, bg_8_11 p t s⟩
@@ -502,13 +514,12 @@ theorem bg_8_24 [Ch02.Textual] [Textual] [Interp] (p : Person) (t : Time)
     Released p t ∧ ∃ t', t ≼ t' ∧ OneWithBrahman p t' :=
   ⟨(bg_8_26 p t).1 e h, Textual.bg_8_24 p t (interp_bg_8_knowing_all_three p t k) h⟩
 
-/-- 8.27: for one who *has* yoga, freedom from delusion needs no knowledge of the courses: he seeks
-no result, and by 3.29 the deluded do. So for the verse to say something, its yogi must again be one
-who practices. Uses `bg_3_29`. Bridges: those of `Ch06.yogi_is_released`. -/
-theorem bg_8_27 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch06.Textual] [Ch06.Interp]
+/-- 8.27: for one who *has* yoga, freedom from delusion needs no knowledge of the courses: he is not bound,
+and by 3.29 the deluded are. So for the verse to say something, its yogi must again be one
+who practices. Uses `Ch05.delusion_binds`. Bridges: `interp_bg_3_clinging_binds` and those of `Ch06.yogi_is_released`. -/
+theorem bg_8_27 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Ch06.Textual] [Ch06.Interp]
     (p : Person) (t : Time) (d : Disciplined p t) : ¬ Deluded p t :=
-  fun x => let ⟨a, s⟩ := Ch03.Textual.bg_3_29 p t x
-  (yogi_is_released p t d).2.1 a s
+  fun x => (yogi_is_released p t d).2.2.2.2 (delusion_binds p t x).1
 
 /-- 8.27, "therefore, be steadfast in yoga at all times": then the dark course is closed to him,
 whenever he dies. Bridges: those of `Ch06.yogi_is_released`. -/
@@ -566,7 +577,6 @@ def recorded : List RecordedVerse := [
   ⟨8, 2, .arjuna, "Asks who is in the sacrifice, and how Krishna is known at death."⟩,
   ⟨8, 3, .krishna, "Explains Brahman, the individual plane, and action."⟩,
   ⟨8, 4, .krishna, "Explains the physical and divine planes; he himself is in the sacrifice."⟩,
-  ⟨8, 9, .krishna, "The supreme Person is all-knowing, ancient, subtle, beyond darkness."⟩,
-  ⟨8, 12, .krishna, "Senses controlled, mind in the heart, breath in the head, firm in yoga."⟩]
+  ⟨8, 9, .krishna, "The supreme Person is all-knowing, ancient, subtle, beyond darkness."⟩]
 
 end Gita.Ch08

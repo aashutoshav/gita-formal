@@ -45,7 +45,7 @@ open Gita.Ch05 hiding Textual Interp recorded
 /-! ## Vocabulary -/
 
 /-- What is "said to be the means" in 6.3. -/
-inductive Means | action | inaction
+inductive Means | action | calm
   deriving DecidableEq, Repr
 
 /-- The immoderate habits of 6.16. -/
@@ -94,8 +94,11 @@ class MeditationVocab [World] where
 
   **Accepted by the project author.** -/
   MindControlled : Person → Time → Prop
-  /-- Abides in Krishna (6.15, 6.31). -/
+  /-- Abides in Krishna (6.31). -/
   AbidesInKrishna : Person → Time → Prop
+  /-- Has the peace that abides in Krishna (6.15, *mat-saṁsthā śāntiḥ*). What abides in him is the peace, so this is not
+  `AbidesInKrishna`. -/
+  HasPeaceInKrishna : Person → Time → Prop
   /-- Is given to the immoderate habit (6.16). -/
   GivenTo : Person → Excess → Time → Prop
   /-- Sees the Self by the self (6.20). -/
@@ -145,7 +148,7 @@ class MeditationVocab [World] where
   YogiHigherThan : Aspirant → Prop
 
 export MeditationVocab (Monk HasExpectations WishesToAscend IsMeansFor OwnFriend OwnEnemy
-  SelfRevealed Practices MindControlled AbidesInKrishna GivenTo SeesSelf AbsoluteBliss
+  SelfRevealed Practices MindControlled AbidesInKrishna HasPeaceInKrishna GivenTo SeesSelf AbsoluteBliss
   SeesSelfInAll SeesKrishnaInAll LostToKrishna EstablishedInUnity FeelsAsOwn BestYogi
   MindOnKrishna Strives Deflected EngagedInGood DeplorableEnd InRighteousWorlds BornInto
   RegainsWisdom AtHighestGoal YogiHigherThan)
@@ -158,7 +161,7 @@ variable [World] [DevotionVocab] [GunaVocab] [ActionVocab] [KnowledgeVocab] [Ren
 
 /-- 6.4: who "is said to be established in Yoga" (*yogārūḍha*, the "ascended" of 6.3): one not
 attached to sense-objects or actions, who has given up thought about everything. The verse is
-definitional. "Attached to actions" is read as seeking their results, as in 3.25 and 3.29. -/
+definitional. That one is not attached to actions is part of `Unattached`. -/
 structure Ascended (p : Person) (t : Time) : Prop where
   unattached : Unattached p t
   no_thought : ¬ HasExpectations p t
@@ -204,11 +207,13 @@ class Textual : Prop where
   -- The means
   /-- 6.3: for one who wishes to ascend to yoga, action is the means. -/
   bg_6_3_wishes : ∀ p t, WishesToAscend p t → IsMeansFor p .action t
-  /-- 6.3: for one who has ascended, inaction *alone* is the means. The word is *śama*,
-  quiescence. It cannot mean performing nothing; see `inaction_is_not_performing_nothing`.
+  /-- 6.3: for one who has ascended, calm (*śama*) is the means. It cannot mean performing nothing; see
+  `calm_is_not_performing_nothing`.
 
-  **Accepted by the project author.** -/
-  bg_6_3_ascended : ∀ p t, Ascended p t → ∀ m, IsMeansFor p m t ↔ m = .inaction
+  The English of the data has "inaction alone", and an earlier version said that nothing else is a means. The Sanskrit has
+  no "alone": its *eva* goes with "for that same person". Corrected at the project author's
+  decision, after the comparison with the seven translators. -/
+  bg_6_3_ascended : ∀ p t, Ascended p t → IsMeansFor p .calm t
   -- Self-mastery
   /-- 6.6: one who has conquered his own self is his own friend. "Conquered" (*jita*) is the word
   of 6.7, "control over the aggregate of his body and organs", so `SensesControlled` is reused. -/
@@ -225,9 +230,14 @@ class Textual : Prop where
   bg_6_9 : ∀ p t, SeesSameness p t → Excels p t
   -- Practice
   /-- 6.15: concentrating thus forever, the yogi of controlled mind achieves the peace that abides
-  in Krishna and culminates in liberation. -/
+  in Krishna and culminates in liberation. It is the *peace* that abides in him.
+
+  An earlier version said that the yogi does. Corrected at the project author's
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
   bg_6_15 : ∀ p t, MindControlled p t → (∀ t', t ≼ t' → Practices p t') →
-    ∃ t', t ≼ t' ∧ Peaceful p t' ∧ AbidesInKrishna p t' ∧ ∃ u, t' ≼ u ∧ Released p u
+    ∃ t', t ≼ t' ∧ Peaceful p t' ∧ HasPeaceInKrishna p t' ∧ ∃ u, t' ≼ u ∧ Released p u
   /-- 6.16: yoga is not for one who eats or sleeps too much or too little. -/
   bg_6_16 : ∀ p e t, GivenTo p e t → ¬ Disciplined p t
   /-- 6.18: free from hankering for all objects, the controlled mind resting solely in the Self,
@@ -252,10 +262,10 @@ class Textual : Prop where
   is identified with Brahman and untainted. "Identified with Brahman" is *brahma-bhūta*, as in
   5.24, so `InBrahman` is reused. "Alone" is not encoded. -/
   bg_6_27 : ∀ p t, Peaceful p t → ¬ GunaVocab.Predominates p .rajas t → InBrahman p t →
-    ¬ IncursSin p t → ∃ t', t ≼ t' ∧ AbsoluteBliss p t'
+    FreeOfSin p t → ∃ t', t ≼ t' ∧ AbsoluteBliss p t'
   /-- 6.28: constantly concentrating thus, the taintless yogi attains the absolute bliss of
   contact with Brahman. -/
-  bg_6_28 : ∀ p t, (∀ t', t ≼ t' → Practices p t') → ¬ IncursSin p t →
+  bg_6_28 : ∀ p t, (∀ t', t ≼ t' → Practices p t') → FreeOfSin p t →
     ∃ t', t ≼ t' ∧ AbsoluteBliss p t'
   -- The vision of sameness
   /-- 6.29: one Self-absorbed through yoga, with the vision of sameness, sees the Self in
@@ -276,10 +286,12 @@ class Textual : Prop where
   **Accepted by the project author.** -/
   bg_6_35 : ∀ p t, (∀ t', t ≼ t' → Practices p t') → Dispassionate p t →
     ∃ t', t ≼ t' ∧ MindControlled p t'
-  /-- 6.36: one who strives and has a controlled mind can attain yoga. "Can" is read as in 6.35.
+  /-- 6.36: one who strives and has a controlled mind *can* attain yoga (*śakyaḥ*), "through the means". The logic has no
+  abilities. Read as: whoever goes on striving, with the mind under control, does attain it, then or later.
 
-  **Accepted by the project author.** -/
-  bg_6_36 : ∀ p t, Strives p t → MindControlled p t → ∃ t', t ≼ t' ∧ Disciplined p t'
+  An earlier version promised it to anyone who strives for a moment. Corrected at the project author's
+  decision, after the comparison with the seven translators. -/
+  bg_6_36 : ∀ p t, (∀ t', t ≼ t' → Strives p t' ∧ MindControlled p t') → ∃ t', t ≼ t' ∧ Disciplined p t'
   /-- 6.40: "no one engaged in good meets with a deplorable end", here or hereafter. -/
   bg_6_40 : ∀ p t, EngagedInGood p t → ∀ t', t ≼ t' → ¬ DeplorableEnd p t'
   /-- 6.41–42: the one fallen from yoga is born in the house of the pious and prosperous, after
@@ -301,11 +313,13 @@ class Textual : Prop where
   decision. -/
   bg_6_43 : ∀ p t f t', AtLifesEnd p t → FallenFromYoga p t → t ≼ t' → BornInto p f t' →
     NewBodyAt p t t' → RegainsWisdom p t' ∧ Strives p t'
-  /-- 6.45: the assiduous yogi, purified from sin and perfected through many births, achieves the
-  highest Goal. Read as: whoever strives comes to it in the end, however many births it takes.
+  /-- 6.45: the yogi who strives *with effort* (*prayatnād yatamānaḥ*), purified from sin and perfected through many
+  births, achieves the highest Goal. Read as: whoever keeps striving comes to it in the end, purified, however many
+  births it takes.
 
-  **Accepted by the project author.** -/
-  bg_6_45 : ∀ p t, Strives p t → ∃ t', t ≼ t' ∧ ¬ IncursSin p t' ∧ AtHighestGoal p t'
+  An earlier version promised it to whoever strives at one moment. Corrected at the project author's
+  decision, after the comparison with the seven translators. -/
+  bg_6_45 : ∀ p t, (∀ t', t ≼ t' → Strives p t') → ∃ t', t ≼ t' ∧ FreeOfSin p t' ∧ AtHighestGoal p t'
   -- The best of yogis
   /-- 6.46: a yogi is higher than those of austerity, of knowledge and of action. -/
   bg_6_46 : ∀ x, YogiHigherThan x
@@ -346,15 +360,17 @@ open Ch02.Textual Ch02.Interp Ch03.Textual Ch04.Textual Ch05.Textual Textual Int
 
 /-! ## Block 1: monk and yogi (6.1–6.4) -/
 
-/-- 6.2 with 2.51: whoever has yoga desires nothing, seeks no result, and is enlightened, released
-and unbound. Uses `bg_2_51`. Bridges: `interp_disciplined_is_yoga`,
+/-- 6.2 with 2.51: whoever has yoga desires nothing, seeks no result, and is wise, released
+and unbound. Uses `bg_2_51` and `bg_2_51_wise`. Bridges: `interp_disciplined_is_yoga`,
 `interp_action_bondage_is_rebirth`, `interp_bg_6_seeking_is_expecting`. -/
 theorem yogi_is_released [Ch02.Textual] [Ch02.Interp] [Textual] [Interp] (p : Person) (t : Time)
     (d : Disciplined p t) : (∀ o, ¬ Desires p o t) ∧ (∀ a, ¬ SeeksResult p a t) ∧
       Enlightened p t ∧ Released p t ∧ ¬ BoundByAction p t :=
   have n := bg_6_2_expectations p t d
   have s : ∀ a, ¬ SeeksResult p a t := fun a h => n (interp_bg_6_seeking_is_expecting p a t h)
-  have ⟨e, r⟩ := bg_2_51 p t (interp_disciplined_is_yoga p t d) s
+  have y := interp_disciplined_is_yoga p t d
+  have e := bg_2_51_wise p t y s
+  have r := bg_2_51 p t y s
   ⟨fun o h => n (bg_6_24 p o t h), s, e, r, fun b => interp_action_bondage_is_rebirth p t b r⟩
 
 /-- 6.1–2: one who does his duty without depending on the result is a monk and a yogi, and by
@@ -366,6 +382,24 @@ theorem bg_6_1 [Ch02.Textual] [Ch02.Interp] [Textual] [Interp] (p : Person) (a :
   have m := Textual.bg_6_1 p a t ob h n
   have d := (bg_6_2_same p t).1 m
   ⟨m, d, (yogi_is_released p t d).2.2.2.1⟩
+
+/-- 5.12 with 6.1: whoever desires anything while doing an obligatory duty is bound, and so not released. He seeks some result, since
+otherwise he would be a yogi (6.1), who desires nothing; and then 5.12 binds him. This does not need `interp_bg_3_clinging_binds`, which
+`Ch05.delusion_binds` uses to say it of everyone deluded. Uses `bg_5_12_bound`. Bridges: those of `yogi_is_released`. -/
+theorem desire_binds_in_duty [Ch02.Textual] [Ch02.Interp] [Ch05.Textual] [Textual] [Interp] (p : Person) (a : Act) (o : Obj) (t : Time)
+    (ob : Obligatory p a) (h : Performs p a t) (d : Desires p o t) : BoundByAction p t ∧ ¬ Released p t :=
+  have n : ¬ Disciplined p t := fun y => (yogi_is_released p t y).1 o d
+  have s : ∃ a', SeeksResult p a' t := Classical.byContradiction fun x =>
+    n (bg_6_1 p a t ob h fun a' y => x ⟨a', y⟩).2.1
+  have b := bg_5_12_bound p t n ⟨o, d⟩ s
+  ⟨b, interp_action_bondage_is_rebirth p t b⟩
+
+/-- The same for whoever sins while doing an obligatory duty, since sin comes with desire (3.37). Uses `bg_3_37_sin` and `desire_binds_in_duty`.
+Bridges: those of `yogi_is_released`. -/
+theorem sin_binds_in_duty [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch05.Textual] [Textual] [Interp] (p : Person) (a : Act) (t : Time)
+    (ob : Obligatory p a) (h : Performs p a t) (s : IncursSin p t) : BoundByAction p t ∧ ¬ Released p t :=
+  let ⟨o, d⟩ := bg_3_37_sin p t s
+  desire_binds_in_duty p a o t ob h d
 
 /-- 6.1, "not so is he who … is actionless": holding back the organs of action does not by itself
 make a monk. It is proved from 3.4: that restraint need not free anyone from action, and a monk is
@@ -399,37 +433,31 @@ theorem monk_is_not_the_renouncer_of_5_2 [Ch02.Interp] [Ch05.Interp] [Textual]
   ⟨same, fun p t s => interp_disciplined_is_yoga p t
     ((same p t).1 (Ch05.Interp.interp_bg_5_sankhya_renounces p t s))⟩
 
-/-- 6.3 against 3.5: if "inaction" meant performing nothing, nobody could ever have ascended to
+/-- 6.3 against 3.5: if "calm" meant performing nothing, nobody could ever have ascended to
 yoga. Uses `bg_3_5`. -/
-theorem inaction_is_not_performing_nothing [Ch03.Textual] [Textual]
-    (misreading : ∀ p t, IsMeansFor p .inaction t → ∀ a, ¬ Performs p a t) :
+theorem calm_is_not_performing_nothing [Ch03.Textual] [Textual]
+    (misreading : ∀ p t, IsMeansFor p .calm t → ∀ a, ¬ Performs p a t) :
     ¬ ∃ p t, Ascended p t :=
   fun ⟨p, t, h⟩ => let ⟨a, ha⟩ := bg_3_5 p t
-    misreading p t ((bg_6_3_ascended p t h .inaction).2 rfl) a ha
+    misreading p t (bg_6_3_ascended p t h) a ha
 
-/-- 6.3–4 with 4.18–20: what the inaction can be instead. One who has ascended and is content in
+/-- 6.3–4 with 4.18–20: what the calm can be instead. One who has ascended and is content in
 the Self is steady, is still performing something, and really does nothing: the "inaction in
 action" of 4.18. Uses `bg_2_55` and `Ch04.steady_inaction_in_action`.
 Bridge: `interp_2_55_marks`. -/
-theorem bg_6_3_inaction [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch04.Textual] [Textual]
+theorem bg_6_3_calm [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch04.Textual] [Textual]
     (p : Person) (t : Time) (h : Ascended p t) (c : ContentInSelf p t) :
-    IsMeansFor p .inaction t ∧ Steady p t ∧ (∃ a, Performs p a t) ∧ ∀ a, ¬ ReallyDoes p a t :=
+    IsMeansFor p .calm t ∧ Steady p t ∧ (∃ a, Performs p a t) ∧ ∀ a, ¬ ReallyDoes p a t :=
   have s := bg_2_55 p t (fun o d => h.no_thought (bg_6_24 p o t d)) c
-  ⟨(bg_6_3_ascended p t h _).2 rfl, s, steady_inaction_in_action p t s⟩
+  ⟨bg_6_3_ascended p t h, s, steady_inaction_in_action p t s⟩
 
 /-- 6.3 with 5.21: whoever *stays* ascended does come to that contentment, and so to the inaction
-in action of `bg_6_3_inaction`. Uses `bg_5_21_self`. Bridge: `interp_2_55_marks`. -/
+in action of `bg_6_3_calm`. Uses `bg_5_21_self`. Bridge: `interp_2_55_marks`. -/
 theorem ascended_comes_to_inaction [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch04.Textual]
     [Ch05.Textual] [Textual] (p : Person) (t : Time) (h : ∀ t', t ≼ t' → Ascended p t') :
     ∃ t', t ≼ t' ∧ Steady p t' ∧ (∃ a, Performs p a t') ∧ ∀ a, ¬ ReallyDoes p a t' :=
   let ⟨t', l, c⟩ := bg_5_21_self p t (h t (Sorts.le_refl t)).unattached.objects
-  ⟨t', l, (bg_6_3_inaction p t' (h t' l) c).2⟩
-
-/-- 6.3: the two stages exclude each other. For the one who has ascended, action is no longer the
-means, so he no longer wishes to ascend. -/
-theorem bg_6_3_stages [Textual] (p : Person) (t : Time) (h : Ascended p t) :
-    ¬ WishesToAscend p t :=
-  fun w => nomatch (bg_6_3_ascended p t h .action).1 (bg_6_3_wishes p t w)
+  ⟨t', l, (bg_6_3_calm p t' (h t' l) c).2⟩
 
 /-! ## Block 2: self-mastery (6.5–6.9) -/
 
@@ -499,18 +527,17 @@ theorem bg_6_20 [Ch02.Textual] [Textual] (p : Person) (t : Time) (a : Absorption
   have d := (bg_2_66 p t h).2.2
   ⟨d, bg_6_23 p t d, bg_6_22 p t a, bg_2_70_happy p t h, bg_6_21_unswerving p t a⟩
 
-/-- 6.27, shortened: for one identified with Brahman, "untainted" need not be asked separately.
-Uses `Ch02.bg_2_72_no_relapse` and `Ch03.no_desire_no_sin`. -/
-theorem bg_6_27 [Ch02.Textual] [Ch03.Textual] [Textual] (p : Person) (t : Time)
+/-- 6.27, shortened: for one identified with Brahman, "untainted" need not be asked separately: he is steady, so
+has yoga, and has cast off sin. Uses `Ch05.bg_5_20` and `Ch02.steady_has_yoga`. Bridge: `interp_disciplined_is_yoga`. -/
+theorem bg_6_27 [Ch02.Textual] [Ch02.Interp] [Ch05.Textual] [Textual] (p : Person) (t : Time)
     (h : Peaceful p t) (r : ¬ GunaVocab.Predominates p .rajas t) (b : InBrahman p t) :
     ∃ t', t ≼ t' ∧ AbsoluteBliss p t' :=
-  Textual.bg_6_27 p t h r b (no_desire_no_sin p t fun o =>
-    ((bg_2_72_no_relapse p t b t (Sorts.le_refl t)).2 o).1)
+  Textual.bg_6_27 p t h r b (steady_has_yoga p t (Ch05.bg_5_20 p t b).1).2.2
 
 /-- 6.28 with 2.66: constant concentration, free of sin, leads to bliss, and with it to yoga and
 release. Uses `Ch02.bg_2_66`. Bridges: those of `yogi_is_released`. -/
 theorem bg_6_28 [Ch02.Textual] [Ch02.Interp] [Textual] [Interp] (p : Person) (t : Time)
-    (h : ∀ t', t ≼ t' → Practices p t') (n : ¬ IncursSin p t) :
+    (h : ∀ t', t ≼ t' → Practices p t') (n : FreeOfSin p t) :
     ∃ t', t ≼ t' ∧ AbsoluteBliss p t' ∧ Disciplined p t' ∧ Released p t' :=
   let ⟨t', l, b⟩ := Textual.bg_6_28 p t h n
   have d := (bg_2_66 p t' (bg_6_21_happy p t' b)).2.2
@@ -543,21 +570,23 @@ theorem bg_6_29_one_self
 
 /-! ## Block 5: Arjuna's two questions (6.33–6.45) -/
 
-/-- 6.33–36, the answer to "I do not see its steady continuance": constant practice, striving and
-dispassion lead to a controlled mind, then to yoga, and so to release.
+/-- 6.33–36, the answer to "I do not see its steady continuance": constant practice and
+dispassion lead to a controlled mind; and if it stays controlled, with striving, then to yoga, and so to release.
 Bridges: those of `yogi_is_released`. -/
 theorem bg_6_35_answer [Ch02.Textual] [Ch02.Interp] [Textual] [Interp] (p : Person) (t : Time)
     (h : ∀ t', t ≼ t' → Practices p t') (s : ∀ t', t ≼ t' → Strives p t')
-    (v : Dispassionate p t) : ∃ t', t ≼ t' ∧ Disciplined p t' ∧ Released p t' :=
+    (v : Dispassionate p t) : ∃ t₁, t ≼ t₁ ∧ MindControlled p t₁ ∧
+      ((∀ u, t₁ ≼ u → MindControlled p u) → ∃ t', t₁ ≼ t' ∧ Disciplined p t' ∧ Released p t') :=
   let ⟨t₁, l₁, m⟩ := bg_6_35 p t h v
-  let ⟨t₂, l₂, d⟩ := bg_6_36 p t₁ (s t₁ l₁) m
-  ⟨t₂, Sorts.le_trans l₁ l₂, d, (yogi_is_released p t₂ d).2.2.2.1⟩
+  ⟨t₁, l₁, m, fun c =>
+    let ⟨t₂, l₂, d⟩ := bg_6_36 p t₁ fun u l => ⟨s u (Sorts.le_trans l₁ l), c u l⟩
+    ⟨t₂, l₂, d, (yogi_is_released p t₂ d).2.2.2.1⟩⟩
 
 /-- 6.35 with 6.15 and 2.52, for Arjuna: once his mind is past delusion, constant practice alone
-brings him to peace in Krishna and to liberation. Uses `bg_2_52`. -/
+brings him to the peace that is in Krishna and to liberation. Uses `bg_2_52`. -/
 theorem bg_6_15_arjuna [Ch02.Textual] [Textual] (t : Time) (d : ¬ Deluded arjuna t)
     (h : ∀ t', t ≼ t' → Practices arjuna t') :
-    ∃ t', t ≼ t' ∧ Peaceful arjuna t' ∧ AbidesInKrishna arjuna t' ∧
+    ∃ t', t ≼ t' ∧ Peaceful arjuna t' ∧ HasPeaceInKrishna arjuna t' ∧
       ∃ u, t' ≼ u ∧ Released arjuna u :=
   let ⟨t₁, l₁, m⟩ := bg_6_35 _ t h (bg_2_52 t d)
   let ⟨t₂, l₂, r⟩ := bg_6_15 _ t₁ m fun _ l => h _ (Sorts.le_trans l₁ l)
@@ -618,17 +647,18 @@ theorem fallen_did_not_have_yoga [Ch02.Textual] [Ch02.Interp] [Textual] [Interp]
   ⟨n, fun d => n (yogi_is_released p t d).2.2.2.1⟩
 
 /-- 6.40–45, the whole answer to 6.37: whoever dies fallen from yoga meets no deplorable end, is born
-again with his wisdom restored, strives, and in the end is released. This also makes good 2.40's
-"no effort is wasted", which chapter 2 kept as data.
+again with his wisdom restored, and strives; and if he keeps striving, in the end he is purified and released. This also
+makes good 2.40's "no effort is wasted", which chapter 2 kept as data: the wisdom gained is not lost.
 Bridges: `interp_bg_6_yoga_is_good`, `interp_bg_6_highest_goal_releases`. -/
-theorem fallen_is_freed_in_the_end [Textual] [Interp] (p : Person) (t : Time) (e : AtLifesEnd p t)
+theorem fallen_is_freed_if_he_strives [Textual] [Interp] (p : Person) (t : Time) (e : AtLifesEnd p t)
     (f : FallenFromYoga p t) : (∀ t', t ≼ t' → ¬ DeplorableEnd p t') ∧
       ∃ t', t ≼ t' ∧ NewBodyAt p t t' ∧ RegainsWisdom p t' ∧ Strives p t' ∧
-        ∃ u, t' ≼ u ∧ ¬ IncursSin p u ∧ Released p u :=
+        ((∀ u, t' ≼ u → Strives p u) → ∃ u, t' ≼ u ∧ FreeOfSin p u ∧ Released p u) :=
   let ⟨t', h, l, b, n⟩ := fallen_is_born_again p t e f
   have ⟨w, s⟩ := bg_6_43 p t h t' e f l b n
-  let ⟨u, lu, i, g⟩ := bg_6_45 p t' s
-  ⟨bg_6_40 p t f, t', l, n, w, s, u, lu, i, interp_bg_6_highest_goal_releases p u g⟩
+  ⟨bg_6_40 p t f, t', l, n, w, s, fun k =>
+    let ⟨u, lu, i, g⟩ := bg_6_45 p t' k
+    ⟨u, lu, i, interp_bg_6_highest_goal_releases p u g⟩⟩
 
 /-! ## Block 6: the best of yogis (6.46–6.47) -/
 

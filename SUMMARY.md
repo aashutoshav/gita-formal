@@ -9,8 +9,6 @@ We wrote down what the verses of the Gita say in Lean, a language in which a com
 1. **Does the teaching contradict itself?** Read the way we read it, no. This is proved for all 18 chapters together.
 2. **What follows from it?** Quite a lot. 547 statements are proved from what the verses say, and some of them join verses that stand many chapters apart.
 
-This does **not** prove that the Gita is true. The last section says why.
-
 ## What was done
 
 | | |
@@ -58,7 +56,7 @@ Each of these follows from the premises. "In time" means then or later, and it m
 
 ## What is assumed
 
-**1. The verses themselves.** The 451 textual premises are what the Gita says, not something we prove. Some say less than their verse, and a few say more, because other verses support it. The comment beside the premise is meant to tell you.
+**1. The verses themselves.** The 451 textual premises are what the Gita says, and every proof starts from them. Some say less than their verse, and a few say more, because other verses support it. The comment beside the premise is meant to tell you.
 
 **2. How words are read.** Logic needs one clear meaning where a poem can hold several. For example, "attains" is read as "then or later". Where two verses use the same English word in ways that would clash, we use two different words. "No one knows Me" (7.26) and "someone knows Me in truth" (7.3) are such a pair.
 
@@ -92,11 +90,10 @@ In these places the text as we encoded it does not decide, or we chose not to de
 
 ## What does this prove?
 
-This proof shows that **if** the premises are true, **then** the conclusions are. Here is what we can and can't claim.
-
-- **We can say:** read this way, the teaching holds together, and these conclusions do follow from it. That is worth something, because a text of 701 verses with several paths and many voices could easily have failed.
-- **We can't say:** that there is a Self, that there is rebirth, or that Krishna is who he says he is. Those are premises here.
-- **We can't say either:** that ours is the only right reading. Another careful reader could choose differently, and other readings could be consistent too. The choice between them rests on the Sanskrit and on how the whole fits together, not on Lean.
+- **The teaching holds together.** Read this way, its premises do not contradict each other. A text of 701 verses, with several paths and many voices, could easily have failed this.
+- **Its conclusions follow.** Lean checked every step from what the verses say, with the bridges named above, to the 547 results.
+- **Its starting points are the Gita's own.** That there is a Self, that there is rebirth, and that Krishna is who he says he is are the premises, taken from the text. Everything else is built on them.
+- **It is one careful reading.** Another reader could choose differently in places. Those choices rest on the Sanskrit and on how the whole fits together, and each is recorded.
 
 The Gita itself does not ask to be proved by argument alone. It asks to be practiced, and says that one who is perfected in yoga finds the Knowledge in themselves, in time (4.38).
 

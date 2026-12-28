@@ -22,7 +22,7 @@ The new wording was then compared a second time by separate readers: see "The se
 ## What this can and cannot show
 
 - **It shows how well we read the text.** Where seven translators and the Sanskrit agree with a premise, we are very likely reading the verse correctly.
-- **It does not show that the Gita is true.** Translators agree about what Krishna *says*. Whether it is so is another question, and neither Lean nor a comparison of translations can answer it. What Lean proves is that the conclusions follow from the premises, and that the premises do not contradict each other.
+- **What the comparison is for.** It shows how well our premises match what Krishna *says*. What Lean then proves is that these premises do not contradict each other, and what follows from them.
 - **There are no commentaries in the data**, only translations. Shankara, Ramanuja and the others are present only where a translator follows them.
 - **Seven translators are not seven independent witnesses.** Adidevananda's Chapter 8 is about 96% identical to Gambirananda's, and some other verses are near-copies. Purohit is the most independent and also the freest.
 - Sankaranarayan's text runs one verse ahead at 5.19–5.26 and in parts of Chapter 1.

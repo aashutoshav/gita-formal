@@ -1,3 +1,4 @@
+import Gita.Ch01
 import Gita.Ch02
 import Gita.Ch03
 import Gita.Ch04
@@ -16,10 +17,10 @@ import Gita.Ch16
 import Gita.Ch17
 
 /-!
-# Consistency of the premises of chapters 2 to 17
+# Consistency of the premises of chapters 1 to 17
 
-Every premise of `Ch02` to `Ch17`, textual and interpretive, holds in the concrete worlds built
-here, so no contradiction follows from them (`Ch17.consistent`).
+Every premise of `Ch01` to `Ch17`, textual and interpretive, holds in the concrete worlds built
+here, so no contradiction follows from them (`Ch01.consistent`; without chapter 1, `Ch17.consistent`).
 
 The world has four persons: Krishna, Arjuna, an unnamed sage, and a stranger who worships other
 deities. At any time a person may be *lost*: deluded, seeking results and subject to rebirth,
@@ -92,6 +93,10 @@ The construction takes time, the Selves, and who is lost when as parameters, whi
 * `faith_by_birth_is_open`: everyone's faith can be the same at all times, and it can change. Someone driven by desire can sacrifice to the gods with sattvic faith.
 * `sattvic_deed_is_not_release_model`: Arjuna's sacrifice, gift and austerity were sattvic, and he died bound by sattva and was born again.
 * `lower_kinds_model`: the rajasic and tamasic kinds, the harsh ascetics of 17.5–6 and deeds without faith all occur. The harsh ascetic is later released.
+* `despondent_then_free_model`: Arjuna holds every step of his argument of chapter 1, sorrows and lays down his bow; later, in the same body, he holds none of it and fights without sin.
+* `sincere_refusal_model`: he desires neither victory, nor a kingdom, nor pleasures (1.32), and still desires something, refuses and sins.
+* `greedy_warrior_model`: he fights out of greed and sins (1.45), and fights the same battle with equanimity and does not. So chapters 2 to 17 do not say that the killing is sinless in itself.
+* `family_chain_is_open`: each step about the ruin of the family (1.38–44) can be true, and each can be false.
 * `goal_link_is_an_assumption`: with everything except the bridge of chapter 15, someone at the highest Goal has not attained Krishna yet, and the other way round. So the
   verses as encoded do not prove that the two are one.
 * `no_return_alone_is_not_release`: a world where every premise of chapters 2 to 17 holds except the two
@@ -170,6 +175,15 @@ structure Params where
   earlier_body : bodyOf .arjuna earlier ≠ bodyOf .arjuna now
   /-- However late it gets after the earlier moment, a time when Arjuna is free lies ahead (4.3, 7.23). -/
   arjuna_destined : ∀ t', le earlier t' → ∃ u, le t' u ∧ ¬ lost .arjuna u
+  /-- When Arjuna fights although lost and in the phase of sin. Never, except in `greedy_warrior_model`. -/
+  eager : T → Prop := fun _ => False
+  /-- Who is greedy, and when: the lost, except in `greedy_warrior_model`. -/
+  greedy : Pers → T → Prop := lost
+  greedy_lost : ∀ {p t}, greedy p t → lost p t := by exact fun h => h
+  unturned_greedy : ∀ {p t}, ¬ turned p t → lost p t → greedy p t := by exact fun _ h => h
+  /-- Which of the two objects the lost dwell on and desire: both, except in `sincere_refusal_model`. -/
+  wants : Bool → Prop := fun _ => True
+  wants_first : wants false := by exact trivial
 
 /-- What two bridges of chapters 4 and 6 need: those who have arrived are free. Only `no_return_alone_is_not_release` uses a world that lacks it. -/
 def Params.ArrivedFree (P : Params) : Prop :=
@@ -196,7 +210,7 @@ theorem Params.mood_hopeless {p : Pers} {t : P.T} (h : ¬ (∀ t', P.le t t' →
   Atman := P.A
   Body := Bool
   Contact := Unit
-  Obj := Unit
+  Obj := Bool
 
 /-- Case analysis on an entity, with the sorts passed implicitly. -/
 @[reducible] def onEntity [Sorts] (self : Atman → Prop) (body : Body → Prop)
@@ -241,10 +255,10 @@ theorem Params.mood_hopeless {p : Pers} {t : P.T} (h : ¬ (∀ t', P.le t t' →
   Occasion := fun p a _ => a = .work ∨ (p = .arjuna ∧ a = .battle)
   Performs := fun p a t =>
     a = .work ∨ (p = .krishna ∧ a = .classification) ∨
-      (p = .arjuna ∧ a = .battle ∧ (P.lost p t → P.phase t = true))
+      (p = .arjuna ∧ a = .battle ∧ (P.lost p t → P.phase t = true ∨ P.eager t))
   Ought := fun p a _ => a = .work ∨ (p = .arjuna ∧ a = .battle)
   SlainIn := fun p a _ => p = .stranger ∧ a = .battle
-  WinsIn := fun p a t => p = .arjuna ∧ a = .battle ∧ (P.lost p t → P.phase t = true)
+  WinsIn := fun p a t => p = .arjuna ∧ a = .battle ∧ (P.lost p t → P.phase t = true ∨ P.eager t)
   AttainsHeaven := fun _ => False
   EnjoysEarth := fun p => p = .arjuna
   IncursSin := fun p t => P.lost p t ∧ P.phase t = false
@@ -272,10 +286,10 @@ theorem Params.mood_hopeless {p : Pers} {t : P.T} (h : ¬ (∀ t', P.le t t' →
   Steady := fun p t => ¬ P.lost p t
   Disciplined := fun p t => ¬ P.lost p t
   ContentInSelf := fun p t => ¬ P.lost p t
-  DwellsOn := fun p _ t => P.lost p t
-  AttachedTo := fun p _ t => P.lost p t
-  Desires := fun p _ t => P.lost p t ∧ P.mood p t = .rajas
-  Taste := fun p _ t => P.lost p t ∧ P.mood p t = .rajas
+  DwellsOn := fun p o t => P.lost p t ∧ P.wants o
+  AttachedTo := fun p o t => P.lost p t ∧ P.wants o
+  Desires := fun p o t => P.lost p t ∧ P.mood p t = .rajas ∧ P.wants o
+  Taste := fun p o t => P.lost p t ∧ P.mood p t = .rajas ∧ P.wants o
   Longs := fun p t => P.lost p t
   Perturbed := fun p t => P.lost p t
   Fearful := fun p t => P.lost p t
@@ -646,7 +660,7 @@ alms. -/
     (CastByKrishna := fun p t => ¬ P.turned p t ∧ P.dying p t)
     (InDemoniacWomb := fun p _ => P.embodied p)
     (InLowerState := fun p t => P.lost p t)
-    (Greedy := fun p t => P.lost p t)
+    (Greedy := P.greedy)
     (OughtToForsake := fun p _ _ => p ≠ .krishna)
     (PracticesOwnGood := fun p t => ¬ P.lost p t)
     (CastsAsideScripture := C)
@@ -750,7 +764,7 @@ theorem textual : @Ch02.Textual (world P) := by
   case bg_2_72_undeluded => exact fun _ _ h _ l => P.freed_for_good h l
   -- "from A arises B": here B already holds at the same moment
   case bg_2_62_attachment => exact fun _ _ t h => ⟨t, P.le_refl t, h⟩
-  case bg_2_62_desire => exact fun _ _ _ h => let ⟨t', l, h', f⟩ := P.lost_sins h; ⟨t', l, h', P.mood_sin h' f⟩
+  case bg_2_62_desire => exact fun _ _ _ h => let ⟨t', l, h', f⟩ := P.lost_sins h.1; ⟨t', l, h', P.mood_sin h' f, h.2⟩
   case bg_2_62_anger => exact fun _ _ t h => ⟨t, P.le_refl t, h.1⟩
   case bg_2_63_delusion => exact fun _ t h => ⟨t, P.le_refl t, h⟩
   case bg_2_63_memory => exact fun _ t h => ⟨t, P.le_refl t, h⟩
@@ -758,19 +772,19 @@ theorem textual : @Ch02.Textual (world P) := by
   case bg_2_63_ruin => exact fun _ t h => ⟨t, P.le_refl t, h⟩
   case bg_2_71 => exact fun _ _ h => @Ch02.Relinquished.no_longing (world P) _ _ h
   case bg_2_72_state => exact fun _ _ h => @Ch02.Relinquished.no_longing (world P) _ _ h
-  case bg_2_43_desire => exact fun _ _ h => ⟨(), h⟩
-  case bg_2_57 => exact fun _ _ h _ => h ()
-  case bg_2_59_taste => exact fun _ _ a h => ⟨(), Classical.not_not.1 h, a (Classical.not_not.1 h)⟩
+  case bg_2_43_desire => exact fun _ _ h => ⟨false, h.1, h.2, P.wants_first⟩
+  case bg_2_57 => exact fun _ _ h _ x => h false ⟨x, P.wants_first⟩
+  case bg_2_59_taste => exact fun _ _ a h => ⟨false, Classical.not_not.1 h, a (Classical.not_not.1 h), P.wants_first⟩
   case bg_2_53 => exact fun _ h _ e => absurd e h
   case bg_2_33_sin =>
     intro t _ n
     have n : ¬ (P.lost .arjuna t → P.phase t = true) :=
-      fun h => n (.inr (.inr ⟨rfl, rfl, h⟩))
+      fun h => n (.inr (.inr ⟨rfl, rfl, fun l => .inl (h l)⟩))
     exact Classical.not_imp.1 n |>.imp id (by simp)
   case bg_2_34 =>
     intro t _ n
     have n : ¬ (P.lost .arjuna t → P.phase t = true) :=
-      fun h => n (.inr (.inr ⟨rfl, rfl, h⟩))
+      fun h => n (.inr (.inr ⟨rfl, rfl, fun l => .inl (h l)⟩))
     exact Classical.not_imp.1 n |>.imp id (by simp)
   case bg_2_50 =>
     intro p t y
@@ -812,7 +826,7 @@ macro "compute₃" : tactic => `(tactic| simp_all [world, agency, cosmos, sorts,
 theorem unattached_iff (p : Pers) (t : P.T) :
     @Ch03.Unattached (world P) p t ↔ ¬ P.lost p t :=
   ⟨fun u => free_of_results (@Ch03.Unattached.results (world P) p t u),
-   fun h => @Ch03.Unattached.mk (world P) p t (fun _ => h) (fun _ x => h x.1)⟩
+   fun h => @Ch03.Unattached.mk (world P) p t (fun _ x => h x.1) (fun _ x => h x.1)⟩
 
 theorem textual₃ : @Ch03.Textual (world P) (gunas P) (action P) := by
   apply @Ch03.Textual.mk (world P) (gunas P) (action P)
@@ -839,8 +853,8 @@ theorem textual₃ : @Ch03.Textual (world P) (gunas P) (action P) := by
   case bg_3_29 => exact fun _ _ h => ⟨.battle, h, nofun⟩
   case bg_3_31 => exact fun p t h => free_of_results (@Ch03.Teaching.no_expectation (world P) (action P) p t (h t (P.le_refl t)))
   case bg_3_43 => exact fun _ t _ s => ⟨t, P.le_refl t, fun _ d => s d.1⟩
-  case bg_3_37_sin => exact fun _ _ h => ⟨(), h.1, P.mood_sin h.1 h.2⟩
-  case bg_3_37_rajas => exact fun _ _ _ h => h.2.symm
+  case bg_3_37_sin => exact fun _ _ h => ⟨false, h.1, P.mood_sin h.1 h.2, P.wants_first⟩
+  case bg_3_37_rajas => exact fun _ _ _ h => h.2.1.symm
   all_goals (intros; compute₃)
 
 theorem interp₃ : @Ch03.Interp (world P) (gunas P) (action P) := by
@@ -872,7 +886,7 @@ theorem textual₄ :
   case bg_4_14_knower => exact fun _ _ h => h
   case bg_4_18 => exact fun _ _ h _ => ⟨h, h⟩
   case bg_4_19 =>
-    exact fun _ d _ t h => let ⟨t', _, h', f⟩ := P.lost_sins h; d () t' ⟨h', P.mood_sin h' f⟩
+    exact fun _ d _ t h => let ⟨t', _, h', f⟩ := P.lost_sins h; d false t' ⟨h', P.mood_sin h' f, P.wants_first⟩
   case bg_4_20 => exact fun _ _ _ h _ => h
   case bg_4_23 => exact fun _ _ _ h _ _ _ _ => h
   case bg_4_24 => exact fun _ t h => ⟨t, P.le_refl t, h⟩
@@ -914,7 +928,7 @@ theorem textual₅ :
   case bg_5_18 => exact fun _ l => ⟨P.start, fun t' _ => l t'⟩
   case bg_5_19 => exact fun _ _ h => h
   case bg_5_20 => exact fun _ _ h e => absurd e h
-  case bg_5_21_self => exact fun _ t h => ⟨t, P.le_refl t, h ()⟩
+  case bg_5_21_self => exact fun _ t h => ⟨t, P.le_refl t, fun x => h false ⟨x, P.wants_first⟩⟩
   case bg_5_21_undying =>
     exact fun _ t h => ⟨t, P.le_refl t, fun _ l => P.freed_for_good h l⟩
   case bg_5_22_sorrow => exact fun _ _ => trivial
@@ -1017,7 +1031,7 @@ theorem textual₇ : @Ch07.Textual (world P) (devotion P) (action P) (knowledge 
   case bg_7_18_self => exact fun _ _ _ h => h
   case bg_7_18_set => exact fun _ _ d _ => d
   case bg_7_19 => exact fun _ _ h => let ⟨u, l, a⟩ := P.arrives h; ⟨u, l, a, P.freed_for_good h l⟩
-  case bg_7_20 => exact fun _ _ h => ⟨(), not_destined_lost P h, P.mood_hopeless h⟩
+  case bg_7_20 => exact fun _ _ h => ⟨false, not_destined_lost P h, P.mood_hopeless h, P.wants_first⟩
   case bg_7_22 => exact fun _ _ t _ _ _ => P.recurs t true
   case bg_7_23_limited =>
     exact fun _ _ t _ => let ⟨t', l, h⟩ := P.recurs t false
@@ -1332,7 +1346,7 @@ theorem interp₁₄ : @Ch14.Interp (world P) (knower P) (quality P) :=
 theorem textual₁₅ : @Ch15.Textual (world P) (devotion P) (action P) (meditation P) (seeker P) (knower P) (supreme P) := by
   apply @Ch15.Textual.mk (world P) (devotion P) (action P) (meditation P) (seeker P) (knower P) (supreme P)
   case bg_15_1 => exact fun _ _ h => h
-  case bg_15_4 => exact fun _ _ n h => ⟨n, h ()⟩
+  case bg_15_4 => exact fun _ _ n h => ⟨n, fun x => h false ⟨x, P.wants_first⟩⟩
   case bg_15_4_refuge => exact fun _ _ h => h.1
   case bg_15_5 => exact fun _ _ h => P.reaches <|
     (@Ch15.MarksOfUndeluded.undeluded (world P) (knower P) _ _ h)
@@ -1379,7 +1393,7 @@ theorem textual₁₆_of (E : Pers → Deed → Prop) (C : Pers → P.T → Prop
   case bg_16_5_arjuna => exact Destined.later P.arjuna_destined P.earlier_le
   case bg_16_7_knows => exact fun _ _ h n => n (P.unturned h).1
   case bg_16_7_lacks => exact fun _ _ h => ⟨fun n => n (P.unturned h).1, fun n => n (P.unturned h).1, fun n => n (P.unturned h).1⟩
-  case bg_16_10_desire => exact fun _ _ h => ⟨(), P.unturned h⟩
+  case bg_16_10_desire => exact fun _ _ h => ⟨false, (P.unturned h).1, (P.unturned h).2, P.wants_first⟩
   case bg_16_10_notions => exact fun _ _ h => ⟨fun n => n (P.unturned h).1, fun n => n (P.unturned h).1, (P.unturned h).1⟩
   case bg_16_15 => exact fun _ _ h => (P.unturned h).1
   case bg_16_16_engrossed => exact fun _ _ h => (P.unturned h).1
@@ -1391,10 +1405,10 @@ theorem textual₁₆_of (E : Pers → Deed → Prop) (C : Pers → P.T → Prop
     let ⟨t', l, b⟩ := dying_returns P x e
     ⟨⟨h, e.resolve_left fun n => n x⟩, t', l, b, P.lost_embodied x⟩
   case bg_16_20 => exact fun _ t _ _ h _ => ⟨t, P.le_refl t, h⟩
-  case bg_16_21_gate => exact fun _ _ h => ⟨.greed, (P.unturned h.1).1⟩
-  case bg_16_21_greed => exact fun _ t h => ⟨t, P.le_refl t, h⟩
+  case bg_16_21_gate => exact fun _ _ h => ⟨.greed, P.unturned_greedy h.1 (P.unturned h.1).1⟩
+  case bg_16_21_greed => exact fun _ t h => ⟨t, P.le_refl t, P.greedy_lost h⟩
   case bg_16_21_ought => exact fun _ _ _ h => h
-  case bg_16_22_good => exact fun _ t h => h t (P.le_refl t) .greed
+  case bg_16_22_good => exact fun _ t h => h t (P.le_refl t) .anger
   case bg_16_22_goal => exact fun _ _ _ h => P.reaches h
   case bg_16_23 => exact fun _ _ _ ⟨_, d⟩ n => n d.1
   case bg_16_24_enjoined => exact fun a _ h _ => (i a h).elim (fun e => .inr ⟨rfl, e⟩) .inl
@@ -1706,7 +1720,7 @@ theorem finite_model : ∃ W : World, Holds W ∧ Listable W.Time ∧ Listable W
   have perss : Listable Pers := ⟨[.krishna, .arjuna, .sage, .stranger], by intro p; cases p <;> simp⟩
   have deeds : Listable Deed := ⟨[.battle, .alms, .work, .classification], by intro p; cases p <;> simp⟩
   have units : Listable Unit := ⟨[()], by simp⟩
-  exact ⟨world (twoEras Pers id), holds _ (twoEras_regular _ _), times, perss, bools, units, units, perss, deeds⟩
+  exact ⟨world (twoEras Pers id), holds _ (twoEras_regular _ _), times, perss, bools, units, bools, perss, deeds⟩
 
 theorem linear_time_model : ∃ W : World, Holds W ∧
     (∀ t t', W.le t t' → W.le t' t → t = t') ∧ ∀ t t', W.le t t' ∨ W.le t' t :=
@@ -1750,8 +1764,8 @@ theorem not_degenerate : ∃ (W : World) (R : Reading W), AllHold W R ∧
     ⟨Pers.sage, (true, true), true, ⟨nofun, rfl⟩, h, relinquished (twoEras Pers id) _ _ h,
       karma_yoga (twoEras Pers id) _ _ h, .inl h⟩,
     ⟨(false, false), .inl ⟨rfl, rfl⟩, rfl⟩,
-    ⟨(false, true), .inr (.inr ⟨rfl, rfl, fun _ => rfl⟩), fun _ _ => rfl⟩,
-    ⟨Pers.arjuna, (), (false, false), .inl ⟨rfl, rfl⟩, .inl ⟨rfl, rfl⟩, rfl⟩⟩
+    ⟨(false, true), .inr (.inr ⟨rfl, rfl, fun _ => .inl rfl⟩), fun _ _ => rfl⟩,
+    ⟨Pers.arjuna, false, (false, false), ⟨.inl ⟨rfl, rfl⟩, trivial⟩, .inl ⟨rfl, rfl⟩, rfl⟩⟩
 
 /-- Arjuna can do all he is told. Once lost and sinning, he now has the battle before him and
 fights: in karma-yoga, unattached, following 3.30, with steady wisdom and Knowledge, all actions
@@ -1798,7 +1812,7 @@ theorem fallen_yogi_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
   ⟨world (twoEras Pers id), reading _, all_hold _ (twoEras_regular _ _), (false, true), fun _ => rfl,
     .inr rfl, @Ch06.FallenFromYoga.mk (world (twoEras Pers id)) (knowledge _) (meditation _) _ _
       nofun (fun n => n l) ⟨l, d⟩,
-    l, ⟨(), l, rfl⟩, ⟨false, ⟨nofun, rfl⟩, fun w => nomatch w.2⟩, h, h⟩
+    l, ⟨false, l, rfl, trivial⟩, ⟨false, ⟨nofun, rfl⟩, fun w => nomatch w.2⟩, h, h⟩
 
 /-- 7.18 as encoded does not decide between one Self and many. Here no two persons share a Self, and
 yet Arjuna has Knowledge and adores Krishna, who holds him to be the Self itself. -/
@@ -1836,7 +1850,7 @@ theorem sinner_devotee_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
   have d : Destined (twoEras Pers id) .arjuna (false, false) :=
     fun _ _ => ⟨(true, false), fun _ => rfl, h⟩
   ⟨world (twoEras Pers id), reading _, all_hold _ (twoEras_regular _ _),
-    ⟨(false, false), fun _ => rfl, ⟨l, rfl⟩, ⟨l, rfl⟩, ⟨(), l, rfl⟩,
+    ⟨(false, false), fun _ => rfl, ⟨l, rfl⟩, ⟨l, rfl⟩, ⟨false, l, rfl, trivial⟩,
       @Ch07.SoleDevotion.mk (world (twoEras Pers id)) (devotion _) (seeker _) _ _ d (fun n => n d), d⟩,
     h, h, fun x => h x.1, h⟩
 
@@ -1859,7 +1873,7 @@ theorem grace_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
   have d : Destined (twoEras Pers id) .arjuna (false, false) :=
     fun _ _ => ⟨(true, false), fun _ => rfl, h⟩
   ⟨world (twoEras Pers id), reading _, all_hold _ (twoEras_regular _ _),
-    ⟨(false, false), fun _ => rfl, fun _ i => d.later i, d, d, d, ⟨(), l, rfl⟩, l, fun n => n l, fun n => n l⟩,
+    ⟨(false, false), fun _ => rfl, fun _ i => d.later i, d, d, d, ⟨false, l, rfl, trivial⟩, l, fun n => n l, fun n => n l⟩,
     h, h, h, h, fun _ => nofun⟩
 
 /-- 11.24, 11.32–34 and 11.54 are not empty, and fit together. Arjuna, devoted to Krishna alone, once saw the cosmic
@@ -1880,7 +1894,7 @@ theorem vision_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
   have d : Destined (twoEras Pers id) .arjuna (false, false) :=
     fun _ _ => ⟨(true, false), fun _ => rfl, h⟩
   ⟨world (twoEras Pers id), reading _, all_hold _ (twoEras_regular _ _),
-    ⟨(false, false), fun _ => rfl, d, sole_devotion _ d, l, ⟨(), l, rfl⟩, fun n => n l⟩,
+    ⟨(false, false), fun _ => rfl, d, sole_devotion _ d, l, ⟨false, l, rfl, trivial⟩, fun n => n l⟩,
     ⟨h, h, .inr (.inr ⟨rfl, rfl, fun e => absurd e h⟩), ⟨rfl, rfl, fun e => absurd e h⟩, h⟩,
     Pers.stranger, (false, false), nofun, rfl, ⟨rfl, rfl⟩, by
       rintro (x | ⟨x, _⟩ | ⟨_, _, x⟩)
@@ -1905,7 +1919,7 @@ theorem deliverance_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
     ⟨(false, false), fun _ => rfl,
       @Ch12.AbsorbedInKrishna.mk (world (twoEras Pers id)) (devotion _) (action _) (meditation _) (seeker _) _ _
         (fun _ _ => d) (sole_devotion _ d) d,
-      ⟨(), l, rfl⟩, fun n => n l, fun m =>
+      ⟨false, l, rfl, trivial⟩, fun n => n l, fun m =>
         @Ch12.UnmanifestMeditator.controlled (world (twoEras Pers id)) (renunciation _) (devotee _) _ _ m l⟩,
     h, h⟩
 
@@ -1931,7 +1945,7 @@ theorem dear_warrior_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
       @Ch12.BeyondGoodAndBad.mk (world (twoEras Pers id)) (devotion _) (devotee _) _ _
         h h (fun _ => h) (fun e => absurd e h) d,
       @Ch12.SameToAll.mk (world (twoEras Pers id)) (devotion _) (renunciation _) (devotee _) _ _
-        h h (fun _ => h) (fun e => absurd e h) (fun _ => h) h h h h h d⟩,
+        h h (fun _ => h) (fun e => absurd e h) (fun _ x => h x.1) h h h h h d⟩,
     d, .inr ⟨rfl, rfl⟩, .inr (.inr ⟨rfl, rfl, fun e => absurd e h⟩), ⟨rfl, rfl, fun e => absurd e h⟩, rfl⟩
 
 /-- 12.20 is about seekers too. Arjuna, a faithful devotee following the "nectar" of 12.13–19 but still desiring and not
@@ -1943,7 +1957,7 @@ theorem seeker_is_very_dear_model : ∃ (W : World) (R : Reading W), AllHold W R
   have l : (twoEras Pers id).lost .arjuna (false, false) := .inl ⟨rfl, rfl⟩
   have d : Destined (twoEras Pers id) .arjuna (false, false) :=
     fun _ _ => ⟨(true, false), fun _ => rfl, by simp⟩
-  ⟨world (twoEras Pers id), reading _, all_hold _ (twoEras_regular _ _), (false, false), d, nofun, d, ⟨(), l, rfl⟩,
+  ⟨world (twoEras Pers id), reading _, all_hold _ (twoEras_regular _ _), (false, false), d, nofun, d, ⟨false, l, rfl, trivial⟩,
     fun n => n l, d⟩
 
 /-- The ladder of 12.8–11 is open to all, but nothing says that everyone takes a step on it. The stranger never has the mind
@@ -1991,7 +2005,7 @@ theorem field_knower_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
   ⟨world (twoEras Pers id), reading _, all_hold _ (twoEras_regular _ _),
     ⟨(false, true), fun _ => rfl, .inr rfl, l, false, ⟨nofun, rfl⟩, fun w => nomatch w.2⟩,
     @Ch13.MarksOfKnowledge.mk (world (twoEras Pers id)) (devotion _) (seeker _) (devotee _) (knower _) _ _
-      (fun _ => h) h h h h h (fun _ => h) (fun e => absurd e h) (sole_devotion _ (.of_freed h)),
+      (fun _ => h) h h h h h (fun _ x => h x.1) (fun e => absurd e h) (sole_devotion _ (.of_freed h)),
     h, ⟨false, nofun, rfl⟩, ⟨.sattva, rfl⟩, h, .inr (.inr ⟨rfl, rfl, fun e => absurd e h⟩), id⟩
 
 /-- 13.26 is not empty. Arjuna once only followed what he had heard, desiring, without Knowledge and without the realization of 13.13.
@@ -2004,7 +2018,7 @@ theorem hearer_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
   have l : (twoEras Pers id).lost .arjuna (false, false) := .inl ⟨rfl, rfl⟩
   have h : ¬ (twoEras Pers id).lost .arjuna (true, false) := by simp
   ⟨world (twoEras Pers id), reading _, all_hold _ (twoEras_regular _ _),
-    ⟨(false, false), fun _ => rfl, fun _ _ => ⟨(true, false), fun _ => rfl, h⟩, ⟨(), l, rfl⟩, fun n => n l, fun n => n l⟩,
+    ⟨(false, false), fun _ => rfl, fun _ _ => ⟨(true, false), fun _ => rfl, h⟩, ⟨false, l, rfl, trivial⟩, fun n => n l, fun n => n l⟩,
     h, h⟩
 
 /-- 8.25 is not empty. Arjuna once died as a practicing yogi and by the dark course, was born in a new
@@ -2043,7 +2057,7 @@ theorem freed_in_this_life_model : ∃ (W : World) (R : Reading W), AllHold W R 
       · exact absurd x (Nat.not_lt.2 (Nat.le_add_left 3 t))
       · exact nomatch x⟩
   ⟨world (line Pers id), reading _, all_hold _ (line_regular _ _), Nat.le_total,
-    (2 : Nat), (by decide : (2 : Nat) ≤ 3), ⟨l, rfl⟩, ⟨(), l, rfl⟩, fun n => n l,
+    (2 : Nat), (by decide : (2 : Nat) ≤ 3), ⟨l, rfl⟩, ⟨false, l, rfl, trivial⟩, fun n => n l,
     @Ch06.FallenFromYoga.mk (world (line Pers id)) (knowledge _) (meditation _) _ _
       nofun (fun n => n l) ⟨l, d⟩,
     ⟨true, fun (t : Nat) (i : 2 ≤ t) =>
@@ -2125,7 +2139,7 @@ theorem death_in_each_quality_model (g : Guna) : ∃ (W : World) (R : Reading W)
   have h : ¬ (withQualities g .sattva).lost .arjuna (true, false) := by simp
   ⟨world (withQualities g .sattva), reading _, all_hold _ (twoEras_regular Pers id),
     ⟨(false, true), fun _ => rfl, .inr rfl, fun n => n l, rfl, ⟨l, rfl⟩,
-      fun e _ d => (nomatch (e.symm.trans d.2 : Guna.sattva = Guna.rajas)), false, ⟨nofun, rfl⟩, fun w => nomatch w.2⟩, h, h⟩
+      fun e _ d => (nomatch (e.symm.trans d.2.1 : Guna.sattva = Guna.rajas)), false, ⟨nofun, rfl⟩, fun w => nomatch w.2⟩, h, h⟩
 
 /-- 14.22–25 are not empty, whichever quality predominates, and they fit a warrior. Arjuna has all the marks of one beyond the qualities.
 A quality, tamas for example, still predominates in him and its signs still appear, delusion included; he is not deluded and does not
@@ -2229,14 +2243,15 @@ theorem prepared_arjuna_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
   have h : ¬ (twoEras Pers id).lost .arjuna (true, false) := by simp
   have d : Destined (twoEras Pers id) .arjuna (false, true) := fun _ _ => ⟨(true, false), fun _ => rfl, h⟩
   ⟨world (twoEras Pers id), reading _, all_hold _ (twoEras_regular _ _),
-    ⟨(false, true), fun _ => rfl, .inr rfl, ⟨(), l, rfl⟩, d, l, fun n => n l, ⟨false, ⟨nofun, rfl⟩, fun w => nomatch w.2⟩, nofun⟩,
-    ⟨@Ch15.MarksOfUndeluded.mk (world (twoEras Pers id)) (knower _) _ _ h h (fun _ => h) h (fun _ x => h x.1) (fun e => absurd e h),
+    ⟨(false, true), fun _ => rfl, .inr rfl, ⟨false, l, rfl, trivial⟩, d, l, fun n => n l, ⟨false, ⟨nofun, rfl⟩, fun w => nomatch w.2⟩, nofun⟩,
+    ⟨@Ch15.MarksOfUndeluded.mk (world (twoEras Pers id)) (knower _) _ _ h h (fun _ x => h x.1) h (fun _ x => h x.1) (fun e => absurd e h),
       h, h, .of_freed h, fun _ x => h x.1, .inr ⟨rfl, rfl⟩, .inr (.inr ⟨rfl, rfl, fun e => absurd e h⟩)⟩,
     Pers.sage, ⟨nofun, by simp⟩, fun x => x.2 rfl⟩
 
 /-- `twoEras`, except that Arjuna had not turned to Krishna in the first era, and so was one of the demoniac. -/
 @[reducible] def lateTurn : Params :=
   { twoEras Pers id with
+    unturned_greedy := fun _ l => l
     turned := fun p t => p ≠ .stranger ∧ (p = .arjuna → t.1 = true)
     turned_destined := fun h _ _ => ⟨(true, false), fun _ => rfl, by simp [h.1]⟩
     unturned := by
@@ -2286,7 +2301,7 @@ theorem divine_warrior_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
         · exact n
         · exact n,
       ⟨rfl, .inl rfl⟩, .inr ⟨rfl, rfl⟩, .inr (.inr ⟨rfl, rfl, fun e => absurd e h⟩), fun r => h r.1⟩,
-    Pers.stranger, (), nofun, .inr rfl, rfl⟩
+    Pers.stranger, false, nofun, .inr rfl, rfl, trivial⟩
 
 /-- Chapter 16 does not say that scripture enjoins the battle. Here everything holds, the battle falls to Arjuna and he ought to fight it, and scripture enjoins nothing. -/
 theorem scripture_silent_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
@@ -2320,7 +2335,7 @@ theorem scripture_question_is_open :
   ⟨⟨world (withQualities .sattva .sattva), reading _, all_hold _ (twoEras_regular Pers id),
       ⟨Pers.arjuna, (false, true),
         @Ch17.AskedAbout.mk (world (withQualities .sattva .sattva)) (knowledge _) (nature _) (faith _) _ _ l nofun ⟨.gods, .inl rfl, rfl⟩,
-        rfl, ⟨.inl rfl, rfl⟩, fun _ d => (nomatch (d.2 : Guna.sattva = Guna.rajas))⟩,
+        rfl, ⟨.inl rfl, rfl⟩, fun _ d => (nomatch (d.2.1 : Guna.sattva = Guna.rajas))⟩,
       fun _ _ c n => n c⟩,
     ⟨world (twoEras Pers id), _, all_hold_with _ (twoEras_regular _ _) (fun _ _ => True) (twoEras Pers id).mood,
       Pers.arjuna, (true, false),
@@ -2341,7 +2356,7 @@ theorem faith_by_birth_is_open :
   have n : ¬ Destined (twoEras Pers id) .stranger (false, true) :=
     fun d => let ⟨_, _, h⟩ := d _ id; h (.inr rfl)
   ⟨⟨world (twoEras Pers id), _, all_hold_with _ (twoEras_regular _ _) (twoEras Pers id).lost (fun _ _ => .sattva), fun _ _ _ _ => Iff.rfl,
-      Pers.stranger, (), (false, true), n, ⟨.inr rfl, rfl⟩, rfl, rfl, ⟨.inr rfl, rfl⟩⟩,
+      Pers.stranger, false, (false, true), n, ⟨.inr rfl, rfl, trivial⟩, rfl, rfl, ⟨.inr rfl, rfl⟩⟩,
     ⟨world (twoEras Pers id), reading _, all_hold _ (twoEras_regular _ _), (false, true), fun _ => rfl, rfl, nofun, rfl, nofun⟩⟩
 
 /-- **A sattvic deed is not yet release** (17.11, 17.17, 17.20 with 14.6). Arjuna once, aspiring to liberation, sacrificed, gave and practiced austerity in the sattvic way, with sattva
@@ -2360,7 +2375,7 @@ theorem sattvic_deed_is_not_release_model : ∃ (W : World) (R : Reading W), All
     @Ch17.SattvicGift.mk (world (withQualities .sattva .sattva)) (faith _) _ _ _ rfl (.inl rfl) trivial trivial rfl,
     @Ch17.SattvicAusterity.mk (world (withQualities .sattva .sattva)) (knowledge _) (devotee _) (knower _) (nature _) (faith _) _ _ _
       (fun _ => rfl) nofun x (fun _ => rfl),
-    rfl, fun _ d => (nomatch (d.2 : Guna.sattva = Guna.rajas)), ⟨l, rfl⟩, .inr rfl, fun n => n l, false, ⟨nofun, rfl⟩, fun w => nomatch w.2⟩
+    rfl, fun _ d => (nomatch (d.2.1 : Guna.sattva = Guna.rajas)), ⟨l, rfl⟩, .inr rfl, fun n => n l, false, ⟨nofun, rfl⟩, fun w => nomatch w.2⟩
 
 /-- The other kinds are not empty either. Someone without faith offers a tamasic sacrifice, of no use to him here or hereafter. Arjuna was once a harsh ascetic of 17.5–6, of demoniac resolve and yet not
 of demoniac nature; his sacrifice was rajasic, his gifts and austerities rajasic and tamasic. Now he is released. -/
@@ -2384,7 +2399,7 @@ theorem lower_kinds_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
         (fun _ e => e rfl) n, fun _ => n⟩,
     ⟨(false, false), fun _ => rfl,
       @Ch17.HarshAscetic.mk (world (twoEras Pers id)) (renunciation _) (knower _) (nature _) (faith _) _ _ (l _) (fun e => e (l _)) (l _)
-        ⟨(), l _, rfl⟩ ⟨(), l _⟩,
+        ⟨false, l _, rfl, trivial⟩ ⟨false, l _, trivial⟩,
       l _, fun x => x nofun, Deed.work,
       @Ch17.RajasicSacrifice.mk (world (twoEras Pers id)) (renunciation _) (knower _) (nature _) (faith _) _ _ _ rfl (.inl rfl) ⟨l _, fun _ => rfl⟩
         (fun e => e (l _)),
@@ -2428,7 +2443,162 @@ theorem goal_link_is_an_assumption :
   ⟨⟨world goalFirst, reading _, all_but_goal_link _ ⟨fun x => x.1, id⟩, Pers.arjuna, (3 : Nat), h, n⟩,
     ⟨world krishnaFirst, reading _, all_but_goal_link _ ⟨id, fun x => x.1⟩, Pers.arjuna, (3 : Nat), h, n⟩⟩
 
+/-! ## Chapter 1: Arjuna's argument -/
+
+/-- The vocabulary of chapter 1. He speaks at `s`, holds the steps of his argument as long as he is lost, and is overcome by pity as long as he is lost. The prizes are the object `prizes`. Which families there
+are, who belongs to them and ruins them, and what befalls them, are left as choices. -/
+@[reducible] def despondency (s : P.T) (prizes : Bool) (Fam : Type) (kula : Fam) (Of : Pers → Fam → Prop) (Ruins : Pers → Fam → Prop)
+    (Ill : Ch01.Ill → Fam → Prop) : @Ch01.DespondencyVocab (world P) :=
+  @Ch01.DespondencyVocab.mk (world P)
+    (onset := s)
+    (Holds := fun x t => P.lost .arjuna t ∧ x ≠ .heardOfHell)
+    (HasHeard := fun x _ => x = .heardOfHell)
+    (OvercomeByPity := P.lost)
+    (LaysDownBow := fun p t => p = .arjuna ∧ P.lost p t)
+    (prize := fun _ => prizes)
+    (yielding := .alms)
+    (Family := Fam)
+    (kula := kula)
+    (OfFamily := Of)
+    (RuinerOf := fun p f _ => Ruins p f)
+    (Befalls := fun x f _ => Ill x f)
+
+theorem textual₁ {s : P.T} (l : P.lost .arjuna s) (b : P.le s P.now) (prizes : Bool) {Fam : Type} {kula : Fam} {Of : Pers → Fam → Prop} (k : Of .arjuna kula)
+    (Ruins : Pers → Fam → Prop) (Ill : Ch01.Ill → Fam → Prop) :
+    @Ch01.Textual (world P) (knowledge P) (despondency P s prizes Fam kula Of Ruins Ill) :=
+  @Ch01.Textual.mk (world P) (knowledge P) (despondency P s prizes Fam kula Of Ruins Ill) (.inr ⟨rfl, rfl⟩) l k (fun _ n => ⟨l, n⟩) rfl l ⟨rfl, l⟩ b
+
+/-- All premises of chapters 1 to 17, textual and interpretive, together. -/
+def AllWithCh01 (W : World) (R : Reading W) (V : @Ch01.DespondencyVocab W) : Prop := AllHold W R ∧ @Ch01.Textual W R.knowledge V
+
+/-- Arjuna can hold his argument and later be free of it, in the same life. First he is overcome by pity, sorrows, holds every step of it, lays down his bow and does not fight. Then, in the same body, he
+holds none of it, sorrows no more, and fights in karma-yoga without sin. -/
+theorem despondent_then_free_model : ∃ (W : World) (R : Reading W) (V : @Ch01.DespondencyVocab W), AllWithCh01 W R V ∧
+    let onset := @Ch01.onset W V
+    let now := @Ch04.now W R.knowledge
+    (@Ch01.OvercomeByPity W V W.arjuna onset ∧ W.Sorrowful W.arjuna onset ∧ (∀ x, x ≠ .heardOfHell → @Ch01.Holds W V x onset) ∧
+      @Ch01.LaysDownBow W V W.arjuna onset ∧ ¬ W.Performs W.arjuna W.battle onset) ∧
+    W.le onset now ∧ (∃ b, W.Wears W.arjuna b onset ∧ W.Wears W.arjuna b now) ∧
+    (∀ x, ¬ @Ch01.Holds W V x now) ∧ ¬ @Ch01.OvercomeByPity W V W.arjuna now ∧ ¬ W.Sorrowful W.arjuna now ∧
+      W.Performs W.arjuna W.battle now ∧ @Ch02.KarmaYoga W W.arjuna now ∧ ¬ W.IncursSin W.arjuna now :=
+  have l : (line Pers id).lost .arjuna (2 : Nat) := .inl ⟨rfl, by decide⟩
+  have h : ¬ (line Pers id).lost .arjuna (3 : Nat) := by simp
+  have b : (2 : Nat) ≤ 3 := by decide
+  ⟨world (line Pers id), reading _, despondency _ (2 : Nat) false Unit () (fun _ _ => True) (fun _ _ => False) (fun _ _ => False),
+    ⟨all_hold _ (line_regular _ _), textual₁ (line Pers id) l b _ trivial _ _⟩,
+    ⟨l, l, fun _ n => ⟨l, n⟩, ⟨rfl, l⟩, by
+      rintro (x | ⟨x, _⟩ | ⟨_, _, x⟩)
+      · exact nomatch x
+      · exact nomatch x
+      · exact (x l).elim (fun y => nomatch y) id⟩,
+    b, ⟨true, ⟨nofun, rfl⟩, ⟨nofun, rfl⟩⟩, fun _ x => h x.1, h, h,
+    .inr (.inr ⟨rfl, rfl, fun e => absurd e h⟩), karma_yoga (line Pers id) _ _ h, fun x => h x.1⟩
+
+/-- `twoEras`, except that the lost desire only the first of two objects. -/
+@[reducible] def oneWant : Params := { twoEras Pers id with wants := fun o => o = false, wants_first := rfl }
+
+/-- 1.32 can be sincere and still not be detachment. Arjuna desires neither victory, nor a kingdom, nor pleasures, refuses to fight, and desires something else. -/
+theorem sincere_refusal_model : ∃ (W : World) (R : Reading W) (V : @Ch01.DespondencyVocab W), AllWithCh01 W R V ∧
+    let onset := @Ch01.onset W V
+    @Ch01.Claim W R.nature V .noHankering ∧ ¬ W.Performs W.arjuna W.battle onset ∧ W.IncursSin W.arjuna onset ∧
+      ∃ o, W.Desires W.arjuna o onset ∧ ∀ k, o ≠ @Ch01.prize W V k :=
+  have l : oneWant.lost .arjuna (false, false) := .inl ⟨rfl, rfl⟩
+  ⟨world oneWant, reading _, despondency _ (false, false) true Unit () (fun _ _ => True) (fun _ _ => False) (fun _ _ => False),
+    ⟨all_hold oneWant (twoEras_regular Pers id), textual₁ oneWant l (fun _ => rfl) _ trivial _ _⟩,
+    fun _ d => (nomatch (d.2.2 : true = false)), by
+      rintro (x | ⟨x, _⟩ | ⟨_, _, x⟩)
+      · exact nomatch x
+      · exact nomatch x
+      · exact (x l).elim (fun y => nomatch y) id,
+    ⟨l, rfl⟩, false, ⟨l, rfl, rfl⟩, fun _ => nofun⟩
+
+/-- `twoEras`, except that Arjuna fights in the phase of sin too, and is greedy only in it. -/
+@[reducible] def greedyFighter : Params :=
+  { twoEras Pers id with
+    eager := fun _ => True
+    greedy := fun p t => ((p = .arjuna ∧ t.1 = false) ∨ p = .stranger) ∧ (p = .arjuna → t.2 = false)
+    greedy_lost := fun h => h.1
+    unturned_greedy := fun h l => ⟨l, fun e => absurd (fun e' => nomatch e.symm.trans e') h⟩ }
+
+/-- **Chapters 2 to 17 do not say that this killing is sinless in itself.** Arjuna fights out of greed, desiring, and sins; another time he fights the same battle with equanimity, still not released, and does not sin (2.38). Here it is
+true, as he says in 1.45, that to fight it out of greed is always a sin. -/
+theorem greedy_warrior_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
+    (∃ t, W.Performs W.arjuna W.battle t ∧ @Ch16.Greedy W R.nature W.arjuna t ∧ (∃ o, W.Desires W.arjuna o t) ∧ W.IncursSin W.arjuna t) ∧
+    (∃ t, W.Performs W.arjuna W.battle t ∧ @Ch02.Yoga W W.arjuna t ∧ ¬ W.Released W.arjuna t ∧ ¬ W.IncursSin W.arjuna t) ∧
+    ∀ V : @Ch01.DespondencyVocab W, @Ch01.Claim W R.nature V .sinOfGreed :=
+  have l : ∀ b, greedyFighter.lost .arjuna (false, b) := fun _ => .inl ⟨rfl, rfl⟩
+  ⟨world greedyFighter, reading _, all_hold greedyFighter (twoEras_regular Pers id),
+    ⟨(false, false), .inr (.inr ⟨rfl, rfl, fun _ => .inr trivial⟩), ⟨l _, fun _ => rfl⟩, ⟨false, l _, rfl, trivial⟩, l _, rfl⟩,
+    ⟨(false, true), .inr (.inr ⟨rfl, rfl, fun _ => .inl rfl⟩), fun _ _ => rfl, fun n => n (l _), nofun⟩,
+    fun _ _ _ g => ⟨g.1, g.2 rfl⟩⟩
+
+/-- **The chain about the family is left open.** Over one world in which everything of chapters 1 to 17 holds, and in which Arjuna fights: every step that Krishna leaves unanswered can be false; the whole
+chain down to the fall of the forefathers can be true, all ills befalling Arjuna's own family; and every step but the first can be true, hell included. So no such step is proved or refuted. (All together
+cannot be true once he fights free of desire, anger and greed: `Ch01.the_chain_breaks`.) -/
+theorem family_chain_is_open : ∃ (W : World) (R : Reading W), (∃ t, W.Performs W.arjuna W.battle t) ∧
+    (∃ V, AllWithCh01 W R V ∧ ∀ x, Ch01.fate x = .unanswered → ¬ @Ch01.Claim W R.nature V x) ∧
+    (∃ V, AllWithCh01 W R V ∧ (∀ i t, @Ch01.Befalls W V i (@Ch01.kula W V) t) ∧
+      ∀ x, Ch01.fate x = .unanswered → x ≠ .hellForRuiners → x ≠ .heardOfHell → @Ch01.Claim W R.nature V x) ∧
+    ∃ V, AllWithCh01 W R V ∧ (∃ p f t, @Ch01.OfFamily W V p f ∧ (∀ i, @Ch01.Befalls W V i f t) ∧ @Ch16.EntersHell W R.nature p t) ∧
+      ∀ x, Ch01.fate x = .unanswered → x ≠ .ruinsFamily → @Ch01.Claim W R.nature V x :=
+  let P := twoEras Pers id
+  have l : P.lost .arjuna (false, false) := .inl ⟨rfl, rfl⟩
+  have b : P.le (false, false) P.now := fun _ => rfl
+  have a := all_hold P (twoEras_regular _ _)
+  have f : (world P).Performs Pers.arjuna Deed.battle (false, true) := .inr (.inr ⟨rfl, rfl, fun _ => .inl rfl⟩)
+  have hell : ∀ (t : Bool × Bool), ∃ t', P.le t t' ∧ @Ch16.EntersHell (world P) (nature P) Pers.stranger t' :=
+    fun t => ⟨(t.1, true), id, fun n => n rfl, rfl⟩
+  have safe : ∀ t, ¬ @Ch16.EntersHell (world P) (nature P) Pers.sage t := fun _ h => h.1 nofun
+  ⟨world P, reading P, ⟨(false, true), f⟩,
+    -- each family suffers one ill only, and everyone is of every family
+    ⟨despondency P (false, false) false Ch01.Ill .ruin (fun _ _ => True) (fun _ _ => False) (fun i f => i = f),
+      ⟨a, textual₁ P l b _ trivial _ _⟩, by
+        intro x e h
+        cases x <;> first
+          | (cases e; done)
+          | exact nomatch (h _ (false, true) rfl).elim fun _ y => y.2
+          | exact (h _ f).elim fun _ y => y.2.1
+          | exact (h Pers.sage _ (false, true) (false, true) id (.inr trivial) rfl).elim fun t y => safe t y.2
+          | exact (h Pers.sage _ (false, true) trivial rfl).elim fun t y => safe t y.2⟩,
+    ⟨despondency P (false, false) false Unit () (fun _ _ => True) (fun _ _ => True) (fun _ _ => True),
+      ⟨a, textual₁ P l b _ trivial _ _⟩, fun _ _ => trivial, by
+        intro x e n₁ n₂
+        cases x <;> first
+          | (cases e; done)
+          | exact absurd rfl n₁
+          | exact absurd rfl n₂
+          | exact fun _ t _ => ⟨t, id, trivial⟩
+          | exact fun t _ => ⟨t, id, trivial, trivial⟩⟩,
+    -- another family, the stranger's, suffers all of it
+    ⟨despondency P (false, false) false Bool true (fun p f => (p = .arjuna ∧ f = true) ∨ (p = .stranger ∧ f = false)) (fun p f => p = .stranger ∧ f = false)
+        (fun _ f => f = false),
+      ⟨a, textual₁ P l b _ (.inl ⟨rfl, rfl⟩) _ _⟩,
+      ⟨Pers.stranger, false, (false, true), .inr ⟨rfl, rfl⟩, fun _ => rfl, fun n => n rfl, rfl⟩, by
+        intro x e n
+        cases x <;> first
+          | (cases e; done)
+          | exact absurd rfl n
+          | exact fun _ t h => ⟨t, id, h⟩
+          | (intro p f s t _ o d
+             have e : f = false := d
+             subst e
+             have e : p = .stranger := o.elim (·.1) fun o => o.elim (fun x => nomatch x.2) (·.1)
+             subst e
+             exact hell t)
+          | (intro p f t o d
+             have e : f = false := d
+             subst e
+             have e : p = .stranger := o.elim (fun x => nomatch x.2) (·.1)
+             subst e
+             exact hell t)⟩⟩
+
 end Gita.Model
+
+/-- No contradiction follows from the premises of chapters 1 to 17 together. -/
+theorem Gita.Ch01.consistent :
+    ¬ ∀ (W : Gita.World) (R : Gita.Model.Reading W) (V : @Gita.Ch01.DespondencyVocab W), Gita.Model.AllWithCh01 W R V → False :=
+  fun h => let ⟨W, R, V, a, _⟩ := Gita.Model.despondent_then_free_model
+  h W R V a
 
 /-- No contradiction follows from the premises of chapters 2 to 17 together. -/
 theorem Gita.Ch17.consistent :

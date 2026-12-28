@@ -4,6 +4,7 @@ Source: Swami Gambirananda's translation in `data/gita.json`.
 
 | Chapter | Verses | Formalized | Recorded as data | Status |
 |---|---|---|---|---|
+| 1 | 47 | 18 | 29 | Complete |
 | 2 | 72 | 51 | 21 | Complete |
 | 3 | 43 | 29 | 14 | Complete |
 | 4 | 42 | 28 | 14 | Complete |
@@ -20,7 +21,7 @@ Source: Swami Gambirananda's translation in `data/gita.json`.
 | 15 | 20 | 18 | 2 | Complete |
 | 16 | 24 | 18 | 6 | Complete |
 | 17 | 28 | 27 | 1 | Complete |
-| 1, 18 | 125 | 0 | 0 | Not started |
+| 18 | 78 | 0 | 0 | Not started |
 
 "Formalized" means at least one premise, definition or theorem encodes the verse. It does not
 mean that every phrase is encoded; the Notes column says what was left out.
@@ -37,7 +38,7 @@ The premises are fields of the classes `Textual` and `Interp`, not Lean `axiom`s
 makes consistency provable inside Lean. `#print axioms` on any theorem shows at most Lean's
 own `propext`, `Classical.choice` and `Quot.sound`.
 
-No theorem in chapters 2 to 17 uses `bg_2_34` yet.
+Every premise of chapter 2 is now used by some theorem; the last was `bg_2_34`, in chapter 1.
 Chapter 3 put five more to use that chapter 2 had left idle: `bg_2_49`, `bg_2_55`, `bg_2_57`,
 `bg_2_59_vision` and `bg_2_61`. Chapter 4 did the same for `bg_2_56`,
 chapter 6 for `bg_2_15`, `bg_2_25_unmanifest` and `bg_2_52`, and chapter 12 for `bg_2_23`.
@@ -1229,7 +1230,7 @@ in 15.16 Sankaranarayan has "the one that *speaks*" for the unchanging; in 15.15
 - `Core.lean` and chapters 2 to 15 were not changed. `Model.lean` was: who has turned to Krishna (`turned`) is now a choice of its own. Before, whoever was ever an evildoer
   there was never freed, so the model could not show that the demoniac may turn.
 
-No theorem in chapters 16 to 17 uses these 4 premises yet: `bg_16_4`, `bg_16_5`, `bg_16_7_knows`, `bg_16_21_ought`.
+No theorem in chapters 16 to 17 uses these 3 premises yet: `bg_16_4`, `bg_16_5`, `bg_16_7_knows`. Chapter 1 put `bg_16_21_ought` to use.
 
 Decision 160 was decided by the project author; the bridge and decisions 161 to 171 are accepted by the project author.
 
@@ -1357,6 +1358,119 @@ In `data/verse.json` the Devanagari of 17.23 lacks "Om", and that of 17.25 is cu
 | 17.26 | – | – | `bg_17_26` | `nothing_comes_to_be`<br>`bg_2_16_real` | Proved: "coming into being" cannot be meant. The rest is data |
 | 17.27 | `bg_17_27_steadfast`<br>`bg_17_27_meant` | – | `bg_17_27` | `Faithful` | See decision 182 |
 | 17.28 | `bg_17_28_asat`<br>`bg_17_28_avail` | – | `bg_17_28`<br>`if_nothing_without_faith_freed`<br>`bg_17_28_and_4_40` | `Ch06.bg_6_1`<br>`bg_4_40_ruin` | See decision 183 |
+
+## Chapter 1 totals
+
+Done after chapters 2 to 17, so that Arjuna's argument can be tested against them.
+
+- 8 textual premises (`Ch01.Textual`), all of them events: what happened, and what he held or had heard
+- No interpretive bridge
+- 15 steps of his argument (`Step`), each stated exactly (`Claim`). **They are definitions and not premises**
+- 20 theorems in `Ch01.lean`
+- Consistency of chapters 1 to 17 together: `Ch01.consistent`. Models: `despondent_then_free_model` (he holds the argument, sorrows, and is later free of it in the same life), `sincere_refusal_model` (1.32 can be sincere
+  without being detachment), `greedy_warrior_model` (fighting out of greed can be a sin), `family_chain_is_open` (each step about the family can be true, and each can be false).
+- `Core.lean` and chapters 2 to 17 were not changed. `Model.lean` was: there are two objects of desire instead of one, and it is a choice whether Arjuna fights in the phase of sin, who is greedy, and which objects are desired.
+  The worlds of the earlier models are otherwise as they were.
+
+`bg_1_31`, `bg_1_44` and `bg_1_47_bow` are not used by any theorem yet. Chapter 1 put `bg_2_34` and `bg_16_21_ought` to use.
+
+Decision 184 was decided by the project author. Decisions 185 to 195 are accepted by the project author.
+
+### What becomes of each step
+
+| Step | Verses | What it says | Answered by | Result | Proved |
+|---|---|---|---|---|---|
+| `noGood` | 1.31 | The battle is not better for him than anything else | 2.31, 3.35 | Denied | `bg_1_31` |
+| `noHankering` | 1.32, 1.35 | He desires no victory, kingdom or pleasures | 2.33, 3.37 | Stands, but it is not detachment | `bg_1_32`, `if_detached_he_would_fight` |
+| `onlySin` | 1.36, 1.39 | Whenever he fights this battle, he sins | 2.38, 2.50 | Denied only for one who fights with equanimity | `bg_1_36`, `if_he_sins_in_fighting` |
+| `noHappiness` | 1.36–37 | Having fought, he is never happy again | 5.13, 2.66–70 | Denied only for one who is controlled and renounces mentally | `bg_1_37` |
+| `ruinsFamily` | 1.38–39 | To fight is to ruin the family | – (11.32: they fall even without him) | Unanswered | `family_chain_is_open`; `refusing_does_not_save_the_family` on a condition |
+| `dutiesLost`, `vice` | 1.40 | Then its duties perish, and vice prevails | – | Unanswered | `family_chain_is_open` |
+| `womenCorrupted` | 1.41 | Then the women are corrupted | – (9.32 opens the highest Goal to them) | Unanswered | `family_chain_is_open` |
+| `intermingling` | 1.41 | Then there is intermingling | – (3.24 has the word in another connection) | Unanswered | `family_chain_is_open` |
+| `hellForRuiners` | 1.42 | Hell for the ruiners and the family | – (16.21–22: no hell for one free of the three gates) | Unanswered; but not every link can hold if he fights free of the gates | `the_chain_breaks` |
+| `forefathersFall` | 1.42 | Their forefathers fall | – (9.25 is not about this) | Unanswered | `family_chain_is_open` |
+| `casteDutiesLost` | 1.43 | The duties of the caste are destroyed | – | Unanswered | `family_chain_is_open` |
+| `heardOfHell` | 1.44 | Men whose family duties are destroyed dwell in hell (hearsay) | – (9.32: refuge is open to them) | Unanswered | `bg_1_44_if_without_exception`, `refuge_is_open_to_the_ruined` |
+| `sinOfGreed` | 1.45 | To kill one's own out of greed is a sin | 16.21 agrees about greed | Stands | `bg_1_45`; that it can be so, `greedy_warrior_model` |
+| `betterKilled` | 1.46, 1.35 | To be killed unresisting is better | 2.31, 2.33–34 | Denied | `bg_1_46`, `yielding_does_not_avoid_sin` |
+
+### Flaws in the English of the data
+
+| Verse | In the data | Sanskrit | What was done |
+|---|---|---|---|
+| 1.44 | "living in hell is *inevitable*" | This text has *'niyatam* = *aniyatam*, "for an *indefinite* time". "Inevitable" is the reading *niyatam*. The translators have both | Neither encoded (decision 191) |
+| 1.42 | "leads the ruiners of the family verily into hell" | *kulaghnānāṁ kulasya ca*, "the ruiners *and the family*" | Sanskrit followed (`Claim .hellForRuiners`) |
+| 1.36 | "*wrongdoers*" | *ātatāyinaḥ*, "*aggressors*" | Noted; not encoded |
+| 1.34 | "teachers, uncles …"; fathers, sons and grandfathers missing | *ācāryāḥ pitaraḥ putrās tathaiva ca pitāmahāḥ* | Data, corrected (`forWhoseSake`) |
+| 1.33 | "*risking* their lives and wealth" | *tyaktvā*, "having *given up*" | Data, corrected |
+| 1.32 | "what use … *livelihood*" | *jīvita*, "*life*" | Noted |
+| 1.26 | "*uncles*" | *pitṝn*, "*fathers*" | Data, corrected (`whomHeSees`) |
+| 1.22–23 | "*Until* I survey"; "I *find* them to be intent on fighting" | *yāvad … nirīkṣe*, "*so that* I may look at"; *avekṣe*, "I *look at*" | Data, corrected |
+| 1.18 | "all of them *together*" | *pṛthak pṛthak*, "*each his own*" | Data, corrected |
+| 1.10 | "Bhishma *and others*", "Bhima *and others*" | Only Bhishma and Bhima | Data, corrected (`protector`). For *aparyāpta* see decision 195 |
+| 1.8 | "and *Jayadratha*" | *tathaiva ca*, "and likewise" | Data, corrected (`kauravaWarriors`) |
+| 1.7 | "*founders*"; "by way of *illustration*" | *nāyakāḥ*, "*leaders*"; *saṁjñārtham*, "for your *information*" | Data, corrected |
+| 1.3 | "the intelligent disciple *of Drupada*" | "Drupada's *son*, *your* disciple" | Data, corrected |
+| 1.24–25, 1.32–34, 1.38–39 | One English sentence repeated for each verse | Separate verses | Summaries follow the Sanskrit |
+| 1.30–31 | The omens stand in 1.30, and "I do not hanker after victory" in 1.31 | They are the first lines of 1.31 and 1.32 | Cited by the Sanskrit |
+
+In `data/verse.json` the headings "Arjuna said" of 1.21 and 1.28 come a line early: those lines are still Sanjaya's. In 1.37 the Sanskrit has *sva-bāndhavān*, "our own relatives", and the
+transliteration *sa-bāndhavān*, "with their relatives".
+
+## Chapter 1 verse by verse
+
+"Reused" lists earlier declarations that the row's premises and theorems use directly.
+
+| Verse | Textual premise | Bridge | Theorem or definition | Reused from Ch 2–16 | Notes |
+|---|---|---|---|---|---|
+| 1.1 | – | – | – | – | Data. *Dharma-kṣetra* is not linked with the *kṣetra* of 13.2 |
+| 1.2 | – | – | – | – | Data |
+| 1.3 | – | – | – | – | Data. Duryodhana's words begin (`quotedSpeech`) |
+| 1.4 | – | – | – | – | Data (`pandavaWarriors`) |
+| 1.5 | – | – | – | – | Data (`pandavaWarriors`) |
+| 1.6 | – | – | – | – | Data (`pandavaWarriors`) |
+| 1.7 | – | – | – | – | Data |
+| 1.8 | – | – | – | – | Data (`kauravaWarriors`) |
+| 1.9 | – | – | – | – | Data |
+| 1.10 | – | – | – | – | Data (`aparyapta_readings`, `protector`). See decision 195 |
+| 1.11 | – | – | – | – | Data. Duryodhana's words end |
+| 1.12 | – | – | – | – | Data |
+| 1.13 | – | – | – | – | Data (`instruments`) |
+| 1.14 | – | – | – | – | Data |
+| 1.15 | – | – | – | – | Data (`conches`) |
+| 1.16 | – | – | – | – | Data (`conches`) |
+| 1.17 | – | – | – | – | Data (`othersWhoBlew`) |
+| 1.18 | – | – | – | – | Data (`othersWhoBlew`) |
+| 1.19 | – | – | – | – | Data |
+| 1.20 | – | – | – | – | Data |
+| 1.21 | – | – | – | – | Data |
+| 1.22 | `bg_1_22` | – | – | `Occasion` | "With whom I must fight". The rest is data |
+| 1.23 | – | – | – | – | Data |
+| 1.24 | – | – | – | – | Data |
+| 1.25 | – | – | – | – | Data. Krishna's only words in the chapter |
+| 1.26 | – | – | – | – | Data (`whomHeSees`) |
+| 1.27 | `bg_1_27` | – | `OvercomeByPity`<br>`pity_is_not_the_friendliness_of_12_13` | `FriendOfAll`<br>`bg_6_8`<br>`bg_6_23` | See decision 189. In the Sanskrit the pity is in 1.28 |
+| 1.28 | `bg_1_28` | – | `OfFamily`<br>`kula` | – | "My own people". The bodily signs are data |
+| 1.29 | – | – | – | – | Data (`bodilySigns`) |
+| 1.30 | – | – | – | – | Data (`bodilySigns`). Omens not encoded |
+| 1.31 | `bg_1_31` | – | `Claim .noGood`<br>`bg_1_31` | `battle_better_than_alms` | The premise covers 1.31–46: he holds these views. See decision 187 |
+| 1.32 | `bg_1_31` | – | `Claim .noHankering`<br>`bg_1_32`<br>`if_detached_he_would_fight` | `refusal_is_desire` | See decision 188 |
+| 1.33 | – | – | – | – | Data |
+| 1.34 | – | – | – | – | Data (`forWhoseSake`) |
+| 1.35 | `bg_1_31` | – | `Claim .noHankering`<br>`Claim .betterKilled` | – | Taken with 1.32 and 1.46 |
+| 1.36 | `bg_1_31` | – | `Claim .onlySin`<br>`Claim .noHappiness`<br>`if_fighting_were_only_sin`<br>`bg_1_36`<br>`if_he_sins_in_fighting` | `bg_2_33_sin`<br>`arjuna_in_yoga_fights`<br>`bg_2_38_yoga`<br>`bg_3_37_sin` | See decision 185 |
+| 1.37 | `bg_1_31` | – | `Claim .noHappiness`<br>`bg_1_37` | `bg_5_13_happy`<br>`bg_2_70_happy` | See decision 194 |
+| 1.38 | `bg_1_31` | – | `Claim .ruinsFamily` | – | That the others do not see it, out of greed, is not encoded |
+| 1.39 | `bg_1_31` | – | `Claim .ruinsFamily`<br>`Claim .onlySin`<br>`refusing_does_not_save_the_family` | `bg_11_32`<br>`bg_11_34_slain` | See decision 186 |
+| 1.40 | `bg_1_31` | – | `LeadsTo`<br>`Claim .dutiesLost`<br>`Claim .vice` | – | See decisions 186 and 193 |
+| 1.41 | `bg_1_31` | – | `Claim .womenCorrupted`<br>`Claim .intermingling` | – | Arjuna's words. See decision 192 |
+| 1.42 | `bg_1_31` | – | `Claim .hellForRuiners`<br>`Claim .forefathersFall`<br>`the_chain_is_valid`<br>`the_chain_breaks` | `EntersHell`<br>`FreedFromGates`<br>`bg_16_21_gate` | See decision 186. The offerings are not encoded |
+| 1.43 | `bg_1_31` | – | `Claim .casteDutiesLost` | – | See decision 186 |
+| 1.44 | `bg_1_44` | – | `HasHeard`<br>`Claim .heardOfHell`<br>`bg_1_44_if_without_exception`<br>`refuge_is_open_to_the_ruined` | `bg_16_21_gate`<br>`bg_9_32` | See decision 191 |
+| 1.45 | `bg_1_31` | – | `Claim .sinOfGreed`<br>`bg_1_45` | `Greedy`<br>`bg_16_21_greed`<br>`bg_16_21_ought` | See decision 185 |
+| 1.46 | `bg_1_31` | – | `Claim .betterKilled`<br>`bg_1_46`<br>`yielding_does_not_avoid_sin` | `Ch02.bg_2_31`<br>`bg_2_33_sin`<br>`bg_2_34` | See decision 187 |
+| 1.47 | `bg_1_47_sorrow`<br>`bg_1_47_bow`<br>`bg_1_47_before` | – | `bg_1_47`<br>`his_grief_has_no_object`<br>`if_this_were_already_refusal`<br>`from_sorrow_to_release` | `bg_6_23`<br>`nothing_is_grievable`<br>`anatomy_of_sin`<br>`arjuna_will_be_released` | See decision 190 |
 
 ## Interpretive decisions
 
@@ -1896,6 +2010,24 @@ Corrections in chapter 3 after chapter 14, from comparing chapters 2 to 4 with t
 183. **"Of no use here or hereafter" (17.28) is said of the deed, not of release.** So 6.1 still holds: whoever does his duty without seeking any result is released (`bg_17_28`). The stronger reading would mean that such a person always has
      faith (`if_nothing_without_faith_freed`). *Asat* of a deed is not the *asat* of 2.16.
 
+184. **Arjuna's argument is a named structure, and none of it is a premise.** *Decided by the project author.* Each step has a name (`Step`) and an exact meaning (`Claim`); only the events are premises, among them that
+     he held these views (`bg_1_31`). As truths they would clash with 2.31 and empty 2.38; as data alone, Chapter 18 would have nothing to answer.
+185. **Whether the killing is a sin: denied only for one who fights with equanimity (1.36, 1.45).** 2.38 has that condition, and by 3.37 sin comes of desire. No verse of chapters 2 to 17, as encoded, says that the killing is sinless in itself, and
+     `Model.greedy_warrior_model` shows that nothing implies it. "Out of greed" (1.45) is left standing. "Only sin" (1.36) is read as: whenever he fights this battle, he sins.
+186. **The chain about the family (1.38–43) is never answered in chapters 2 to 17.** Krishna does not come back to the family, the women or the forefathers. Nearest is 11.32: the warriors fall even without him. The chain as a whole fails for one
+     who fights free of desire, anger and greed (`the_chain_breaks`), but which link fails is not said (`Model.family_chain_is_open`).
+187. **"I see no good" (1.31) and "more beneficial" (1.46) are read with the word "better" of 2.31.** 1.31: the battle is not better for him than anything else. 1.46: being killed is better for him than the battle. *Kṣemataram* is strictly "safer" or
+     "more beneficial"; if it were another kind of good than *śreyas*, 2.31 would not answer 1.46 directly, and 2.33–34 still would in part.
+188. **His indifference (1.32) is not the detachment of chapter 2.** It may be true that he wants none of the three things he names. But if he does not fight, he desires something else (`bg_1_32`). What it is, is not said.
+189. **The pity of 1.27 is not the compassion of 12.13 and 16.2.** The words differ (*kṛpā*; *karuṇa*, *dayā*). Here it comes with sorrow; there with control and being the same in sorrow and happiness. That he lacks compassion is not said.
+190. **Laying down the bow (1.47) is not yet refusing the battle.** 2.33 is a warning. If it were, he would be sinning at that moment (`if_this_were_already_refusal`).
+191. **1.44 is hearsay,** and kept apart (`HasHeard`). Only that such men dwell in hell is stated: neither "inevitable" nor "for an indefinite time" is encoded. So decision 160 stays open.
+192. **1.41, on the women of the family, is Arjuna's claim and not the Gita's teaching.** 9.32 names women among those who reach the highest Goal, without any exception; `refuge_is_open_to_the_ruined` uses that for the whole family. It does not
+     refute 1.41.
+193. **The links of the chain are read as "leads to, then or later", for any family.** Not as "at once", and not as only likely.
+194. **"How can we be happy?" (1.36–37) is read as: once he has fought, he is never happy again.** It is denied for one who controls his senses and renounces mentally (5.13).
+195. **Duryodhana's words (1.3–11) are recorded under Sanjaya,** who reports them; `Core.lean` has no such speaker and was not changed. Which army is the stronger (1.10) and any link of *dharma-kṣetra* (1.1) with 13.2 are left open.
+
 ## Where the schools differ
 
 Notes only: nothing here is a premise, and no theorem depends on it. A row is added only when one
@@ -1934,6 +2066,7 @@ commentaries. Check them against the commentaries before relying on them.
 | Does one's nature at birth settle one's end? | 16.3–6; compare 9.32 | No | No | Broadly yes: souls differ in kind by nature. Check | Not said (decision 161). **This is not fully neutral:** the bridge of chapter 16 lets one who was demoniac become otherwise |
 | What of those who cast scripture aside but have faith? | 17.1–6; compare 16.23–24, 17.13, 17.28 | They do not know the injunction and follow the custom of their elders with faith; their faith sorts them. Whoever knows it and rejects it falls under 16.23. Check | Acts outside scripture bear no good fruit; the three kinds are of faith within it, and 17.5–6 describe those outside. Check | Not looked into | Open, by decision of the project author (decision 172). It excludes no reading |
 | Is one's faith fixed by one's nature? | 17.2–3; compare 16.3–6 | No; it comes from the impressions of past lives | No; it follows the mind, which can change | Broadly yes: it follows the soul's own inborn nature. Check | Not said (decision 174). It excludes no reading |
+| Is killing in a righteous war a sin in itself? | 1.36, 1.45, 2.31–38; compare 3.37 and later 18.17, 18.47 | Not for a kshatriya, since it is his duty; and the knower does not really act at all. Check | No; what scripture enjoins is not injury, like the killing in a sacrifice. Check | Not looked into | Denied only for one who fights with equanimity; otherwise open (decision 185). It excludes no reading, but says less than each of them does |
 
 The translation is itself not neutral: Swami Gambirananda follows Shankara, and his wording leans
 that way, for example in 5.7 and 7.18. `one_self_model` and `many_selves_model` vary only the number of Selves; they do not represent

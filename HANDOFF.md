@@ -4,7 +4,7 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 
 ## Where things stand
 
-- Chapters 2 to 17 are formalized, accepted by the user, build cleanly, and are pushed to `main`.
+- Chapters 1 to 17 are formalized, accepted by the user, build cleanly, and are pushed to `main`.
 - With chapter 8 the user had 2.22 in `Ch02.lean` and 6.41 and 6.43 in `Ch06.lean` corrected.
 - At Chapter 13 the user decided that **one Self or many stays open** (decision 114).
 - **The user wants the corrected meaning formalized, never a mistake in the English.** Where the Sanskrit and the English differ, follow
@@ -15,10 +15,13 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 - At Chapter 16 the user decided that **whether the demoniac are lost forever stays open** (decision 160): keep `demoniac_later_freed_model` and `lost_forever_model` true.
   The bridge `interp_bg_16_demoniac_is_evildoer` and decisions 161–171 are accepted too.
 - At Chapter 17 the user decided that **17.1 stays open** (decision 172: those who cast scripture aside but have faith): keep `scripture_question_is_open` true. Decisions 173–183 are accepted too.
-- **Next: Chapter 18.** Chapters 1 and 18 are untouched.
+- **Chapter 1 was done after Chapter 17.** The user decided the status of Arjuna's argument: a *named argument* (decision 184). Each step of Arjuna's argument is stated (`Ch01.Step`, `Ch01.Claim`) and none is a
+  premise. Decisions 185–195 are accepted too, including that Duryodhana stays out of `Core.lean`. `Ch01.lean` imports chapters 2 to 16, and no chapter may depend on it, except 18.
+- **Next: Chapter 18,** the last, which is untouched.
 
 | Chapter | Encoded | Data | Textual premises | Bridges | Theorems |
 |---|---|---|---|---|---|
+| 1 | 18 of 47 | 29 | 8 | 0 | 20 |
 | 2 | 51 of 72 | 21 | 61 | 12 | 47 |
 | 3 | 29 of 43 | 14 | 38 | 3 | 27 |
 | 4 | 28 of 42 | 14 | 29 | 2 | 24 |
@@ -101,7 +104,8 @@ The grep must print nothing. The first one must end in "Build completed successf
    "Persons"; 15.20, "fulfills their duties" for "has done what was to be done"; 15.5, "non-discrimination" for "delusion" and "association" for "attachment"; 15.3–4, one sentence split. In chapter 16: 16.19, "forever" for
    "unceasingly"; 16.5, "is Liberation" for "is for liberation"; 16.10, "bad adjectives" for "false notions"; 16.4, seven items for six; 16.2, "control of the inner self" for "peace"; 16.20–21, "souls"
    for "deluded" and "destroys the soul" for "ruinous to oneself". In chapter 17: 17.26, "coming into being" for "being real"; 17.10, "not properly cooked" for "past its time", and "leftovers" missing;
-   17.1, "ignoring" for "having cast aside"; 17.6, "organs" for "elements"; 17.17, "self-controlled" for "steadfast". The verses are in the list `verses` of `data/gita.json`, each with `chapter` and `verse`.
+   17.1, "ignoring" for "having cast aside"; 17.6, "organs" for "elements"; 17.17, "self-controlled" for "steadfast". In chapter 1: 1.3, "disciple of Drupada" for his son; 1.8, "Jayadratha" added; 1.18, "together" for "each his own"; 1.34, fathers, sons and grandfathers missing; 1.42, "and the family" missing;
+   1.44, "inevitable" where this text has "indefinite"; 1.24–25, 1.32–34 and 1.38–39, one sentence repeated. The verses are in the list `verses` of `data/gita.json`, each with `chapter` and `verse`.
 
 ## How the code is organized
 
@@ -113,9 +117,9 @@ The grep must print nothing. The first one must end in "Build completed successf
     `RenunciationVocab` in Ch 5, `MeditationVocab` in Ch 6, `SeekerVocab` in Ch 7, `DepartureVocab` in Ch 8,
     `ImmanenceVocab` in Ch 9, `VibhutiVocab` in Ch 10, `VisionVocab` in Ch 11,
     `DevoteeVocab` in Ch 12, `KnowerVocab` in Ch 13, `QualityVocab` in Ch 14, `SupremeVocab` in Ch 15,
-    `NatureVocab` in Ch 16, `FaithVocab` in Ch 17);
+    `NatureVocab` in Ch 16, `FaithVocab` in Ch 17, `DespondencyVocab` in Ch 1);
   - `class Textual`: premises named `bg_N_verse`;
-  - `class Interp` (none in Ch 9 to 11 and 17, one each in Ch 12 to 16): bridges, named `interp_…` in Ch 2 and `interp_bg_N_…` from Ch 3 on;
+  - `class Interp` (none in Ch 1, 9 to 11 and 17, one each in Ch 12 to 16): bridges, named `interp_…` in Ch 2 and `interp_bg_N_…` from Ch 3 on;
   - theorems whose signatures list exactly the premise classes they use, for example
     `[Ch02.Textual] [Ch02.Interp] [Textual]`, and whose docstrings name reused premises and
     bridges;
@@ -134,14 +138,15 @@ The grep must print nothing. The first one must end in "Build completed successf
   the same body), `deliverance_model` (12.6–7 for one who still desires), `dear_warrior_model` (all the marks of 12.13–19 in an
   Arjuna who fights), `seeker_is_very_dear_model` (12.20), `off_the_ladder_model` (12.8–11), `one_knower_model` and `two_knowers_model` (13.2–3 fit one Self and many),
   `field_knower_model` (13.8–12, 13.22, 13.30), `hearer_model` (13.26), `death_in_each_quality_model` (14.14–15), `beyond_the_qualities_model` (14.22–25 in an Arjuna who
-  fights, whichever quality predominates), `immortality_model` (14.20 does not replace Ch 13's bridge), `prepared_arjuna_model` (15.5–20), `goal_link_is_an_assumption` (Ch 15's bridge is not provable), `demoniac_later_freed_model`, `lost_forever_model`, `divine_warrior_model`, `scripture_silent_model` (Ch 16), `scripture_question_is_open`, `faith_by_birth_is_open`, `sattvic_deed_is_not_release_model`, `lower_kinds_model` (Ch 17), and `ChNN.consistent`.
+  fights, whichever quality predominates), `immortality_model` (14.20 does not replace Ch 13's bridge), `prepared_arjuna_model` (15.5–20), `goal_link_is_an_assumption` (Ch 15's bridge is not provable), `demoniac_later_freed_model`, `lost_forever_model`, `divine_warrior_model`, `scripture_silent_model` (Ch 16), `scripture_question_is_open`, `faith_by_birth_is_open`, `sattvic_deed_is_not_release_model`, `lower_kinds_model` (Ch 17), `despondent_then_free_model`, `sincere_refusal_model`, `greedy_warrior_model`, `family_chain_is_open` (Ch 1), and `ChNN.consistent`.
+  Since chapter 1 `Obj` is `Bool`, and `Params` has three choices with defaults: `eager` (Arjuna fights in the phase of sin too), `greedy` and `wants` (which objects are desired). `AllWithCh01` is `AllHold` with `Ch01.Textual`; Chapter 1 is not in `Reading`.
   Since chapter 17 the lost seek the results of ordinary work only in the phase of sin (use `free_of_results`), the stranger lacks faith in that phase, `natureOf P E C` takes who has cast scripture aside, `faithOf P F` takes the kinds of faith, and
   `all_hold_with` proves everything for any `C` and `F`. `Destined p t` says that a time when `p` is
   not lost always lies ahead; it interprets `Devoted`, `Strives`, `Practices`,
   `AbidesInKrishna` and, since chapter 10, `MindOnKrishna`, and since chapter 12 `ForGod` and `BestYogi`.
   `TakesRefuge` is the parameter `turned` since chapter 16, and `EvilDoer` its opposite; whoever has turned is `Destined`.
 - **`COVERAGE.md`**: totals, one row per verse, forward references, and the numbered
-  interpretive decisions (1–183 so far). Edit it directly.
+  interpretive decisions (1–195 so far). Edit it directly.
 
 ## Steps for a new chapter
 
@@ -163,6 +168,9 @@ a verse of content:
 
 | Pair | Why | Theorem |
 |---|---|---|
+| `OvercomeByPity` / the compassion of 12.13 | 1.27 with 1.47 against 6.23 | `Ch01.pity_is_not_the_friendliness_of_12_13` |
+| holding a step / its being true | 1.31, 1.46 against 2.31 | `Ch01.bg_1_31`, `Ch01.bg_1_46` |
+| laying down the bow / refusing the battle | 1.47 with 2.33 (he would sin at once; not a contradiction) | `Ch01.if_this_were_already_refusal` |
 | `HasBeing` / `ManifestAt` | 2.16 against 2.14 | `Ch02.being_is_not_manifestation` |
 | `NeedsToDo` / `Ought` | 3.17 against "fight" | `Ch03.no_need_is_not_no_ought` |
 | `Performs` / `ReallyDoes` | 4.13, 4.20 | `Ch04.performing_is_not_doing` |
@@ -291,6 +299,9 @@ top of the finished base, with no chapter depending on them.
 
 ## Results worth reusing
 
+- `Ch01.fate`: what becomes of each step of Arjuna's argument. Chapter 18 can sharpen it; the nine `unanswered` steps are the ones to look at.
+- `Ch01.if_he_sins_in_fighting`: if he sins in fighting, he desires something and lacks equanimity. `Ch01.the_chain_breaks`: fighting `FreedFromGates` refutes some link of 1.38–42.
+- `Ch01.bg_1_32`: refusing without wanting the prizes means wanting something else.
 - `Ch17.serenity_and_restraint_are_already_steadiness`: `Serene` or `SensesControlled` gives `Steady`, no desire and `Released`, at once.
 - `Ch17.driven_by_desire_is_not_sattva`: whoever `ResortsToOthers` is not under sattva then.
 - `Ch17.bg_17_28`: a deed without faith is of no use, and duty without seeking any result still frees.
@@ -380,6 +391,7 @@ top of the finished base, with no chapter depending on them.
 - **Decided (Ch 15):** reaching the highest Goal is attaining Krishna (decision 145). **Also accepted:** decisions 146–159.
 - **Decided (Ch 16):** whether the demoniac are lost forever stays open (decision 160). **Also accepted:** `interp_bg_16_demoniac_is_evildoer` and decisions 161–171.
 - **Decided (Ch 17):** 17.1 stays open (decision 172). **Also accepted:** decisions 173–183.
+- **Decided (Ch 1):** Arjuna's argument is a named structure and none of it a premise (decision 184). **Also accepted:** decisions 185–195.
 - **Rule of thumb from 2.22, 6.41 and 6.43:** a premise about rebirth should apply at life's end, not at
   any moment, and should say that the body is new (decisions 51, 61 and 62).
 - **Presented without objection, not explicitly accepted:** the other seven Ch 2 bridges.
@@ -406,6 +418,22 @@ monk of 6.1–2).
 
 15.19 supports `interp_bg_7_knowing_krishna_is_knowledge` and does not prove it (`Ch15.knowing_krishna_is_knowledge_if` names the two missing links), so it stays. No later verse is
 known to settle it; 18.55 is worth a look.
+
+## How Chapter 18 answers Chapter 1
+
+Read in the data for Chapter 1, not formalized. Chapter 18 should end with a theorem that closes Arjuna's argument.
+
+| Step of Arjuna's argument | Verses of Ch 18 that bear on it |
+|---|---|
+| Killing his own people is a sin (1.36, 1.39, 1.45) | 18.17 (without egoism and with the intellect untainted, "even by killing these creatures" one does not kill and is not bound); 18.47 (doing the duty set by one's own nature, one incurs no sin); 18.66 ("I will free you from all sins") |
+| It destroys the family and brings evil (*doṣa*, 1.38–39, 1.43) | 18.48: do not give up your inborn duty even with its *doṣa*, the same word; every undertaking is covered by it, as fire by smoke. It grants the evil and denies that it is a reason to stop |
+| It ruins the duties (*dharma*) of family and caste (1.40, 1.43–44) | 18.66: "abandon all *dharmas* and take refuge in Me alone". It bypasses the chain and does not refute it. The women, the intermingling and the forefathers (1.41–42) are not mentioned again |
+| Better to be killed unresisting (1.46), or to beg (2.5) | 18.43 (not fleeing from battle is a kshatriya's natural duty); 18.47 (one's own duty, though defective, is better than another's) |
+| "I shall not fight" (1.47 with 2.9) | 18.59–60 (this resolve is vain; your nature will compel you); 18.7–8 (giving up a duty from delusion is tamasic, from fear of pain rajasic) |
+| His grief (1.47) | 18.66, "do not grieve", closing 2.11 |
+| He will not listen (2.9) | 18.58: "if you do not listen out of egotism, you will be destroyed" |
+| His confusion (1.30, 2.7) | 18.72–73: "my delusion is destroyed … I shall do as you say" |
+| The choice is his (1.45, "we have resolved") | 18.63: "ponder this fully, and do as you like" |
 
 ## Points to carry into later chapters
 
@@ -469,7 +497,7 @@ import Lean
 import Gita
 open Lean Elab Command
 
-def chapters := [`Gita.Ch02, `Gita.Ch03, `Gita.Ch04, `Gita.Ch05, `Gita.Ch06, `Gita.Ch07, `Gita.Ch08,
+def chapters := [`Gita.Ch01, `Gita.Ch02, `Gita.Ch03, `Gita.Ch04, `Gita.Ch05, `Gita.Ch06, `Gita.Ch07, `Gita.Ch08,
   `Gita.Ch09, `Gita.Ch10, `Gita.Ch11, `Gita.Ch12, `Gita.Ch13, `Gita.Ch14, `Gita.Ch15, `Gita.Ch16, `Gita.Ch17]
 def classes := chapters.flatMap fun c => [c ++ `Textual, c ++ `Interp]
 

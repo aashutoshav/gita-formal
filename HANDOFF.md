@@ -5,6 +5,7 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 ## Where things stand
 
 - **All 18 chapters are formalized** and proved consistent together (`Ch18.consistent`): 701 verses, 499 formalized and 202 kept as data; 451 textual premises, 32 bridges, 547 theorems in the chapter files.
+- `README.md` introduces the project and `SUMMARY.md` explains it in plain English. Both quote the counts below and name bridges and open questions: update them whenever those change.
 - All chapters were accepted by the user and pushed to `main`. **The corrections after the comparison with the translators (decisions 215–230) are built, proved consistent, audited and pushed.**
 - With chapter 8 the user had 2.22 in `Ch02.lean` and 6.41 and 6.43 in `Ch06.lean` corrected.
 - At Chapter 13 the user decided that **one Self or many stays open** (decision 114).

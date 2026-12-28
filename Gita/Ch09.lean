@@ -173,11 +173,11 @@ class Textual : Prop where
   /-- 9.7: at the beginning of a cycle, "I project them forth again". -/
   bg_9_7_project : ∀ t, Night t → ∃ t', t ≼ t' ∧ ¬ Night t' ∧ Performs krishna projection t'
   /-- 9.9: Krishna sits as if unconcerned, *unattached to those actions* (*asaktaṁ teṣu karmasu*). "Those" are the acts of
-  9.7–8; read of every act. Added when 3.29 received its own word for attachment to action; before that the verse was
-  proved from 3.22.
+  9.7–8, so it is said of the projecting. That he is attached to no act at all is proved in `bg_9_9`. Added when 3.29 received
+  its own word for attachment to action; before that the verse was proved from 3.22.
 
   **Accepted by the project author.** -/
-  bg_9_9 : ∀ a t, ¬ ClingsToAct krishna a t
+  bg_9_9 : ∀ t, ¬ ClingsToAct krishna projection t
   -- Those who disregard him, and those who adore
   /-- 9.11–12: the foolish who disregard Me are possessed of a fiendish, demonic nature. This is the
   description of 7.15, "foolish", of "demonic ways", so `EvilDoer` is reused. Their vain hopes, actions
@@ -326,18 +326,21 @@ theorem bg_9_8 [Ch08.Textual] [Textual] (t : Time) :
   let ⟨u, l', h⟩ := bg_9_7_project _ n
   ⟨u, Sorts.le_trans l l', h⟩
 
-/-- 9.9: "those actions do not bind Me, for I remain unconcerned and unattached". That he is unattached to
-his acts is a premise. That he is unattached to objects too is proved: by 2.62–63 attachment would end in delusion, and by
-3.29 the deluded are attached to some act. Uses `bg_2_62_desire`, `bg_2_62_anger`,
-`bg_2_63_delusion`, `bg_3_22_nothing_sought`, `bg_3_29` and `bg_4_14_untainted`. -/
-theorem bg_9_9 [Ch02.Textual] [Ch03.Textual] [Ch04.Textual] [Textual] (t : Time) :
+/-- 9.9: "those actions do not bind Me, for I remain unconcerned and unattached". That he is unattached to the
+projecting is a premise; here it is proved of every act, since attachment to an act binds, and by 4.14 nothing binds him. That he is
+unattached to objects is proved too: by 2.62–63 attachment would end in delusion, and by 3.29 the deluded are attached to some act.
+Uses `bg_2_62_desire`, `bg_2_62_anger`, `bg_2_63_delusion`, `bg_3_22_nothing_sought`, `bg_3_29` and `bg_4_14_untainted`.
+Bridge: `interp_bg_3_clinging_binds`. -/
+theorem bg_9_9 [Ch02.Textual] [Ch03.Textual] [Ch03.Interp] [Ch04.Textual] (t : Time) :
     ¬ BoundByAction krishna t ∧ Unattached krishna t :=
+  have free : ∀ a t, ¬ ClingsToAct krishna a t := fun a t c =>
+    bg_4_14_untainted t (Ch03.Interp.interp_bg_3_clinging_binds _ a t c)
   ⟨bg_4_14_untainted t, fun o h =>
     let ⟨t₁, _, d⟩ := bg_2_62_desire _ o t h
     let ⟨t₂, _, a⟩ := bg_2_62_anger _ o t₁ d
     let ⟨t₃, _, x⟩ := bg_2_63_delusion _ t₂ a
     let ⟨a, s⟩ := bg_3_29 _ t₃ x
-    Textual.bg_9_9 a t₃ s, (bg_3_22_nothing_sought · t), (Textual.bg_9_9 · t)⟩
+    free a t₃ s, (bg_3_22_nothing_sought · t), (free · t)⟩
 
 /-- 9.10 against 9.7–8: is it Krishna who projects the world, or the Prakrti that produces it? Both. The
 act goes on through him, the gunas do the work, and he is not its real agent, as chapters 3 and 4

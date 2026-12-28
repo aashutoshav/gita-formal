@@ -152,7 +152,8 @@ class Textual : Prop where
   bg_5_13_not_causing : ∀ p t, SensesControlled p t → RenouncesMentally p t →
     ∀ q a, ¬ CausesToAct p q a t
   /-- 5.14: the Self creates neither agency nor *actions* (*karmāṇi*) for anyone, nor the link with
-  the results of actions. The English of the data has "objects of desire", which the Sanskrit does not, and an earlier
+  the results of actions. "The Self" is *prabhuḥ*, "the lord", which four of the seven translators read as God; it is said here of
+  every Self, and so of Krishna's. "It is Nature that acts" is in the theorem `bg_5_14`. The English of the data has "objects of desire", which the Sanskrit does not, and an earlier
   version followed it. Corrected at the project author's
   decision, after the comparison with the seven translators.
 
@@ -209,7 +210,8 @@ class Textual : Prop where
   bg_5_24_absorbed : ∀ p t, ContentInSelf p t → PleasureWithin p t → LightWithin p t →
     ∃ t', t ≼ t' ∧ OneWithBrahman p t'
   /-- 5.25: seers free of sin and doubt, with senses under control, doing good to all, attain
-  absorption. "Attenuated" sins (*kṣīṇa*) are read as sins neither carried nor incurred any more.
+  absorption. "Attenuated" sins (*kṣīṇa*) are read as sins neither carried nor incurred at that time.
+  "Doubt" is *dvaidha*, which three translators read as duality, the pairs of opposites; "senses" is *ātman* in *yatātmānaḥ*, the self.
 
   **Accepted by the project author.** -/
   bg_5_25 : ∀ p t, FreeOfSin p t → ¬ Doubting p t → SensesControlled p t → DoesGoodToAll p t →

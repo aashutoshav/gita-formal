@@ -133,6 +133,7 @@ class Textual : Prop where
   **Accepted by the project author.** -/
   bg_3_9 : ∀ p a t, Performs p a t → ¬ ForSacrifice p a t → BoundByAction p t
   /-- 3.13: those who partake of the remnants of sacrifice are freed from *all* sins (*sarva-kilbiṣaiḥ*).
+  The Sanskrit calls them "the good" (*santaḥ*). That is read as describing those who eat the remnants, not as a further condition.
 
   An earlier version said only that they incur none. Corrected at the project author's
   decision, after the comparison with the seven translators.
@@ -189,7 +190,9 @@ class Textual : Prop where
   bg_3_27 : ∀ p t, ThinksDoer p t → Deluded p t
   /-- 3.28: the knower of the gunas and actions does not become attached. -/
   bg_3_28 : ∀ p t, KnowsGunas p t → Unattached p t
-  /-- 3.29: the deluded become attached to the *activities* of the gunas (*sajjante guṇa-karmasu*).
+  /-- 3.29: the deluded become attached to the *activities* of the gunas (*sajjante guṇa-karmasu*; two translators
+  have "to the gunas and actions"). The verse has "deluded *by the gunas* of Nature". This is read of all delusion, since by 7.13 the
+  gunas delude the whole world.
 
   An earlier version said that they seek results, which is a different attachment. Corrected at the project author's
   decision, after the comparison with the seven translators.
@@ -253,10 +256,10 @@ class Interp : Prop where
   **Accepted by the project author.** -/
   -- forward-ref: possibly discharged in Ch 14 (14.10, sattva increases by subduing rajas)
   interp_bg_3_sattva_excludes_rajas : ∀ p t, GunaVocab.Predominates p .sattva t → ¬ GunaVocab.Predominates p .rajas t
-  /-- Whoever is attached to an act is bound by action. No verse says it in these words, but four lean on it: 3.9 names
-  the bondage of action and at once adds "act *free from attachment*"; 3.29 and 3.31 set those attached to activity
-  against those freed from actions; in 9.9 actions do not bind Krishna, who is "unattached to those actions"; and by
-  14.7 rajas binds "*through* attachment to action". Needed since 3.29 speaks of this attachment, and not of seeking
+  /-- Whoever is attached to an act is bound by action. No verse says it in these words, but three lean on it: by 14.7 rajas binds
+  "*through* attachment to action"; 3.9 names the bondage of action and at once adds "act *free from attachment*"; and in 9.9
+  actions do not bind Krishna, who is "unattached to those actions". The last says that the unattached are not bound, and not
+  the converse, which is what is supposed here. Needed since 3.29 speaks of this attachment, and not of seeking
   results, to conclude that the deluded, and with them whoever desires or sins, are bound.
 
   It is a real assumption: `Model.clinging_bridge_is_independent` proves that it does not follow from the other premises, not

@@ -5,7 +5,7 @@ A check of all 479 premises (448 from verses, 31 bridges) against the seven tran
 
 **Since then corrected in Lean:** all 13 premises of section 1, all nine guarantees of section 2, and from section 3 the verses 2.51, 3.9, 4.23, 3.15, 6.7, 10.15 and 17.4 (4.35 and 11.32 were kept).
 What each verse says now is in `COVERAGE.md`, decisions 215–230. The tables below describe the state *before* those corrections, so "we say" is what we used to say.
-The new wording was not compared with the translators a second time by separate readers.
+The new wording was then compared a second time by separate readers: see "The second check" at the end.
 
 ## The result
 
@@ -504,3 +504,44 @@ Agreed: `bg_17_2`, `bg_17_6_torments`, `bg_17_6_resolve`, `bg_17_7`, `bg_17_28_a
 | bridge | `interp_bg_18_battle_still_before_him` | Supplied |  | – | Supplied from the story. 'I stand' (Gambirananda, Sankaranarayan, Adidevananda) comes nearest, but means standing firm. |
 
 Agreed: `bg_18_5_ought`, `bg_18_7`, `bg_18_12_accrues`, `bg_18_12_never`, `bg_18_40`, `bg_18_41`, `bg_18_45`, `bg_18_46`, `bg_18_47`, `bg_18_50`, `bg_18_53`, `bg_18_54_same`, `bg_18_54_devotion`, `bg_18_56`, `bg_18_58_crosses`, `bg_18_59`, `bg_18_61`, `bg_18_63`, `bg_18_64`, `bg_18_73_after`, `bg_18_73_undeluded`, `bg_18_73_no_doubt`, `bg_18_73_grace`.
+
+## The second check: the corrected wording
+
+Three fresh readers compared 40 premises (every one that decisions 215–230 changed, and 4.35 and 11.32, which were kept) and two theorems (11.54, 12.9)
+with the Sanskrit and the seven translators. They were not shown the reasons for the changes. Their main findings were then checked against the
+Sanskrit. **No premise was found to contradict its verse.** The points below were then acted on: see decisions 231–235 in `COVERAGE.md`. The tables describe the state before that.
+
+**Wording worth correcting**
+
+| Verse | What is off | Proposal | Theorems that use it |
+|---|---|---|---|
+| 4.38 | The verse says "one *perfected* in yoga" (*yoga-saṁsiddhaḥ*). Ours asks for unbroken practice for ever after instead. And *kālena*, "in time", goes with *finds* for five translators; only Gambirananda joins it to "perfected". | A word for "perfected in yoga"; such a one finds Knowledge, then or later | 3 |
+| 13.25, meditation | Ours says someone practices *at every later time*. The verse has only *dhyānena*, "through meditation". | Ask for practice at that time only, as the other two ways do | 1 |
+| 9.9 | *Teṣu karmasu* is "to *those* acts", the creating of 9.7–8. Ours says every act. | Say it of the act of projecting only; the theorem `Ch09.bg_9_9` then has to be narrowed | 1 |
+| 6.27 | *Śānta-rajasam*, "whose rajas is stilled". Ours only asks that rajas not predominate, so the promise reaches further. | A word for stilled rajas | 1 |
+
+**Stronger than the verse, but supported by others: keep, and say so in the comment**
+
+- 4.35: "in this way" (*evam*) is left out. Decided already (229).
+- 3.29: the verse has "deluded *by the gunas*"; ours has all who are deluded. By 7.13 the gunas delude the whole world. 32 theorems use it.
+- 7.28: the verse has the delusion *of the pairs of opposites*; ours has all delusion. 7.27 makes the one the cause of the other.
+- 6.36: "can be attained" is read as "is attained" by one who strives for good. "By the proper means" (*upāyataḥ*) is not encoded.
+- 17.4: "to no other kind" comes from the contrast of the three groups, not from a word of the verse. Accepted already (226).
+
+**A choice of reading the comment should name**
+
+- 10.2: "nobody" is 7.26; "comprehends", as against "knows", and the exception for Krishna himself are ours.
+- 3.13: *santaḥ*, "the good", is read as describing those who eat the remnants, not as a further condition.
+- 5.25: "doubt" or "duality" for *dvaidha*, three translators each. One sinless moment is enough for ours, while the comment says "any more".
+- 5.14: "the Self" (three) or "the Lord" (four). 6.7: "composed" (four) or "present, manifest" (three).
+- 2.50, 2.51: one moment of evenness is enough for ours; the verses do not say how long. 2.51 also leaves out the "state beyond evils".
+- 4.10: "took refuge in Me" is left out.
+
+**Comments that are inaccurate**
+
+- 6.27: "'alone' is not encoded" suggests that the Sanskrit has "alone". It does not; only Gambirananda does.
+- 11.32: "Arjuna is not among them *in any case*" holds only if *pratyanīkeṣu* means the enemy's ranks.
+- 12.9: "practice leads to him by way of the steadiness" is not proved: that practice brings the steadiness is a hypothesis. Release comes from a bridge, not from 8.8.
+- 11.54: Arjuna's devotion is credited to 11.53; the text gives it only in 11.53–54 together.
+- `interp_bg_3_clinging_binds`: "four lean on it" names five verses, and the contrast it finds in 3.29 and 3.31 appears only by joining the two.
+- 6.28 and 6.45: "easily" and "with effort" are not encoded, and the comments do not say so.

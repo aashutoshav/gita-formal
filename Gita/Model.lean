@@ -418,6 +418,7 @@ theorem destined_reaches {p : Pers} {t : P.T} (d : Destined P p t) :
     (SeesActionInInaction := fun p t => ¬ P.lost p t)
     (Burned := fun p _ t => ¬ P.lost p t)
     (HasKnowledge := fun p t => ¬ P.lost p t)
+    (PerfectedInYoga := fun p t => ¬ P.lost p t)
     (SeesOfferingAsBrahman := fun p t => ¬ P.lost p t)
     (SeesAllInSelf := fun p t => ¬ P.lost p t)
     (Faithful := fun p t => p = .stranger → P.phase t = true)
@@ -463,6 +464,7 @@ theorem destined_reaches {p : Pers} {t : P.T} (d : Destined P p t) :
     (HasPeaceInKrishna := fun p t => ¬ P.lost p t)
     (GivenTo := fun p _ t => P.lost p t)
     (SeesSelf := fun p t => ¬ P.lost p t)
+    (RajasStilled := fun p t => ¬ P.lost p t)
     (AbsoluteBliss := fun p t => ¬ P.lost p t)
     (SeesSelfInAll := fun p t => ¬ P.lost p t)
     (SeesKrishnaInAll := fun p t => ¬ P.lost p t)
@@ -998,7 +1000,7 @@ theorem textual₄ :
   case bg_4_36 => exact fun _ _ h _ l s => P.freed_for_good h l s.1
   case bg_4_37 => exact fun _ _ h _ _ => h
   case bg_4_38 =>
-    exact fun p t h => ⟨t, P.le_refl t, free_of_results (@Ch02.KarmaYoga.no_result_seeking (world P) p t (h t (P.le_refl t)))⟩
+    exact fun _ t h => ⟨t, P.le_refl t, h⟩
   case bg_4_39_knowledge => exact fun _ t _ h _ => ⟨t, P.le_refl t, h⟩
   case bg_4_39_peace => exact fun _ t h => ⟨t, P.le_refl t, h⟩
   case bg_4_40_ruin => exact fun _ _ _ _ h => h
@@ -1046,9 +1048,9 @@ theorem textual₅ :
 theorem interp₅ : @Ch05.Interp (world P) (renunciation P) :=
   @Ch05.Interp.mk (world P) (renunciation P) (fun _ _ h => h)
 
-theorem textual₆ : @Ch06.Textual (world P) (devotion P) (gunas P) (action P) (knowledge P)
+theorem textual₆ : @Ch06.Textual (world P) (devotion P) (action P) (knowledge P)
     (renunciation P) (meditation P) := by
-  apply @Ch06.Textual.mk (world P) (devotion P) (gunas P) (action P) (knowledge P)
+  apply @Ch06.Textual.mk (world P) (devotion P) (action P) (knowledge P)
     (renunciation P) (meditation P)
   case bg_6_1 => exact fun _ _ _ _ _ h => free_of_results h
   case bg_6_2_same => exact fun _ _ => Iff.rfl
@@ -1242,7 +1244,7 @@ theorem textual₉ : @Ch09.Textual (world P) (devotion P) (action P) (knowledge 
   case bg_9_7_project =>
     exact fun t _ => let ⟨t', l, h⟩ := P.recurs t true
       ⟨t', l, (fun h' : P.phase t' = false => nomatch h.symm.trans h'), .inr (.inl ⟨rfl, rfl⟩)⟩
-  case bg_9_9 => exact fun _ => P.krishna_never_lost
+  case bg_9_9 => exact fun t => P.krishna_never_lost t
   case bg_9_12 => exact fun _ _ h x => h (P.turned_destined x)
   case bg_9_13 =>
     exact fun _ _ d => ⟨@Ch07.SoleDevotion.mk (world P) (devotion P) (seeker P) _ _ d fun n => n d, d⟩
@@ -1383,7 +1385,7 @@ theorem textual₁₃ : @Ch13.Textual (world P) (devotion P) (knowledge P) (renu
     ⟨fun n => Classical.byContradiction fun h => freed_no_return P h n, fun h => dying_returns P h e⟩
   case bg_13_24 => exact fun _ _ h _ l => freed_no_return P (P.freed_for_good h l)
   case bg_13_25_meditation =>
-    exact let ⟨p, t, _, n⟩ := P.someone_free; ⟨p, t, fun _ l => (Destined.of_freed n).later l, t, P.le_refl t, n⟩
+    exact let ⟨p, t, _, n⟩ := P.someone_free; ⟨p, t, Destined.of_freed n, t, P.le_refl t, n⟩
   case bg_13_25_sankhya => exact let ⟨p, t, _, n⟩ := P.someone_free; ⟨p, t, n, t, P.le_refl t, n⟩
   case bg_13_25_karma => exact let ⟨p, t, _, n⟩ := P.someone_free; ⟨p, t, karma_yoga P p t n, t, P.le_refl t, n⟩
   case bg_13_26 => exact fun _ t h => h t (P.le_refl t)
@@ -1820,7 +1822,7 @@ structure AllButTwo (W : World) (R : Reading W) : Prop where
   interp₄ : @Ch04.Interp W R.knowledge
   textual₅ : @Ch05.Textual W R.action R.knowledge R.renunciation
   interp₅ : @Ch05.Interp W R.renunciation
-  textual₆ : @Ch06.Textual W R.devotion R.guna R.action R.knowledge R.renunciation R.meditation
+  textual₆ : @Ch06.Textual W R.devotion R.action R.knowledge R.renunciation R.meditation
   interp₆ : @Ch06.Interp W R.knowledge R.meditation
   textual₇ : @Ch07.Textual W R.devotion R.action R.knowledge R.meditation R.seeker
   interp₇ : @Ch07.Interp W R.knowledge R.seeker
@@ -2254,7 +2256,7 @@ theorem no_return_alone_is_not_release : ∃ (W : World) (R : Reading W),
     (@Ch02.Textual W ∧ @Ch03.Textual W R.guna R.action ∧
       @Ch04.Textual W R.devotion R.action R.knowledge ∧
       @Ch05.Textual W R.action R.knowledge R.renunciation ∧
-      @Ch06.Textual W R.devotion R.guna R.action R.knowledge R.renunciation R.meditation ∧
+      @Ch06.Textual W R.devotion R.action R.knowledge R.renunciation R.meditation ∧
       @Ch07.Textual W R.devotion R.action R.knowledge R.meditation R.seeker ∧
       @Ch08.Textual W R.knowledge R.meditation R.seeker R.departure ∧
       @Ch09.Textual W R.devotion R.action R.knowledge R.meditation R.seeker R.departure R.immanence ∧
@@ -2362,7 +2364,7 @@ theorem immortality_model : ∃ (W : World) (R : Reading W),
     (@Ch02.Textual W ∧ @Ch03.Textual W R.guna R.action ∧
       @Ch04.Textual W R.devotion R.action R.knowledge ∧
       @Ch05.Textual W R.action R.knowledge R.renunciation ∧
-      @Ch06.Textual W R.devotion R.guna R.action R.knowledge R.renunciation R.meditation ∧
+      @Ch06.Textual W R.devotion R.action R.knowledge R.renunciation R.meditation ∧
       @Ch07.Textual W R.devotion R.action R.knowledge R.meditation R.seeker ∧
       @Ch08.Textual W R.knowledge R.meditation R.seeker R.departure ∧
       @Ch09.Textual W R.devotion R.action R.knowledge R.meditation R.seeker R.departure R.immanence ∧
@@ -2884,7 +2886,7 @@ theorem Gita.Ch01.consistent :
       @Gita.Ch03.Textual W G V → @Gita.Ch03.Interp W G V →
       @Gita.Ch04.Textual W D V K → @Gita.Ch04.Interp W K →
       @Gita.Ch05.Textual W V K N → @Gita.Ch05.Interp W N →
-      @Gita.Ch06.Textual W D G V K N M → @Gita.Ch06.Interp W K M →
+      @Gita.Ch06.Textual W D V K N M → @Gita.Ch06.Interp W K M →
       @Gita.Ch07.Textual W D V K M S → @Gita.Ch07.Interp W K S →
       @Gita.Ch08.Textual W K M S E → @Gita.Ch08.Interp W S E →
       @Gita.Ch09.Textual W D V K M S E I →
@@ -2918,7 +2920,7 @@ theorem Gita.Ch17.consistent :
       @Gita.Ch03.Textual W G V → @Gita.Ch03.Interp W G V →
       @Gita.Ch04.Textual W D V K → @Gita.Ch04.Interp W K →
       @Gita.Ch05.Textual W V K N → @Gita.Ch05.Interp W N →
-      @Gita.Ch06.Textual W D G V K N M → @Gita.Ch06.Interp W K M →
+      @Gita.Ch06.Textual W D V K N M → @Gita.Ch06.Interp W K M →
       @Gita.Ch07.Textual W D V K M S → @Gita.Ch07.Interp W K S →
       @Gita.Ch08.Textual W K M S E → @Gita.Ch08.Interp W S E →
       @Gita.Ch09.Textual W D V K M S E I →
@@ -2952,7 +2954,7 @@ theorem Gita.Ch16.consistent :
       @Gita.Ch03.Textual W G V → @Gita.Ch03.Interp W G V →
       @Gita.Ch04.Textual W D V K → @Gita.Ch04.Interp W K →
       @Gita.Ch05.Textual W V K N → @Gita.Ch05.Interp W N →
-      @Gita.Ch06.Textual W D G V K N M → @Gita.Ch06.Interp W K M →
+      @Gita.Ch06.Textual W D V K N M → @Gita.Ch06.Interp W K M →
       @Gita.Ch07.Textual W D V K M S → @Gita.Ch07.Interp W K S →
       @Gita.Ch08.Textual W K M S E → @Gita.Ch08.Interp W S E →
       @Gita.Ch09.Textual W D V K M S E I →
@@ -2984,7 +2986,7 @@ theorem Gita.Ch15.consistent :
       @Gita.Ch03.Textual W G V → @Gita.Ch03.Interp W G V →
       @Gita.Ch04.Textual W D V K → @Gita.Ch04.Interp W K →
       @Gita.Ch05.Textual W V K N → @Gita.Ch05.Interp W N →
-      @Gita.Ch06.Textual W D G V K N M → @Gita.Ch06.Interp W K M →
+      @Gita.Ch06.Textual W D V K N M → @Gita.Ch06.Interp W K M →
       @Gita.Ch07.Textual W D V K M S → @Gita.Ch07.Interp W K S →
       @Gita.Ch08.Textual W K M S E → @Gita.Ch08.Interp W S E →
       @Gita.Ch09.Textual W D V K M S E I →
@@ -3015,7 +3017,7 @@ theorem Gita.Ch14.consistent :
       @Gita.Ch03.Textual W G V → @Gita.Ch03.Interp W G V →
       @Gita.Ch04.Textual W D V K → @Gita.Ch04.Interp W K →
       @Gita.Ch05.Textual W V K N → @Gita.Ch05.Interp W N →
-      @Gita.Ch06.Textual W D G V K N M → @Gita.Ch06.Interp W K M →
+      @Gita.Ch06.Textual W D V K N M → @Gita.Ch06.Interp W K M →
       @Gita.Ch07.Textual W D V K M S → @Gita.Ch07.Interp W K S →
       @Gita.Ch08.Textual W K M S E → @Gita.Ch08.Interp W S E →
       @Gita.Ch09.Textual W D V K M S E I →
@@ -3044,7 +3046,7 @@ theorem Gita.Ch13.consistent :
       @Gita.Ch03.Textual W G V → @Gita.Ch03.Interp W G V →
       @Gita.Ch04.Textual W D V K → @Gita.Ch04.Interp W K →
       @Gita.Ch05.Textual W V K N → @Gita.Ch05.Interp W N →
-      @Gita.Ch06.Textual W D G V K N M → @Gita.Ch06.Interp W K M →
+      @Gita.Ch06.Textual W D V K N M → @Gita.Ch06.Interp W K M →
       @Gita.Ch07.Textual W D V K M S → @Gita.Ch07.Interp W K S →
       @Gita.Ch08.Textual W K M S E → @Gita.Ch08.Interp W S E →
       @Gita.Ch09.Textual W D V K M S E I →
@@ -3071,7 +3073,7 @@ theorem Gita.Ch12.consistent :
       @Gita.Ch03.Textual W G V → @Gita.Ch03.Interp W G V →
       @Gita.Ch04.Textual W D V K → @Gita.Ch04.Interp W K →
       @Gita.Ch05.Textual W V K N → @Gita.Ch05.Interp W N →
-      @Gita.Ch06.Textual W D G V K N M → @Gita.Ch06.Interp W K M →
+      @Gita.Ch06.Textual W D V K N M → @Gita.Ch06.Interp W K M →
       @Gita.Ch07.Textual W D V K M S → @Gita.Ch07.Interp W K S →
       @Gita.Ch08.Textual W K M S E → @Gita.Ch08.Interp W S E →
       @Gita.Ch09.Textual W D V K M S E I →
@@ -3095,7 +3097,7 @@ theorem Gita.Ch11.consistent :
       @Gita.Ch03.Textual W G V → @Gita.Ch03.Interp W G V →
       @Gita.Ch04.Textual W D V K → @Gita.Ch04.Interp W K →
       @Gita.Ch05.Textual W V K N → @Gita.Ch05.Interp W N →
-      @Gita.Ch06.Textual W D G V K N M → @Gita.Ch06.Interp W K M →
+      @Gita.Ch06.Textual W D V K N M → @Gita.Ch06.Interp W K M →
       @Gita.Ch07.Textual W D V K M S → @Gita.Ch07.Interp W K S →
       @Gita.Ch08.Textual W K M S E → @Gita.Ch08.Interp W S E →
       @Gita.Ch09.Textual W D V K M S E I →
@@ -3117,7 +3119,7 @@ theorem Gita.Ch10.consistent :
       @Gita.Ch03.Textual W G V → @Gita.Ch03.Interp W G V →
       @Gita.Ch04.Textual W D V K → @Gita.Ch04.Interp W K →
       @Gita.Ch05.Textual W V K N → @Gita.Ch05.Interp W N →
-      @Gita.Ch06.Textual W D G V K N M → @Gita.Ch06.Interp W K M →
+      @Gita.Ch06.Textual W D V K N M → @Gita.Ch06.Interp W K M →
       @Gita.Ch07.Textual W D V K M S → @Gita.Ch07.Interp W K S →
       @Gita.Ch08.Textual W K M S E → @Gita.Ch08.Interp W S E →
       @Gita.Ch09.Textual W D V K M S E I →
@@ -3138,7 +3140,7 @@ theorem Gita.Ch09.consistent :
       @Gita.Ch03.Textual W G V → @Gita.Ch03.Interp W G V →
       @Gita.Ch04.Textual W D V K → @Gita.Ch04.Interp W K →
       @Gita.Ch05.Textual W V K N → @Gita.Ch05.Interp W N →
-      @Gita.Ch06.Textual W D G V K N M → @Gita.Ch06.Interp W K M →
+      @Gita.Ch06.Textual W D V K N M → @Gita.Ch06.Interp W K M →
       @Gita.Ch07.Textual W D V K M S → @Gita.Ch07.Interp W K S →
       @Gita.Ch08.Textual W K M S E → @Gita.Ch08.Interp W S E →
       @Gita.Ch09.Textual W D V K M S E I → False :=
@@ -3157,7 +3159,7 @@ theorem Gita.Ch08.consistent :
       @Gita.Ch03.Textual W G V → @Gita.Ch03.Interp W G V →
       @Gita.Ch04.Textual W D V K → @Gita.Ch04.Interp W K →
       @Gita.Ch05.Textual W V K N → @Gita.Ch05.Interp W N →
-      @Gita.Ch06.Textual W D G V K N M → @Gita.Ch06.Interp W K M →
+      @Gita.Ch06.Textual W D V K N M → @Gita.Ch06.Interp W K M →
       @Gita.Ch07.Textual W D V K M S → @Gita.Ch07.Interp W K S →
       @Gita.Ch08.Textual W K M S E → @Gita.Ch08.Interp W S E → False :=
   fun h => let ⟨W, ⟨R, a⟩, _⟩ := Gita.Model.finite_model
@@ -3175,7 +3177,7 @@ theorem Gita.Ch07.consistent :
       @Gita.Ch03.Textual W G V → @Gita.Ch03.Interp W G V →
       @Gita.Ch04.Textual W D V K → @Gita.Ch04.Interp W K →
       @Gita.Ch05.Textual W V K N → @Gita.Ch05.Interp W N →
-      @Gita.Ch06.Textual W D G V K N M → @Gita.Ch06.Interp W K M →
+      @Gita.Ch06.Textual W D V K N M → @Gita.Ch06.Interp W K M →
       @Gita.Ch07.Textual W D V K M S → @Gita.Ch07.Interp W K S → False :=
   fun h => let ⟨W, ⟨R, a⟩, _⟩ := Gita.Model.finite_model
   h W R.guna R.devotion R.action R.knowledge R.renunciation R.meditation R.seeker a.textual₂
@@ -3191,7 +3193,7 @@ theorem Gita.Ch06.consistent :
       @Gita.Ch03.Textual W G V → @Gita.Ch03.Interp W G V →
       @Gita.Ch04.Textual W D V K → @Gita.Ch04.Interp W K →
       @Gita.Ch05.Textual W V K N → @Gita.Ch05.Interp W N →
-      @Gita.Ch06.Textual W D G V K N M → @Gita.Ch06.Interp W K M → False :=
+      @Gita.Ch06.Textual W D V K N M → @Gita.Ch06.Interp W K M → False :=
   fun h => let ⟨W, ⟨R, a⟩, _⟩ := Gita.Model.finite_model
   h W R.guna R.devotion R.action R.knowledge R.renunciation R.meditation a.textual₂ a.interp₂
     a.textual₃ a.interp₃ a.textual₄ a.interp₄ a.textual₅ a.interp₅ a.textual₆ a.interp₆

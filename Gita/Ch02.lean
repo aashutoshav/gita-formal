@@ -131,21 +131,24 @@ class Textual : Prop where
   /-- 2.49: those who thirst for rewards are pitiable. -/
   bg_2_49 : ∀ p a t, SeeksResult p a t → Pitiable p t
   /-- 2.50: one possessed of wisdom casts off (*jahāti*) both virtue and vice. "Possessed of wisdom"
-  (*buddhi-yukta*) is read as possessing the Yoga of 2.48.
+  (*buddhi-yukta*) is read as possessing the Yoga of 2.48. One such moment is enough as this is written; the verse does
+  not say how long. "Here" (*iha*) is not encoded.
 
   To cast off is to be rid of what one has. An earlier version said only that no more is added. Corrected at the project author's
   decision, after the comparison with the seven translators.
 
   **Accepted by the project author.** -/
   bg_2_50 : ∀ p t, Yoga p t → FreeOfVirtue p t ∧ FreeOfSin p t
-  /-- 2.51: "the wise" (*manīṣiṇaḥ*) is the verse's name for those who are endowed with wisdom and give up the fruits.
+  /-- 2.51: "the wise" (*manīṣiṇaḥ*) is read as the verse's name for those who are endowed with wisdom and give up the fruits.
   It describes them, at that same time. The English of the data has them "becoming" wise by giving up the fruits; the
   Sanskrit and the other six translators do not. Corrected at the project author's
   decision, after the comparison with the seven translators.
 
   **Accepted by the project author.** -/
   bg_2_51_wise : ∀ p t, Yoga p t → (∀ a, ¬ SeeksResult p a t) → Enlightened p t
-  /-- 2.51: endowed with wisdom and giving up the fruits of action, they are freed from the bondage of birth.
+  /-- 2.51: endowed with wisdom and giving up the fruits of action, they are freed from the bondage of birth. One
+  such moment is enough as this is written; the verse does not say how long. That they "reach the state beyond evils" (*padam anāmayam*)
+  is not encoded.
 
   **Accepted by the project author.** -/
   bg_2_51 : ∀ p t, Yoga p t → (∀ a, ¬ SeeksResult p a t) → Released p t

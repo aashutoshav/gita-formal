@@ -419,9 +419,9 @@ theorem bg_12_8 [Ch04.Interp] [Ch08.Textual] [Textual] [Interp] (p : Person) (t 
   ⟨(ladder p).mind t m, fun t' l e => bg_8_5 p t' e (m t' l)⟩
 
 /-- 12.9: whoever cannot yet keep the mind on Krishna should *seek* to attain him through the yoga of practice. That is advice,
-and the verse does not say that practice alone gets there. What 8.8 promises is this: if whoever practices constantly comes to a
-time from which the mind no longer strays from Krishna, he attains him and is released. So practice leads to him by way of the
-steadiness of 12.8. An earlier version had a premise that constant practice always attains him. Corrected at the project
+and the verse does not say that practice alone gets there. What is proved is 8.8 with a delayed start: *if* whoever practices
+constantly comes to a time from which the mind no longer strays from Krishna, he attains him, and by the bridge is released. That
+practice brings that steadiness is not claimed. An earlier version had a premise that constant practice always attains him. Corrected at the project
 author's decision, after the comparison with the seven translators. Uses `bg_8_8`. Bridge: `interp_bg_4_attaining_releases`. -/
 theorem bg_12_9 [Ch04.Interp] [Ch08.Textual] (p : Person) (t : Time)
     (h : ∀ t', t ≼ t' → Practices p t') (s : ∃ u, t ≼ u ∧ ∀ v, u ≼ v → MindOnKrishna p v) :
@@ -467,14 +467,18 @@ theorem bg_12_12_ranking [Textual] (x : Rung) (n : x ≠ .renunciationOfResults)
   · exact absurd rfl n
 
 /-- 12.12 against 4.33 and 4.38, "nothing purifying here comparable to Knowledge". They fit: ranking the renunciation of results first
-does not set it against Knowledge, for by 4.38, kept up, it brings Knowledge, provided one is not inclined to inaction. Uses `bg_4_38`. -/
-theorem renouncing_results_brings_knowledge [Ch02.Textual] [Ch02.Interp] [Ch04.Textual] [Textual] (p : Person)
-    (t : Time) (r : ∀ t', t ≼ t' → RenouncesResults p t') (n : ∀ t', t ≼ t' → ¬ InclinedToInaction p t') :
+does not set it against Knowledge, for it is karma-yoga, provided one is not inclined to inaction; and *if* karma-yoga kept up
+perfects one in yoga (`perfects`, which no verse here says), then by 4.38 it brings Knowledge. Uses `bg_4_38`. -/
+theorem renouncing_results_brings_knowledge_if [Ch02.Textual] [Ch02.Interp] [Ch04.Textual] [Textual] (p : Person)
+    (t : Time) (r : ∀ t', t ≼ t' → RenouncesResults p t') (n : ∀ t', t ≼ t' → ¬ InclinedToInaction p t')
+    (perfects : (∀ t', t ≼ t' → KarmaYoga p t') → ∃ t', t ≼ t' ∧ PerfectedInYoga p t') :
     ∃ t', t ≼ t' ∧ HasKnowledge p t' :=
-  bg_4_38 p t fun u l =>
+  have ⟨v, m, q⟩ := perfects fun u l =>
     have q := bg_12_12_peace p u (r u l)
     have d : Disciplined p u := Classical.byContradiction fun n => bg_2_66_peace p u (bg_2_66_meditation p u n) q
     ⟨Ch02.Interp.interp_disciplined_is_yoga p u d, (r u l).no_result, n u l⟩
+  let ⟨t', l, h⟩ := bg_4_38 p v q
+  ⟨t', Sorts.le_trans m l, h⟩
 
 /-- 12.12 ranks ways of practice, not persons. Suppose "renunciation of results surpasses knowledge" meant that whoever seeks no
 results is above whoever has the Knowledge of 4.34–39. The devoted man of Knowledge himself seeks no results (7.17, 6.2), so

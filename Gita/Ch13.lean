@@ -219,13 +219,14 @@ class Textual : Prop where
   **Accepted by the project author.** -/
   bg_13_24 : ∀ p t, KnowsPersonAndNature p t → ∀ t', t ≼ t' → ¬ Returns p t'
   -- Ways to realize the Self
-  /-- 13.25: *some* (*kecit*) realize the Self through meditation, that is, by constant practice of it.
+  /-- 13.25: *some* (*kecit*) realize the Self through meditation (*dhyānena*): someone who meditated came to it. That it came *through* the
+  way is not encoded, here or in the next two clauses; only that it followed.
 
   An earlier version said in all three clauses that everyone who goes that way arrives. Corrected at the project author's
   decision, after the comparison with the seven translators.
 
   **Accepted by the project author.** -/
-  bg_13_25_meditation : ∃ p t, (∀ t', t ≼ t' → Practices p t') ∧ ∃ t', t ≼ t' ∧ SeesSelf p t'
+  bg_13_25_meditation : ∃ p t, Practices p t ∧ ∃ t', t ≼ t' ∧ SeesSelf p t'
   /-- 13.25: others (*anye*) through Sankhya-Yoga. That they are other persons than the first is not encoded.
 
   **Accepted by the project author.** -/
@@ -469,7 +470,7 @@ theorem bg_13_24 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Ch08
 /-- 13.25: each of the three ways has led someone to the realization of the Self. The way of works is one of them, on a level with the
 others. -/
 theorem bg_13_25 [Textual] :
-    (∃ p t, (∀ t', t ≼ t' → Practices p t') ∧ ∃ t', t ≼ t' ∧ SeesSelf p t') ∧
+    (∃ p t, Practices p t ∧ ∃ t', t ≼ t' ∧ SeesSelf p t') ∧
       (∃ p t, FollowsSankhya p t ∧ ∃ t', t ≼ t' ∧ SeesSelf p t') ∧ ∃ p t, KarmaYoga p t ∧ ∃ t', t ≼ t' ∧ SeesSelf p t' :=
   ⟨bg_13_25_meditation, bg_13_25_sankhya, bg_13_25_karma⟩
 

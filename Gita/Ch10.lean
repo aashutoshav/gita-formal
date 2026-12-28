@@ -166,7 +166,8 @@ class Textual : Prop where
   **Accepted by the project author.** -/
   bg_10_7 : ∀ p t, KnowsMajesty p t → ∃ t', t ≼ t' ∧ ∀ u, t' ≼ u → Disciplined p u
   /-- 10.2, with 7.26: nobody but Krishna comprehends him. "Neither the gods nor the great sages know" his origin, and
-  "no one knows Me". Both are Krishna's words.
+  "no one knows Me". Both are Krishna's words. They say "know"; that this is comprehending, and not the
+  knowing of 7.3, and that Krishna himself is excepted, is our reading.
 
   An earlier version took this from 10.15, "You alone know Yourself". But Arjuna says that, and his words tell us only
   about Arjuna (decision 200).

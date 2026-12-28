@@ -281,7 +281,8 @@ class Textual : Prop where
   bg_7_27 : ∀ p t, AtBirth p t → Deluded p t ∧ ¬ FreeOfLikesDislikes p t
   -- Who does
   /-- 7.28: those of virtuous deeds whose sin has come to an end, being free from the delusion of
-  duality, adore Me. An end of sin (*anta-gataṁ pāpam*) means that none is carried any
+  duality, adore Me. The delusion "of duality" (*dvandva-moha*) is read as all delusion, since 7.27 makes the one the cause of the
+  other. An end of sin (*anta-gataṁ pāpam*) means that none is carried any
   more, and none is incurred from then on. "Firm in their
   convictions" is not encoded.
 

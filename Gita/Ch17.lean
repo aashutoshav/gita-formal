@@ -302,7 +302,7 @@ class Textual : Prop where
   **Accepted by the project author.** -/
   bg_17_2 : ∀ p b t, Wears p b t → ∃ g, FaithOf p g t
   /-- 17.4: the sattvic sacrifice to the gods, the rajasic to yakshas and rakshasas, the tamasic to ghosts and spirits. "The sattvic" are those whose faith is sattvic,
-  since one "is what his faith is" (17.3). Read as: *if* one sacrifices to any of these, it is to those of his own kind. That everyone does sacrifice to them is not said;
+  since one "is what his faith is" (17.3). Read as: *if* one sacrifices to any of these, it is to those of his own kind. "To no other kind" is drawn from the contrast of the three; it is not a word of the verse. That everyone does sacrifice to them is not said;
   see `if_everyone_sacrificed_by_his_faith`. An earlier version had only the sign, now proved in `worship_shows_faith`.
 
   **Accepted by the project author.** -/

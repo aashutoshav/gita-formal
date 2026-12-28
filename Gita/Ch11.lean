@@ -102,8 +102,8 @@ class Textual : Prop where
   -- Time, the destroyer
   /-- 11.32: even without you, the warriors will cease to exist. Read as: those whom Krishna has "killed" fall in
   this battle, with no condition that Arjuna fights. "All the warriors" is narrowed to them. The Sanskrit has
-  *pratyanīkeṣu*, "in the opposing ranks", which most read as the enemy's, so Arjuna is not among them in any case. That
-  *all* of these fall in this battle is not claimed.
+  *pratyanīkeṣu*, "in the opposing ranks", which four translators read as the enemy's, and on that reading Arjuna is not among
+  them. That all the warriors in the opposing ranks fall in this battle is not claimed, so this says less than the verse.
 
   **Accepted by the project author.** -/
   bg_11_32 : ∀ p, SlainByKrishna p → ∃ t, SlainIn p battle t
@@ -275,7 +275,8 @@ theorem bg_11_33_instrument [Ch04.Textual] [Textual] (t : Time) (f : Performs ar
 /-! ## Block 4: by devotion alone (11.47–11.55) -/
 
 /-- 11.54: by single-minded devotion he *can* be seen in this form (*śakyaḥ … draṣṭum*). "Can" needs one case, and Arjuna is
-it: he was so devoted (11.53) and saw it (11.24). An earlier version had a premise that everyone so devoted will see it,
+it: he was so devoted (11.53–54) and saw it (11.24). That he saw it *by* devotion is not encoded,
+only that it followed. "In this form" is read as the cosmic form; one translator takes it as the four-armed one. An earlier version had a premise that everyone so devoted will see it,
 which the verse does not promise. Corrected at the project author's decision, after the comparison with the seven translators. -/
 theorem bg_11_54_seen [Textual] : ∃ p t t', SoleDevotion p t ∧ t ≼ t' ∧ SeesCosmicForm p t' :=
   let ⟨t, s, _⟩ := Textual.bg_11_24

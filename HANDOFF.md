@@ -23,7 +23,7 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 - **Rule from the user (decision 200): the Gita is what Krishna says.** Arjuna's words tell us only about Arjuna, whether said before or after the teaching. `Ch10` once took a premise from Arjuna's words (10.15); since decision 225 it rests on 10.2 and 7.26 (`bg_10_2_alone`).
 - Decisions 201–214 are accepted too. **Next:** nothing is agreed; see "Ideas for what comes next".
 - **All premises were compared with the seven translators** at the user's request; the report is `TRANSLATIONS.md`. The user then had 13 premises corrected, 9 guarantees softened, and 3.9 (with 4.23) and 2.51 corrected: decisions 215–224.
-  They accepted the new bridge `interp_bg_3_clinging_binds` (218), knowing that it is proved independent of the rest. 215–224 are all accepted: 215 and 216 after seeing each with its Sanskrit, the rest together. The six readings still open were then settled (decisions 225–230): 10.15, 17.4, 3.15 and 6.7 changed, 4.35 and 11.32 kept. These are accepted too, including that 17.4 now excludes worshipping two kinds of beings at one moment. Nothing waits for a verdict. The data has translators only, no commentaries.
+  They accepted the new bridge `interp_bg_3_clinging_binds` (218), knowing that it is proved independent of the rest. 215–224 are all accepted: 215 and 216 after seeing each with its Sanskrit, the rest together. The six readings still open were then settled (decisions 225–230): 10.15, 17.4, 3.15 and 6.7 changed, 4.35 and 11.32 kept. These are accepted too, including that 17.4 now excludes worshipping two kinds of beings at one moment. **The corrected wording was then rechecked by three fresh readers:** nothing contradicts its verse; "The second check" at the end of `TRANSLATIONS.md` lists what they found. At the user's request four premises (4.38, 13.25, 9.9, 6.27) and many comments were corrected: decisions 231–235, built, proved consistent, audited, accepted and pushed. The user was told that 18.45 could support a bridge from karma-yoga to being perfected in yoga (4.38), and it was left out. The data has translators only, no commentaries.
 - **The user's rule: an earlier "Accepted" is no reason to keep a reading.** Judge each by the Sanskrit and by how it fits the whole.
 
 | Chapter | Encoded | Data | Textual premises | Bridges | Theorems |
@@ -155,7 +155,7 @@ The grep must print nothing. The first one must end in "Build completed successf
   `AbidesInKrishna` and, since chapter 10, `MindOnKrishna`, and since chapter 12 `ForGod` and `BestYogi`.
   `TakesRefuge` is the parameter `turned` since chapter 16, and `EvilDoer` its opposite; whoever has turned is `Destined`.
 - **`COVERAGE.md`**: totals, one row per verse, forward references, and the numbered
-  interpretive decisions (1–230). Edit it directly.
+  interpretive decisions (1–235). Edit it directly.
 
 ## Steps for a new chapter
 
@@ -446,7 +446,7 @@ None is agreed.
 
 - Have the notes on the schools checked against the commentaries (many cells say "Check").
 - One optional file per school, on top of the finished base (see "The schools").
-- Independence models: which premises follow from the others, so that the base can be made smaller. 41 premises are used by no theorem. Done for one bridge: `Model.clinging_bridge_is_independent`, through the parameter `unbound` of `Params`; `AllButTwo` holds everything but the bridges it and Ch 15 test.
+- Independence models: which premises follow from the others, so that the base can be made smaller. 42 premises are used by no theorem. Done for one bridge: `Model.clinging_bridge_is_independent`, through the parameter `unbound` of `Params`; `AllButTwo` holds everything but the bridges it and Ch 15 test.
 
 ## Lean pitfalls met so far
 

@@ -103,6 +103,10 @@ class MeditationVocab [World] where
   GivenTo : Person → Excess → Time → Prop
   /-- Sees the Self by the self (6.20). -/
   SeesSelf : Person → Time → Prop
+  /-- The person's rajas is stilled (*śānta-rajas*, 6.27). More than that it does not predominate.
+
+  **Accepted by the project author.** -/
+  RajasStilled : Person → Time → Prop
   /-- The absolute, supreme Bliss (6.21, 6.27–28). -/
   AbsoluteBliss : Person → Time → Prop
   /-- Sees the Self in everything and everything in the Self (6.29). It describes how the yogi
@@ -148,7 +152,7 @@ class MeditationVocab [World] where
   YogiHigherThan : Aspirant → Prop
 
 export MeditationVocab (Monk HasExpectations WishesToAscend IsMeansFor OwnFriend OwnEnemy
-  SelfComposed Practices MindControlled AbidesInKrishna HasPeaceInKrishna GivenTo SeesSelf AbsoluteBliss
+  SelfComposed Practices MindControlled AbidesInKrishna HasPeaceInKrishna GivenTo SeesSelf RajasStilled AbsoluteBliss
   SeesSelfInAll SeesKrishnaInAll LostToKrishna EstablishedInUnity FeelsAsOwn BestYogi
   MindOnKrishna Strives Deflected EngagedInGood DeplorableEnd InRighteousWorlds BornInto
   RegainsWisdom AtHighestGoal YogiHigherThan)
@@ -223,7 +227,8 @@ class Textual : Prop where
   /-- 6.6: for one who has not, his self acts like an enemy. -/
   bg_6_6_enemy : ∀ p t, ¬ SensesControlled p t → OwnEnemy p t
   /-- 6.7: the supreme Self of one who has this control and is tranquil is composed (*samāhitaḥ*). The English of the
-  data has "becomes manifest", which no other translator has, and an earlier version followed it.
+  data has "becomes manifest", and an earlier version followed it. The two Hindi translators have the supreme Self
+  "present" or "attained"; the other four have "steady" or "balanced".
 
   **Accepted by the project author.** -/
   bg_6_7_composed : ∀ p t, SensesControlled p t → Peaceful p t → SelfComposed p t
@@ -263,15 +268,15 @@ class Textual : Prop where
   /-- 6.24: desires arise from thoughts (*saṅkalpa*). Read as: where there is desire, there is
   *saṅkalpa*. -/
   bg_6_24 : ∀ p o t, Desires p o t → HasExpectations p t
-  /-- 6.27: supreme Bliss comes to the yogi whose mind is tranquil, whose rajas is eliminated, who
+  /-- 6.27: supreme Bliss comes to the yogi whose mind is tranquil, whose rajas is stilled (*śānta-rajasam*), who
   is identified with Brahman and untainted. "Identified with Brahman" is *brahma-bhūta*, as in
-  5.24, so `InBrahman` is reused. "Alone" is not encoded.
+  5.24, so `InBrahman` is reused. The English has "to this yogi *alone*"; the Sanskrit does not.
 
   **Accepted by the project author.** -/
-  bg_6_27 : ∀ p t, Peaceful p t → ¬ GunaVocab.Predominates p .rajas t → InBrahman p t →
+  bg_6_27 : ∀ p t, Peaceful p t → RajasStilled p t → InBrahman p t →
     FreeOfSin p t → ∃ t', t ≼ t' ∧ AbsoluteBliss p t'
   /-- 6.28: constantly concentrating thus, the taintless yogi attains the absolute bliss of
-  contact with Brahman.
+  contact with Brahman. "Easily" (*sukhena*) is not encoded.
 
   **Accepted by the project author.** -/
   bg_6_28 : ∀ p t, (∀ t', t ≼ t' → Practices p t') → FreeOfSin p t →
@@ -295,8 +300,8 @@ class Textual : Prop where
   **Accepted by the project author.** -/
   bg_6_35 : ∀ p t, (∀ t', t ≼ t' → Practices p t') → Dispassionate p t →
     ∃ t', t ≼ t' ∧ MindControlled p t'
-  /-- 6.36: one who strives and has a controlled mind *can* attain yoga (*śakyaḥ*), "through the means". The logic has no
-  abilities. Read as: whoever goes on striving, with the mind under control, does attain it, then or later.
+  /-- 6.36: one who strives and has a controlled mind *can* attain yoga (*śakyaḥ*), "by the proper means" (*upāyataḥ*). The means are not
+  encoded, nor is the first half, that yoga is hard to attain without such control. The logic has no abilities. Read as: whoever goes on striving, with the mind under control, does attain it, then or later. That is more than "can".
 
   An earlier version promised it to anyone who strives for a moment. Corrected at the project author's
   decision, after the comparison with the seven translators.
@@ -326,7 +331,7 @@ class Textual : Prop where
     NewBodyAt p t t' → RegainsWisdom p t' ∧ Strives p t'
   /-- 6.45: the yogi who strives *with effort* (*prayatnād yatamānaḥ*), purified from sin and perfected through many
   births, achieves the highest Goal. Read as: whoever keeps striving comes to it in the end, purified, however many
-  births it takes.
+  births it takes. "With effort", and "perfected" apart from "purified", are not encoded.
 
   An earlier version promised it to whoever strives at one moment. Corrected at the project author's
   decision, after the comparison with the seven translators.
@@ -543,7 +548,7 @@ theorem bg_6_20 [Ch02.Textual] [Textual] (p : Person) (t : Time) (a : Absorption
 /-- 6.27, shortened: for one identified with Brahman, "untainted" need not be asked separately: he is steady, so
 has yoga, and has cast off sin. Uses `Ch05.bg_5_20` and `Ch02.steady_has_yoga`. Bridge: `interp_disciplined_is_yoga`. -/
 theorem bg_6_27 [Ch02.Textual] [Ch02.Interp] [Ch05.Textual] [Textual] (p : Person) (t : Time)
-    (h : Peaceful p t) (r : ¬ GunaVocab.Predominates p .rajas t) (b : InBrahman p t) :
+    (h : Peaceful p t) (r : RajasStilled p t) (b : InBrahman p t) :
     ∃ t', t ≼ t' ∧ AbsoluteBliss p t' :=
   Textual.bg_6_27 p t h r b (steady_has_yoga p t (Ch05.bg_5_20 p t b).1).2.2
 

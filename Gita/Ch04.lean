@@ -65,6 +65,11 @@ class KnowledgeVocab [World] where
   Burned : Person → Act → Time → Prop
   /-- Possesses the Knowledge (*jñāna*) that 4.33–42 praise. -/
   HasKnowledge : Person → Time → Prop
+  /-- Has become perfected in yoga (*yoga-saṁsiddha*, 4.38). How one becomes so is not said there. Distinct from `KarmaYoga`, which can
+  be a matter of one moment.
+
+  **Accepted by the project author.** -/
+  PerfectedInYoga : Person → Time → Prop
   /-- Sees the ladle, oblation, fire and offerer as Brahman (4.24). -/
   SeesOfferingAsBrahman : Person → Time → Prop
   /-- Sees all beings in the Self and in Krishna (4.35). -/
@@ -75,7 +80,7 @@ class KnowledgeVocab [World] where
 
 export KnowledgeVocab (now TakesForm VirtueDeclines KnowsPastLives KnowsDivineBirth
   KnowsUntainted AttainsKrishna Purified classification ReallyDoes SeesInactionInAction
-  SeesActionInInaction Burned HasKnowledge SeesOfferingAsBrahman SeesAllInSelf Faithful
+  SeesActionInInaction Burned HasKnowledge PerfectedInYoga SeesOfferingAsBrahman SeesAllInSelf Faithful
   Diligent Doubting)
 
 -- Some theorems use only part of the vocabulary; the extra instances are harmless.
@@ -108,7 +113,7 @@ class Textual : Prop where
   bg_4_9_attains : ∀ p t, KnowsDivineBirth p t → ∃ t', t ≼ t' ∧ AttainsKrishna p t'
   /-- 4.10: devoid of attachment, fear and anger, absorbed in Me and purified by the austerity
   of knowledge, *many* have attained My state. "Many" is reduced to: someone, other than Krishna, did. That it was
-  before the time of speaking is not encoded.
+  before the time of speaking is not encoded, nor that they "took refuge in Me" (*mām upāśritāḥ*).
 
   An earlier version made it a rule for everyone with these marks. Corrected at the project author's
   decision, after the comparison with the seven translators. (7.23 does promise it to every devotee.)
@@ -148,7 +153,7 @@ class Textual : Prop where
   bg_4_31 : ∀ p t, EatsRemnants p t → ∃ t', t ≼ t' ∧ InBrahman p t'
   -- Knowledge
   /-- 4.35: knowing this, one will not be deluded again. The Sanskrit adds "in this way" (*evam*), which is not
-  encoded. Read without restriction because delusion comes of ignorance (5.15), which Knowledge destroys (5.16), and
+  encoded, so this claims more than the verse. It is read without restriction because delusion comes of ignorance (5.15), which Knowledge destroys (5.16), and
   because 2.72 says "one is not deluded" without the phrase.
 
   **Accepted by the project author.** -/
@@ -164,15 +169,14 @@ class Textual : Prop where
   bg_4_36 : ∀ p t, HasKnowledge p t → ∀ t', t ≼ t' → ¬ BearsSin p t'
   /-- 4.37: the fire of Knowledge reduces all actions to ashes. -/
   bg_4_37 : ∀ p t, HasKnowledge p t → ∀ a, Performs p a t → Burned p a t
-  /-- 4.38: one *perfected* through yoga realizes it in time. Perfection takes time, so this is read as: one who
-  keeps to the karma-yoga of 2.47–48 from now on, like "constantly" in 3.31. Whether one is perfected, the logic does
-  not say separately.
+  /-- 4.38: one *perfected* in yoga (*yoga-saṁsiddhaḥ*) finds Knowledge in time (*kālena … vindati*), in himself. The English of
+  the data has "perfected over time"; five translators join "in time" to the finding, as the word order suggests. "Of his own accord,
+  in himself" is not encoded.
 
-  An earlier version asked for a single moment of karma-yoga. Corrected at the project author's
-  decision, after the comparison with the seven translators.
+  Earlier versions asked instead for a moment of karma-yoga, and then for karma-yoga without a break.
 
   **Accepted by the project author.** -/
-  bg_4_38 : ∀ p t, (∀ t', t ≼ t' → KarmaYoga p t') → ∃ t', t ≼ t' ∧ HasKnowledge p t'
+  bg_4_38 : ∀ p t, PerfectedInYoga p t → ∃ t', t ≼ t' ∧ HasKnowledge p t'
   /-- 4.39: the faithful and diligent, with controlled organs, attain Knowledge. -/
   bg_4_39_knowledge : ∀ p t, Faithful p t → Diligent p t → SensesControlled p t →
     ∃ t', t ≼ t' ∧ HasKnowledge p t'
@@ -334,9 +338,9 @@ theorem bg_4_30 [Ch03.Textual] [Textual] (p : Person) (t : Time) (e : EatsRemnan
 theorem bg_4_32 [Ch03.Textual] : ArisesFrom .sacrifice .action :=
   bg_3_14_action
 
-/-- 4.33 with 4.37–38: action culminates in knowledge. Karma-yoga, kept up, leads to a time when one has
-Knowledge and every act is burned. This joins the two paths of 3.3. -/
-theorem bg_4_33 [Textual] (p : Person) (t : Time) (k : ∀ t', t ≼ t' → KarmaYoga p t') :
+/-- 4.33 with 4.37–38: action culminates in knowledge. Whoever is perfected in yoga comes to a time when he has
+Knowledge and every act is burned. That keeping up karma-yoga perfects one is not claimed. -/
+theorem bg_4_33 [Textual] (p : Person) (t : Time) (k : PerfectedInYoga p t) :
     ∃ t', t ≼ t' ∧ HasKnowledge p t' ∧ ∀ a, Performs p a t' → Burned p a t' :=
   let ⟨t', l, h⟩ := bg_4_38 p t k
   ⟨t', l, h, bg_4_37 p t' h⟩
@@ -394,14 +398,15 @@ theorem bg_4_40 [Textual] (p : Person) (t : Time) :
   · exact .inr fun d => n (bg_4_40_ruin p t (fun k => bg_4_42 p t k d) f d)
 
 /-- 4.42, "take recourse to yoga and rise up": with the battle before him, an Arjuna who
-keeps to karma-yoga fights, and comes to a Knowledge that cuts away his doubt.
+is in karma-yoga fights; and if he is ever perfected in yoga, he comes to a Knowledge that cuts away his doubt.
 Uses `Ch02.arjuna_in_yoga_fights`. -/
 theorem bg_4_42_rise [Ch02.Textual] [Textual] (t : Time) (o : Occasion arjuna battle t)
-    (k : ∀ t', t ≼ t' → KarmaYoga arjuna t') :
+    (k : KarmaYoga arjuna t) (s : ∃ t', t ≼ t' ∧ PerfectedInYoga arjuna t') :
     Performs arjuna battle t ∧ ∃ t', t ≼ t' ∧ HasKnowledge arjuna t' ∧ ¬ Doubting arjuna t' :=
-  ⟨arjuna_in_yoga_fights t o (k t (Sorts.le_refl t)).even,
-   let ⟨t', l, h⟩ := bg_4_38 _ t k
-   ⟨t', l, h, bg_4_42 _ t' h⟩⟩
+  ⟨arjuna_in_yoga_fights t o k.even,
+   let ⟨u, m, q⟩ := s
+   let ⟨t', l, h⟩ := bg_4_38 _ u q
+   ⟨t', Sorts.le_trans m l, h, bg_4_42 _ t' h⟩⟩
 
 /-! ## Verses recorded as data -/
 

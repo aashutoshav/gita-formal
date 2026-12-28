@@ -21,7 +21,8 @@ Source: Swami Gambirananda's translation in `data/gita.json`.
 | 15 | 20 | 18 | 2 | Complete |
 | 16 | 24 | 18 | 6 | Complete |
 | 17 | 28 | 27 | 1 | Complete |
-| 18 | 78 | 0 | 0 | Not started |
+| 18 | 78 | 63 | 15 | Complete |
+| **All** | **701** | **498** | **203** | **Complete** |
 
 "Formalized" means at least one premise, definition or theorem encodes the verse. It does not
 mean that every phrase is encoded; the Notes column says what was left out.
@@ -32,7 +33,7 @@ mean that every phrase is encoded; the Notes column says what was left out.
 - 12 interpretive bridges (`Ch02.Interp`)
 - 47 theorems in `Ch02.lean`
 - `bg_2_22` was corrected while working on chapter 8 (decision 51)
-- Consistency: `Ch02.consistent`; jointly with chapters 3 to 17, `Ch17.consistent`
+- Consistency: `Ch02.consistent`; jointly with all the other chapters, `Ch18.consistent`
 
 The premises are fields of the classes `Textual` and `Interp`, not Lean `axiom`s. That is what
 makes consistency provable inside Lean. `#print axioms` on any theorem shows at most Lean's
@@ -160,8 +161,8 @@ Bridges that a later chapter may turn into a derived result. The cited verses we
 
 | Bridge | Assumes | Possibly discharged by |
 |---|---|---|
-| `interp_bg_3_own_duty_obligatory` | One's own duty is obligatory | 18.48: do not give up the duty to which one is born |
-| `interp_bg_3_alms_not_kshatriya` | Living on alms is not a kshatriya's own duty | 18.43: the natural duties of kshatriyas |
+| `interp_bg_3_own_duty_obligatory` | One's own duty is obligatory | **Proved** from 18.47 (`Ch18.Textual.bg_18_47_niyata`), if *niyata* there is the "obligatory" of 3.8. Chapter 3 keeps the bridge, because it cannot import a later chapter |
+| `interp_bg_3_alms_not_kshatriya` | Living on alms is not a kshatriya's own duty | **Supported, not proved.** 18.43 does not list it; that settles it only if the list is complete (`Ch18.alms_not_kshatriya_if`) |
 | `interp_bg_3_sattva_excludes_rajas` | Sattva and rajas do not predominate together | **Proved** from 14.10 (`Ch14.sattva_excludes_rajas`). Chapter 3 keeps the bridge, because it cannot import a later chapter |
 
 ### Flaws in the English of the data
@@ -344,10 +345,10 @@ easily freed from bondage". Chapter 5 was not changed; the missing line is now a
 
 | Bridge | Assumes | Possibly discharged by |
 |---|---|---|
-| `interp_bg_5_sankhya_renounces` | Those who follow Sankhya are the ones who renounce actions | 18.49: supreme perfection is attained through monasticism |
+| `interp_bg_5_sankhya_renounces` | Those who follow Sankhya are the ones who renounce actions | **Still an assumption.** 18.49 has *sannyāsa*, not "monasticism", and does not mention the Sankhyas (`Ch18.bg_18_49`) |
 
 The bridge is accepted by the project author. `RenouncesActions` was compared with 6.1–2 in
-chapter 6 and kept apart from its monk (decision 28). Still to compare: 18.2 (renunciation is giving up actions done with a desire for reward).
+chapter 6 and kept apart from its monk (decision 28). 18.2 gives *sannyāsa* a definition of its own (`Ch18.Sannyasa`), not linked to it (decision 198).
 
 ## Chapter 5 verse by verse
 
@@ -1372,11 +1373,13 @@ Done after chapters 2 to 17, so that Arjuna's argument can be tested against the
 - `Core.lean` and chapters 2 to 17 were not changed. `Model.lean` was: there are two objects of desire instead of one, and it is a choice whether Arjuna fights in the phase of sin, who is greedy, and which objects are desired.
   The worlds of the earlier models are otherwise as they were.
 
-`bg_1_31`, `bg_1_44` and `bg_1_47_bow` are not used by any theorem yet. Chapter 1 put `bg_2_34` and `bg_16_21_ought` to use.
+`bg_1_44` and `bg_1_47_bow` are not used by any theorem; `bg_1_31` is, in chapter 18. Chapter 1 put `bg_2_34` and `bg_16_21_ought` to use.
 
 Decision 184 was decided by the project author. Decisions 185 to 195 are accepted by the project author.
 
 ### What becomes of each step
+
+As chapters 2 to 17 leave it. For the end of the poem see "The end of Arjuna's argument" in chapter 18: only `onlySin` changes.
 
 | Step | Verses | What it says | Answered by | Result | Proved |
 |---|---|---|---|---|---|
@@ -1471,6 +1474,133 @@ transliteration *sa-bāndhavān*, "with their relatives".
 | 1.45 | `bg_1_31` | – | `Claim .sinOfGreed`<br>`bg_1_45` | `Greedy`<br>`bg_16_21_greed`<br>`bg_16_21_ought` | See decision 185 |
 | 1.46 | `bg_1_31` | – | `Claim .betterKilled`<br>`bg_1_46`<br>`yielding_does_not_avoid_sin` | `Ch02.bg_2_31`<br>`bg_2_33_sin`<br>`bg_2_34` | See decision 187 |
 | 1.47 | `bg_1_47_sorrow`<br>`bg_1_47_bow`<br>`bg_1_47_before` | – | `bg_1_47`<br>`his_grief_has_no_object`<br>`if_this_were_already_refusal`<br>`from_sorrow_to_release` | `bg_6_23`<br>`nothing_is_grievable`<br>`anatomy_of_sin`<br>`arjuna_will_be_released` | See decision 190 |
+
+## Chapter 18 totals
+
+The last chapter, and the only one that imports chapter 1.
+
+- 40 textual premises (`Ch18.Textual`)
+- 1 interpretive bridge (`Ch18.Interp`)
+- 54 theorems in `Ch18.lean`
+- Consistency of all eighteen chapters together: `Ch18.consistent`. Four models: `the_whole_way_model` (from grief, the whole argument, refusal and sin to 18.73 and fighting without sin, in one life), `still_one_or_many` (18.20–21 with
+  one Self and with many), `threefold_lists_model` (the lists are not empty, and Arjuna is on the way of 18.51–53 while he fights), and `greedy_warrior_model`, extended: he sins, and the battle is not the source of it.
+- `Core.lean` and the other chapters were not changed. `Model.lean` was only extended.
+
+Not used by any theorem: `bg_18_5_purify`, `bg_18_10`, `bg_18_12_accrues`, `bg_18_16`, `bg_18_45`, `bg_18_58_crosses`, `bg_18_66`, `bg_18_71`, `bg_18_73_memory`, `bg_18_73_grace` and `bg_18_73_fights`. No later chapter will use them.
+
+Decisions 196 to 200 were decided by the project author. Decisions 201 to 214 are accepted by the project author.
+
+### Bridge
+
+| Bridge | Assumes | Why |
+|---|---|---|
+| `interp_bg_18_battle_still_before_him` | The battle is still before Arjuna when he answers in 18.73 | No verse of the chapter says so; it is plain from the story, and "I stand" suggests it. Without it he will fight later, but not at the moment his delusion is gone, and 1.36 stays denied only on a condition |
+
+### The end of Arjuna's argument
+
+`Ch18.finalFate` is the summary, `Ch18.the_end_of_the_argument` the proof.
+
+| Step | Verses | Answered by | At the end |
+|---|---|---|---|
+| `noGood` | 1.31 | 2.31, 3.35, 18.47 | **Denied** |
+| `betterKilled` | 1.46 | 2.31 | **Denied** |
+| `onlySin` | 1.36, 1.39 | 18.73, with 3.37–40 | **Denied:** he fights at 18.73, undeluded, and does not sin (`bg_1_36_denied`). Needs the bridge above |
+| `noHappiness` | 1.36–37 | 5.13 | Denied **on a condition:** that he is controlled and renounces in mind |
+| `noHankering` | 1.32, 1.35 | 2.33, 3.37 | **Stands,** but is not detachment |
+| `sinOfGreed` | 1.45 | 16.21 agrees; 18.47 | **Stands,** but the sin comes of the greed and never of the battle |
+| `ruinsFamily`, `dutiesLost`, `vice`, `womenCorrupted`, `intermingling`, `hellForRuiners`, `forefathersFall`, `casteDutiesLost`, `heardOfHell` | 1.38–44 | – | **Never answered.** Not all of 1.38–42 can hold if he fights free of desire, anger and greed from then on (`Ch01.the_chain_breaks`) |
+
+18.48 grants that there is evil (*doṣa*, the word of 1.38–39) in the battle, as in every undertaking, and denies that this is a reason to stop (`bg_18_48_arjuna`).
+
+### Forward references
+
+| Bridge | What chapter 18 does |
+|---|---|
+| `interp_bg_3_own_duty_obligatory` | **Proves** it: 18.47 calls one's own duty *niyata* |
+| `interp_bg_3_alms_not_kshatriya` | Supports it: 18.43 does not list living on alms. Proved only if the list is complete (`alms_not_kshatriya_if`) |
+| `interp_bg_5_sankhya_renounces` | Leaves it an assumption |
+| `interp_bg_7_knowing_krishna_is_knowledge` | Supports it: 18.55 has one enter after knowing, which is proved without the bridge (`bg_18_55_enters`). Leaves it an assumption |
+
+### Flaws in the English of the data
+
+| Verse | In the data | Sanskrit | What was done |
+|---|---|---|---|
+| 18.7, 18.23 | "*daily* obligatory" | *niyata*, "obligatory", as in 3.8 | Sanskrit followed (`Obligatory`) |
+| 18.13 | "in the *Vedanta*, in which actions terminate" | *sāṅkhye kṛtānte*, "in the *Sankhya*, in its settled conclusion" (so Sivananda, Adidevananda) | Not encoded; noted |
+| 18.16 | "the *absolute* Self" | *ātmānaṁ kevalam*, "the Self *alone*" | Sanskrit followed (`SeesSelfAsSoleAgent`) |
+| 18.17 | "these *creatures*" | *imān lokān*, "these *people*" | Noted |
+| 18.21 | "[as possessing distinct *selves*]" | Not there; only "many entities, distinct" | Bracket not used: it would touch one Self or many |
+| 18.22 | "one *form*" | *kārya*, "one *effect*" | Sanskrit followed (`ClingsToOneEffect`) |
+| 18.26, 18.36, 18.42, 18.51 | Brackets | The translator's notes | Not used |
+| 18.28 | "naive" | *prākṛta*, "*vulgar*" | Sanskrit followed |
+| 18.35 | "*sensuality*" | *mada*, "*conceit*" | Sanskrit followed |
+| 18.37 | "the *purity* of one's intellect" | *ātma-buddhi-prasāda*, "the *serenity* of one's understanding", or of the understanding of the Self | Sanskrit followed (`FromSerenity`) |
+| 18.40 | "entity" | *sattva*, "*being*" | Read of whoever has a body |
+| 18.41 | "born from *Nature*" | *svabhāva*, "one's *own nature*"; 18.40 has the other word, *prakṛti* | Noted (`NaturalTo`) |
+| 18.45–46, 18.49–50 | "success" | *siddhi*, "*perfection*", as in 12.10 | Sanskrit followed (`Perfected`) |
+| 18.49 | "through *monasticism*"; "the state of one free from *duties*" | *sannyāsena*, "through *renunciation*"; *naiṣkarmya*, "*actionlessness*", as in 3.4 | Sanskrit followed (`bg_18_49`). As it stands the English says that duties end |
+| 18.53 | "superfluous possessions" | *parigraha*, "possessions" | Added word not used |
+| 18.54 | "has attained the *blissful Self*" | *prasannātmā*, "is *serene*" | Sanskrit followed (`Serene`) |
+| 18.57 | "concentration of your intellect" | *buddhi-yoga*, the word of 10.10 | Noted |
+| 18.60 | "your own *duty*"; "from *indiscretion*" | *karma*, "*action*"; *moha*, "*delusion*" | Sanskrit followed |
+| 18.66 | "all forms of *rites and duties*" | *sarva-dharmān*, "all *dharmas*" | Sanskrit followed (`GivesUpDharmas`) |
+| 18.67 | "does not render *service*" | *aśuśrūṣu*, also "does not *wish to hear*" | Both in the summary |
+
+In `data/verse.json` the Sanskrit of 18.36 also contains that of 18.37.
+
+## Chapter 18 verse by verse
+
+| Verse | Textual premise | Bridge | Theorem or definition | Reused | Notes |
+|---|---|---|---|---|---|
+| 18.1 | – | – | – | – | Data. Arjuna asks |
+| 18.2 | – | – | `Sannyasa`, `Tyaga`, `tyaga_includes_sannyasa_if`, `if_the_two_were_one` | `Ch06.bg_6_1` | Two definitions, not said to be one. Decision 198 |
+| 18.3–4 | – | – | – | – | Data |
+| 18.5 | `bg_18_5_ought`<br>`bg_18_5_purify` | – | `bg_18_6` | `IsPractice`, `Purified` | To be done, and purifying |
+| 18.6 | – | – | `bg_18_6` | `Ch06.bg_6_1` | Derived: without seeking results |
+| 18.7 | `bg_18_7` | – | `TamasicTyaga`, `leaving_the_battle_is_tamasic` | `bg_2_33_sin`<br>`refusal_is_desire` | Decision 201 |
+| 18.8 | `bg_18_8` | – | `RajasicTyaga`, `bg_18_8_arjuna` | `bg_2_33_sin` | The fruit of *tyāga* is read as peace. Decision 202 |
+| 18.9 | – | – | `SattvicTyaga`, `true_tyaga_acts` | `HoldsAsDuty` | Definition |
+| 18.10 | `bg_18_10` | – | – | `Doubting` | "Wise" not encoded |
+| 18.11 | – | – | `bg_18_11`, `Tyaga` | `bg_3_5` | Derived |
+| 18.12 | `bg_18_12_accrues`<br>`bg_18_12_never` | – | `bg_18_12`, `if_only_the_formal_renouncer` | `Ch06.bg_6_1` | The *sannyāsin* is the *tyāgin* of 18.11. Decision 198 |
+| 18.13–15 | `bg_18_14` | – | `Cause`, `the_agent_is_not_the_self` | `bg_13_32_acts` | Which five is data. Decision 206 |
+| 18.16 | `bg_18_16` | – | – | – | Sankhya and untrained understanding not encoded |
+| 18.17 | `bg_18_17_kills`<br>`bg_18_17_bound` | – | `bg_18_17`, `no_license` | `sin_binds` | With its two conditions. Decision 205 |
+| 18.18–19 | – | – | – | – | Data |
+| 18.20–22 | – | – | `KnowledgeOfKind`, `bg_18_20_one_or_many`, `if_sattvic_knowledge_were_Knowledge` | `knowledge_ends_desire` | Definitions. One Self or many stays open. Decision 208 |
+| 18.23–25 | – | – | `SattvicAction`, `RajasicAction`, `TamasicAction`, `sattvic_action_is_tyaga`, `the_battle_can_be_sattvic` | `bg_2_31` | Definitions. Decision 207 |
+| 18.26–28 | – | – | `SattvicAgent`, `RajasicAgent`, `TamasicAgent`, `the_rajasic_agent_has_no_yoga`, `the_rajasic_agent_is_ruined` | `bg_16_21_greed` | Definitions |
+| 18.29 | – | – | – | – | Data |
+| 18.30–32 | – | – | `IntellectOfKind`, `sattvic_intellect_is_not_rajasic` | – | Definitions |
+| 18.33–35 | – | – | `FirmnessOfKind` | – | Definitions. "Stupid" not encoded |
+| 18.36–39 | – | – | `JoyOfKind`, `bg_18_38` | `Ch05.bg_5_22` | Definitions |
+| 18.40 | `bg_18_40` | – | `present_is_not_binding`, `bg_18_40_beyond` | `Ch14.release_is_transcending`<br>`bg_14_20_free` | Present, not binding. Decision 203 |
+| 18.41–44 | `bg_18_41` | – | `VarnaDuty`, `dutyOf`, `bg_18_43`, `alms_not_kshatriya_if` | `interp_arjuna_kshatriya` | Decision 209 |
+| 18.45 | `bg_18_45` | – | – | `Perfected` | – |
+| 18.46 | `bg_18_46` | – | `bg_18_46_him`, `from_duty_to_brahman` | `ForGod`<br>`bg_7_6_origin` | – |
+| 18.47 | `bg_18_47`<br>`bg_18_47_niyata` | – | `bg_18_47_better`, `the_battle_is_no_source_of_sin`, `if_18_47_excused_everything`, `without_desire_no_sin` | `bg_3_35`<br>`bg_3_37_sin` | Decisions 196 and 204 |
+| 18.48 | `bg_18_48` | – | `bg_18_48_ought`, `bg_18_48_arjuna` | `bg_18_7` | *Doṣa* is not sin |
+| 18.49 | – | – | `bg_18_49` | `Ch05.bg_5_7` | Derived: unbound while acting |
+| 18.50 | `bg_18_50` | – | `from_duty_to_brahman` | `Perfected`, `InBrahman` | – |
+| 18.51–53 | `bg_18_53` | – | `WayToBrahman`, `bg_18_53_way` | `FitForBrahman` | Decision 210 |
+| 18.54 | `bg_18_54_becomes`<br>`_serene`, `_same`, `_devotion` | – | `bg_18_54`, `devotion_and_brahman` | `bg_2_72_no_relapse`<br>`bg_14_26` | No grief and no desire are derived |
+| 18.55 | – | – | `bg_18_55`, `bg_18_55_enters` | `bg_7_20`<br>`bg_11_54_known`<br>`bg_9_32` | Derived. Decision 210 |
+| 18.56 | `bg_18_56` | – | `bg_18_56_state`, `grace_is_still_not_partiality` | `bg_9_32`<br>`bg_9_29_impartial` | Decision 211 |
+| 18.57 | – | – | `bg_18_57` | `bg_12_7` | Derived. *Buddhi-yoga* not encoded |
+| 18.58 | `bg_18_58_crosses`<br>`bg_18_58_ruin` | – | `bg_18_58` | `bg_9_31_devotee`<br>`arjuna_will_be_released` | Ruin, but not the end of him |
+| 18.59–60 | `bg_18_59` | – | `what_is_left_to_him` | `bg_3_5_gunas` | Decision 212 |
+| 18.61 | `bg_18_61` | – | `bg_18_61_heart` | `bg_13_3`<br>`bg_5_14` | – |
+| 18.62 | `bg_18_62` | – | `bg_18_56_state` | `bg_9_32` | – |
+| 18.63 | `bg_18_63` | – | `what_is_left_to_him` | `arjuna_in_yoga_fights` | Decision 212 |
+| 18.64–65 | `bg_18_64` | – | `bg_18_65` | `bg_7_23_devotees`<br>`bg_9_29_impartial` | 18.65 derived |
+| 18.66 | `bg_18_66` | – | `refuge_ends_sin`, `giving_up_dharmas_is_not_refusing`, `if_it_meant_giving_up_results` | `bg_9_32`<br>`bg_2_33_sin` | Decisions 197 and 213. "Do not grieve" not encoded |
+| 18.67 | – | – | – | – | Data |
+| 18.68 | – | – | `bg_18_68` | `bg_7_23_devotees` | Derived from the devotion; the teaching not encoded |
+| 18.69–70 | – | – | – | – | Data |
+| 18.71 | `bg_18_71` | – | – | `InRighteousWorlds` | "Freed" not encoded: from what is not said |
+| 18.72 | – | – | – | – | Data |
+| 18.73 | `bg_18_73_after`, `_undeluded`, `_memory`, `_no_doubt`, `_grace`, `_fights` | `interp_bg_18_battle_still_before_him` | `bg_18_73`, `if_it_lasted`, `bg_1_36_denied`, `the_end_of_the_argument`, `from_grief_to_battle` | `bg_3_39`<br>`bg_3_40`<br>`refusal_is_desire` | An event. Decisions 199, 200 and 214 |
+| 18.74–78 | – | – | – | – | Data |
 
 ## Interpretive decisions
 
@@ -2028,6 +2158,31 @@ Corrections in chapter 3 after chapter 14, from comparing chapters 2 to 4 with t
 194. **"How can we be happy?" (1.36–37) is read as: once he has fought, he is never happy again.** It is denied for one who controls his senses and renounces mentally (5.13).
 195. **Duryodhana's words (1.3–11) are recorded under Sanjaya,** who reports them; `Core.lean` has no such speaker and was not changed. Which army is the stronger (1.10) and any link of *dharma-kṣetra* (1.1) with 13.2 are left open.
 
+196. **One's own duty is never the source of a sin (18.47).** *Decided by the project author.* The verse has no condition, so neither has `bg_18_47`; but it is said of the deed (`SourceOfSin`), and not that the person cannot sin meanwhile. So a
+     greedy warrior still sins, through his greed, and 1.45 stands. If it excused everything, 1.45 would be false whenever he fights greedily (`if_18_47_excused_everything`); if it held only without desire, it would add nothing (`without_desire_no_sin`).
+197. **What "having given up all *dharmas*" means stays open (18.66).** *Decided by the project author.* It is not refusing the battle: that would be the tamasic giving up of 18.7, and a sin by 2.33 (`giving_up_dharmas_is_not_refusing`). Of the four readings, this is the one where the
+     Sanskrit has a real tension: 18.48 forbids giving up (*na tyajet*) what is one's own *karma*, and 18.66 speaks of having given up (*parityajya*) all *dharmas*.
+198. ***Sannyāsa* and *tyāga* have two definitions (18.2), not said to be one.** *Decided by the project author.* 18.12's *sannyāsin* is set against the non-*tyāgin*, and is read as the *tyāgin* of 18.11.
+199. **18.73 is an event, at one moment.** *Decided by the project author.* Then he has no delusion and no doubt, and he fights. That it lasts is not said (`if_it_lasted`). 11.1 has "*this* delusion", and so stays data (decision 92).
+200. **Whose words count.** *Decided by the project author.* Krishna's words can be premises about how things are; Arjuna's tell us only about Arjuna, whether said before the teaching or after. One earlier premise rests on Arjuna's words, `Ch10.Textual.bg_10_15` ("You
+     alone know Yourself"). Krishna says nearly as much in 10.2 and 7.26. Chapter 10 was not changed; a note there waits for the project author.
+201. **"Not proper to give up" (18.7) is read as an ought, for everyone.** 3.8 was said to Arjuna and 3.25 of the enlightened.
+202. **"The fruit of *tyāga*" (18.8) is read as the peace of 12.12.** The verse does not say what the fruit is.
+203. **18.40: the qualities are *present* in every embodied being.** That nobody is *beyond* them (14.20–26) is not said. Otherwise nobody could die released (`present_is_not_binding`).
+204. **One's own duty is *niyata* (18.47), and so obligatory in the sense of 3.8 and 18.7.** *Svabhāva-niyata* is "set by one's own nature"; that the same word means the same thing is our reading. It proves a bridge of chapter 3.
+205. **18.17 keeps both its conditions,** no sense of being the agent and an untainted intellect. "He does not kill" is `¬ ReallyDoes`, as in 4.20. Sinlessness is derived, and is no license (`no_license`).
+206. **The agent (18.14) is one of five causes, and what it is, is not said.** It is not the Self, by 13.32. 18.16 faults seeing the Self *alone* as the agent; it does not say that the Self has no part.
+207. **The threefold lists are definitions, read whole.** Mixed cases have no name, as in chapter 17 (decision 178). They are not linked to the quality that predominates in the person.
+208. **18.20–21 say what each knowledge sees, not that it is so.** So one Self or many stays open (`bg_18_20_one_or_many`, `Model.still_one_or_many`). The order of rank leans toward one. Sattvic knowledge is not said to be the Knowledge of 4.34–39.
+209. **The duties of 18.41–44 are "natural"; birth is not mentioned there.** 18.41 traces them to the qualities. *Sahaja* in 18.48 can mean "born with one" or "innate". We tie them to one's order (`OfVarna`), and do not say how one comes to belong to it. Nor do these verses say that
+     scripture enjoins the battle (decision 171).
+210. **18.49–55: perfection, Brahman, supreme devotion, knowing, entering, each "then or later".** The last two are derived. Since devotion to Krishna alone leads to Brahman (14.26) and Brahman to supreme devotion, neither is only a means (`devotion_and_brahman`).
+211. **Grace is a word of its own (18.56, 18.58, 18.62, 18.73).** That release comes by grace *alone* is not said. It is not partiality (`grace_is_still_not_partiality`).
+212. **18.59–63 can all hold.** If he resolves out of egoism not to fight, he fights later all the same, helplessly; if he is in yoga, he fights without sin. So what is left to him is with what mind. How the Lord's turning (18.61) and the
+     choice (18.63) go together is not said.
+213. **"I will free you from all sins" (18.66) is read as: from some time on he sins no more.** It grants that he has sins, and does not say that this battle is one. For anyone, refuge brings at least a time without sin (`refuge_ends_sin`).
+214. **The battle is still before him at 18.73** (`interp_bg_18_battle_still_before_him`). This is the only bridge of the chapter.
+
 ## Where the schools differ
 
 Notes only: nothing here is a premise, and no theorem depends on it. A row is added only when one
@@ -2037,12 +2192,12 @@ commentaries. Check them against the commentaries before relying on them.
 
 | Question | Verses | Advaita (Shankara) | Vishishtadvaita (Ramanuja) | Dvaita (Madhva) | Our encoding |
 |---|---|---|---|---|---|
-| Is there one Self or many? | 2.12, 4.35, 5.7, 6.29–32, 7.5, 7.18–19, 8.20–22, 9.15, 9.22, 10.20, 11.40, 12.3, 13.3, 13.17, 13.23, 13.31, 13.34, 14.2, 14.27, 15.7, 15.16–17; later 18.20–21 | One; plurality is only apparent | Many and real, alike in nature, belonging to God | Many and real, distinct from God and from one another | Open, by decision of the project author (decision 114; before it 2, 26, 34, 40, 69, 78 and 96). What 13.3 lacks for one Self is that a body has only one knower: Advaita supplies it; the other two have two knowers in the body, God and the self. `one_knower_model` and `two_knowers_model` show that the premises so far fit either answer. For 15.7 and 15.17 see decisions 149 and 156 |
+| Is there one Self or many? | 2.12, 4.35, 5.7, 6.29–32, 7.5, 7.18–19, 8.20–22, 9.15, 9.22, 10.20, 11.40, 12.3, 13.3, 13.17, 13.23, 13.31, 13.34, 14.2, 14.27, 15.7, 15.16–17; 18.20–21 | One; plurality is only apparent | Many and real, alike in nature, belonging to God | Many and real, distinct from God and from one another | Open, by decision of the project author (decision 114; before it 2, 26, 34, 40, 69, 78 and 96). What 13.3 lacks for one Self is that a body has only one knower: Advaita supplies it; the other two have two knowers in the body, God and the self. `one_knower_model` and `two_knowers_model` show that the premises fit either answer, and `still_one_or_many` that they do to the end. For 15.7 and 15.17 see decisions 149 and 156; for 18.20–21, decision 208 |
 | Is release possible while still living? | 2.51, 2.72, 5.19–20, 5.26, 6.1, 7.17, 12.12–19, 13.12, 13.31, 14.20, 14.22–25 | Yes | Generally no; only after death | God may be seen directly while living; full release comes after death | Yes (decisions 27 and 41; by 7.17 the man of Knowledge is released at once; so are most of those described in 12.13–19, decision 108; and by 14.20 whoever has gone beyond the qualities, decision 129). **This is not neutral:** it leans toward Advaita |
-| Is one who does his duty without depending on the result literally a renouncer? | 6.1–2, 12.11–12; compare 5.2–3 and 18.11 | No; he is called one in praise. Formal renunciation goes with the path of knowledge | Yes; knowledge is contained in his action. (Adidevananda's 6.2 in `data/translation.json` adds "Jnana Yoga" and "Karma Yoga") | Yes, broadly: renunciation is giving up desire | Yes (decision 29), and by 12.12 whoever renounces results with a controlled mind is at peace, and so released, at once (decision 104). **This is not neutral:** it leans away from Advaita, which reads 12.12 as praise |
+| Is one who does his duty without depending on the result literally a renouncer? | 6.1–2, 12.11–12; 18.2–12; compare 5.2–3 | No; he is called one in praise. 18.12's *sannyāsins* are the monks. Formal renunciation goes with the path of knowledge | Yes; knowledge is contained in his action. (Adidevananda's 6.2 in `data/translation.json` adds "Jnana Yoga" and "Karma Yoga") | Yes, broadly: renunciation is giving up desire | Yes (decision 29), and by 12.12 whoever renounces results with a controlled mind is at peace, and so released, at once (decision 104). *Sannyāsa* and *tyāga* have two definitions (18.2), and 18.12's *sannyāsin* is the *tyāgin* (decision 198). **This is not neutral:** it leans away from Advaita, which reads 12.12 as praise |
 | What is the "inaction" of 6.3? | 6.3; compare 3.5, 4.18 and 18.11 | Withdrawal from all works | Tranquility; works continue until the vision of the self is won | Not looked into | Not performing nothing, given 3.5 (decision 30). **This is not neutral:** it does not fit the Advaita reading if withdrawal is taken literally |
 | In what sense is the man of Knowledge "the Self itself"? | 7.18; compare 7.17 and 7.19 | Literally: he is not different from God | God holds him to be as his own self, his support | As dear as his own self; the difference stays real | Krishna *regards* him so (decision 40). It says less than Advaita would, and excludes no reading. The translation, "the Self itself", leans toward Advaita |
-| Does adoring God suffice for release, or is Knowledge needed in between? | 7.16–19, 7.23, 9.30–34, 10.10–11, 11.54, 12.6–8, 13.19, 13.25–26; later 18.55 | Devotion leads to release by way of Knowledge | Devotion, or taking refuge, is itself the means | Devotion, by God's grace | Every devotee is released, then or later (decision 39), and so is whoever takes refuge (decision 64). For the ever devoted, 10.10–11 add that wisdom given by Krishna leads them to him; whether it is the Knowledge of 4.34–39 is left open (decision 77). By 11.54 single-minded devotion also brings Knowledge, then or later, but release is not said to come by way of it (decision 90). 12.7 adds that Krishna himself delivers, and does not mention Knowledge (decision 100). So it fits all three; the wording of 12.7 suits the second and third best |
+| Does adoring God suffice for release, or is Knowledge needed in between? | 7.16–19, 7.23, 9.30–34, 10.10–11, 11.54, 12.6–8, 13.19, 13.25–26, 18.49–56, 18.62–66 | Devotion leads to release by way of Knowledge | Devotion, or taking refuge, is itself the means | Devotion, by God's grace | Every devotee is released, then or later (decision 39), and so is whoever takes refuge (decision 64). For the ever devoted, 10.10–11 add that wisdom given by Krishna leads them to him; whether it is the Knowledge of 4.34–39 is left open (decision 77). By 11.54 single-minded devotion also brings Knowledge, then or later, but release is not said to come by way of it (decision 90). 12.7 adds that Krishna himself delivers, and does not mention Knowledge (decision 100). So it fits all three; the wording of 12.7 suits the second and third best. 18.54–55 put devotion after Brahman and entering after knowing, and 18.56 names grace; no order of rank is said (decisions 210 and 211) |
 | What mistake does 7.24 describe? | 7.24–25; compare 4.6–9, 9.11, 11.47 | Taking the formless supreme for one who has just become manifest | Taking the Lord, who descended by his own will, for an ordinary man born of karma | Not looked into | His forms appear, his Self never does (decision 48). **This is not fully neutral:** by 2.28, as encoded, those forms come and go like bodies, which does not suit schools that hold his form to be eternal |
 | Which Reality is the second Unmanifest, "My supreme abode"? | 8.20–21, 12.1–5, 13.13–18; compare 10.12, 11.38, 15.6, 15.16–18 | Brahman, which is Krishna's own true nature | The individual self freed from matter; God is spoken of separately in 8.22 | Not looked into | Which Reality it is stays open (decision 56), but to reach it is to attain Krishna, by decision of the project author (decision 145). **This is not neutral:** it leans toward Advaita, and does not fit the Vishishtadvaita reading of 8.21 and 15.6 |
 | Does everyone who is released go by the bright course? | 8.24, 8.26; compare 2.72, 5.19–20, 5.26 | No. It is for worshippers of the qualified Brahman, who are freed by stages; one with full Knowledge goes nowhere | Yes, it is the path of the released | Broadly yes | Not required (decision 55). **This is not neutral:** by 2.72 and 5.20 as encoded the established are released without it, which leans toward Advaita |
@@ -2056,17 +2211,18 @@ commentaries. Check them against the commentaries before relying on them.
 | Is Krishna's cosmic form real and lasting? | 11.4, 11.47; compare 2.28, 7.24 | A form taken through Maya; in the highest truth he is formless | Real, his own divine form | Real and eternal | Open (decision 93) |
 | Which is better, meditating on Krishna or on the Unmanifest? | 12.1–7; compare 6.47, 7.17–18 | Those who meditate on the Unmanifest are the knowers, one with God already; devotion to the Lord is called best because it is easier, for those not yet fit | Devotion to God is higher; the Unmanifest is the individual self, a harder and lesser aim | Devotion; the Unmanifest is not the supreme Lord. (Which it is, not looked into) | The first are "the most perfect yogis"; both attain Krishna; the groups can overlap (decisions 99, 101 and 102). That the second path is lesser is not said. Fits either way |
 | Do the marks of 12.13–19 and 14.22–25 describe a formal renouncer? | 12.16, 12.19, 14.25 | Yes: "homeless" and "renounced every undertaking" fit the monk established in Knowledge | No: such a person does his duty without attachment, to a home or to results | Not looked into | Not necessarily: a fighting Arjuna can have them all (decisions 110 to 112 and 138). **This is not neutral:** it leans away from Advaita |
-| Who really acts, and who enjoys? | 13.21–22, 13.30–33; compare 3.27, 4.13, 18.14–16 | Neither belongs to the Self; both only appear to, through ignorance | The self is truly an agent and enjoyer; that it "does not act" means that action driven by the gunas is not its own nature | The self truly acts, dependent on God | The Self does not act and is not tainted; the person experiences and is attached (decisions 119 and 125). **This is not fully neutral:** taken without qualification, 13.32 fits Advaita more easily |
+| Who really acts, and who enjoys? | 13.21–22, 13.30–33, 18.13–17; compare 3.27, 4.13 | Neither belongs to the Self; both only appear to, through ignorance | The self is truly an agent and enjoyer; that it "does not act" means that action driven by the gunas is not its own nature | The self truly acts, dependent on God | The Self does not act and is not tainted; the person experiences and is attached (decisions 119 and 125). **This is not fully neutral:** taken without qualification, 13.32 fits Advaita more easily. In 18.14 the agent is one of five causes; which it is, is not said (decision 206) |
 | Are the marks of 13.8–12 Knowledge itself? | 13.8–12 | Means to Knowledge, called Knowledge | Means to knowledge of the self | Not looked into | Whoever has them all has Knowledge (decision 117). It follows the wording, more strictly than either school |
 | What do those of 14.2 attain (*sādharmya*)? | 14.2; compare 4.10, 14.19 | Identity: they become Krishna's own nature | Likeness: they come to share his attributes, and remain distinct | Likeness; the difference remains | `AttainsKrishna`, neither identity nor mere likeness (decision 136). It says less than each school does. The translation, "identity with Me", leans toward Advaita |
 | What is the "great *Brahman*" of 14.3–4? | 14.3–4 | His Maya, or Nature, made of the three gunas | Unconscious Nature; the seed is the mass of souls | Reported to be Lakshmi, his consort. Check | Nature (decision 137). What the seed is, is left open. **This is not neutral** if the Dvaita reading is as reported |
-| How is Krishna the basis of Brahman, and what is becoming Brahman? | 14.26–27; compare 5.24, 18.53–54 | One reality: the inner Self is the basis of Brahman, or Brahman without qualities of Brahman with qualities. Becoming Brahman is release | Brahman here is the released self, and Krishna is what it rests on | Brahman here is reported not to be the supreme Lord himself. Check | 14.27 is data. Becoming Brahman is a word of its own, not linked to `AttainsKrishna` or `OneWithBrahman` (decision 131). It excludes no reading |
+| How is Krishna the basis of Brahman, and what is becoming Brahman? | 14.26–27; compare 5.24, 18.53–54 | One reality: the inner Self is the basis of Brahman, or Brahman without qualities of Brahman with qualities. Becoming Brahman is release | Brahman here is the released self, and Krishna is what it rests on | Brahman here is reported not to be the supreme Lord himself. Check | 14.27 is data. Becoming Brahman is a word of its own, not linked to `AttainsKrishna` or `OneWithBrahman` (decision 131). By 18.53–54 it comes to `InBrahman`, and supreme devotion follows (decision 210). Placing devotion after it suits the second and third more easily |
 | What is the *brahma* from which action comes? | 3.15 | The Vedas | The body, or Nature. (Adidevananda's 3.15 in `data/translation.json` has "Brahman, i.e., the physical body") | Not looked into | The Vedas, as in the translation (`bg_3_15_veda`). **This is not neutral,** but only `Ch03.bg_3_15` depends on it |
 | Are some souls lost forever? | 16.19–20; compare 4.36, 7.15, 9.30–32, 16.22 | No; ignorance can end for anyone | Generally no; the Lord's casting them down is just, and can be read as correction. Check | Yes; some souls are bound for lasting darkness | Open, by decision of the project author (decision 160). It excludes no reading |
 | Does one's nature at birth settle one's end? | 16.3–6; compare 9.32 | No | No | Broadly yes: souls differ in kind by nature. Check | Not said (decision 161). **This is not fully neutral:** the bridge of chapter 16 lets one who was demoniac become otherwise |
 | What of those who cast scripture aside but have faith? | 17.1–6; compare 16.23–24, 17.13, 17.28 | They do not know the injunction and follow the custom of their elders with faith; their faith sorts them. Whoever knows it and rejects it falls under 16.23. Check | Acts outside scripture bear no good fruit; the three kinds are of faith within it, and 17.5–6 describe those outside. Check | Not looked into | Open, by decision of the project author (decision 172). It excludes no reading |
 | Is one's faith fixed by one's nature? | 17.2–3; compare 16.3–6 | No; it comes from the impressions of past lives | No; it follows the mind, which can change | Broadly yes: it follows the soul's own inborn nature. Check | Not said (decision 174). It excludes no reading |
-| Is killing in a righteous war a sin in itself? | 1.36, 1.45, 2.31–38; compare 3.37 and later 18.17, 18.47 | Not for a kshatriya, since it is his duty; and the knower does not really act at all. Check | No; what scripture enjoins is not injury, like the killing in a sacrifice. Check | Not looked into | Denied only for one who fights with equanimity; otherwise open (decision 185). It excludes no reading, but says less than each of them does |
+| Is killing in a righteous war a sin in itself? | 1.36, 1.45, 2.31–38; compare 3.37 and 18.17, 18.47–48 | Not for a kshatriya, since it is his duty; and the knower does not really act at all. Check | No; what scripture enjoins is not injury, like the killing in a sacrifice. Check | Not looked into | One's own duty is never the *source* of a sin, on no condition; whoever does it out of greed can still sin through the greed (decision 196). It fits the first two, and says nothing of the harm itself, which 18.48 calls *doṣa* |
+| What does "having given up all *dharmas*" mean? | 18.66; compare 18.7, 18.48, 12.16, 16.23–24 | Give up all works, dharma and adharma alike, for the knowledge of the one Self. Check | Give up seeing oneself as the doer, and the results; or, for one in despair, the long expiations, and take refuge instead. Check | Give up attachment to the results. Check | Open, by decision of the project author (decision 197), except that it is not refusing the battle. **This is not fully neutral:** it does not fit giving up all works literally, for Arjuna |
 
 The translation is itself not neutral: Swami Gambirananda follows Shankara, and his wording leans
 that way, for example in 5.7 and 7.18. `one_self_model` and `many_selves_model` vary only the number of Selves; they do not represent

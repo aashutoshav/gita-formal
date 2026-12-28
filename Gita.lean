@@ -16,4 +16,5 @@ import Gita.Ch15
 import Gita.Ch16
 import Gita.Ch17
 import Gita.Ch01
+import Gita.Ch18
 import Gita.Model

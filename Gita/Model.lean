@@ -13,17 +13,18 @@ import Gita.Ch13
 import Gita.Ch14
 import Gita.Ch15
 import Gita.Ch16
+import Gita.Ch17
 
 /-!
-# Consistency of the premises of chapters 2 to 16
+# Consistency of the premises of chapters 2 to 17
 
-Every premise of `Ch02` to `Ch16`, textual and interpretive, holds in the concrete worlds built
-here, so no contradiction follows from them (`Ch16.consistent`).
+Every premise of `Ch02` to `Ch17`, textual and interpretive, holds in the concrete worlds built
+here, so no contradiction follows from them (`Ch17.consistent`).
 
 The world has four persons: Krishna, Arjuna, an unnamed sage, and a stranger who worships other
 deities. At any time a person may be *lost*: deluded, seeking results and subject to rebirth,
 alternating between a phase of equanimity and a phase of sin. Which quality predominates is a further
-choice (`mood`); the lost desire only under rajas, and rajas always rules them when they sin. Whoever is not lost is
+choice (`mood`); the lost desire only under rajas, seek the results of ordinary work only in the phase of sin, and rajas always rules them when they sin. Whoever is not lost is
 steady, knowing, at peace and released, and stays so. Krishna is never lost; his forms come and go
 with the phases. The devoted are those for whom a time of freedom always lies ahead. All are always
 at some ordinary work, as 3.5 requires. This is a device for checking consistency, not a claim
@@ -79,7 +80,7 @@ The construction takes time, the Selves, and who is lost when as parameters, whi
   he is beyond the qualities (14.14–15). So one can die in sattva, without desire, and still be born again.
 * `beyond_the_qualities_model`: Arjuna has all the marks of 14.22–25 while any quality we choose predominates, tamas and its sign
   delusion included, and he fights.
-* `immortality_model`: every premise of chapters 2 to 16 holds except one bridge of chapter 13, and someone immortal is not
+* `immortality_model`: every premise of chapters 2 to 17 holds except one bridge of chapter 13, and someone immortal is not
   released. So 14.20 does not make that bridge superfluous.
 * `prepared_arjuna_model`: Arjuna once strove with unprepared self and died, taking his senses along; now he sees the soul, has understood the teaching,
   has nothing left to do, and fights (15.5–20). Another ought to seek the state of 15.4 and does not.
@@ -87,9 +88,13 @@ The construction takes time, the Selves, and who is lost when as parameters, whi
   at all times and never does (16.19–20). `lost_forever_model`: whoever is ever demoniac never attains him. So the premises leave the question open.
 * `divine_warrior_model`: Arjuna shows all the divine qualities of 16.1–3 and does what scripture enjoins, which here is the battle.
 * `scripture_silent_model`: scripture enjoins nothing, and yet Arjuna ought to fight. So chapter 16 does not say that scripture enjoins the battle.
+* `scripture_question_is_open`: those of 17.1, who cast scripture aside but have faith, can be of sattvic faith without desire and not be perfect, and can also be perfect and released.
+* `faith_by_birth_is_open`: everyone's faith can be the same at all times, and it can change. Someone driven by desire can sacrifice to the gods with sattvic faith.
+* `sattvic_deed_is_not_release_model`: Arjuna's sacrifice, gift and austerity were sattvic, and he died bound by sattva and was born again.
+* `lower_kinds_model`: the rajasic and tamasic kinds, the harsh ascetics of 17.5–6 and deeds without faith all occur. The harsh ascetic is later released.
 * `goal_link_is_an_assumption`: with everything except the bridge of chapter 15, someone at the highest Goal has not attained Krishna yet, and the other way round. So the
   verses as encoded do not prove that the two are one.
-* `no_return_alone_is_not_release`: a world where every premise of chapters 2 to 16 holds except the two
+* `no_return_alone_is_not_release`: a world where every premise of chapters 2 to 17 holds except the two
   bridges "attaining Krishna releases" and "the highest Goal is release", and where someone in the
   middle of a life has attained both and is not released yet. So 8.16 and 8.21 do not prove those
   bridges.
@@ -254,7 +259,8 @@ theorem Params.mood_hopeless {p : Pers} {t : P.T} (h : ¬ (∀ t', P.le t t' →
   Tormented := fun p _ t => P.lost p t
   EvenIn := fun p _ t => P.lost p t → P.phase t = true
   FitForImmortality := fun p t => ¬ P.lost p t
-  SeeksResult := fun p _ t => P.lost p t
+  -- the lost seek the results of ordinary work only in the phase of sin, and of any other act always
+  SeeksResult := fun p a t => P.lost p t ∧ (a = .work → P.phase t = false)
   InclinedToInaction := fun p t => P.lost p t ∧ P.phase t = false
   Pitiable := fun p t => P.lost p t
   Enlightened := fun p t => ¬ P.lost p t
@@ -294,6 +300,11 @@ theorem Params.mood_hopeless {p : Pers} {t : P.T} (h : ¬ (∀ t', P.le t t' →
   InBrahman := fun p t => ¬ P.lost p t
   AtLifesEnd := fun p t => ¬ P.lost p t ∨ P.dying p t
   OneWithBrahman := fun p t => ¬ P.lost p t
+
+variable {P} in
+/-- Whoever seeks no result at all is not lost. That one does not seek the result of ordinary work is not enough. -/
+theorem free_of_results {p : Pers} {t : P.T} (h : ∀ a, ¬ @World.SeeksResult (world P) p a t) : ¬ P.lost p t :=
+  fun l => h Deed.battle ⟨l, nofun⟩
 
 @[reducible] def gunas : @GunaVocab (world P) :=
   @GunaVocab.mk (world P) fun p g t => g = P.mood p t
@@ -380,7 +391,7 @@ theorem destined_reaches {p : Pers} {t : P.T} (d : Destined P p t) :
     (HasKnowledge := fun p t => ¬ P.lost p t)
     (SeesOfferingAsBrahman := fun p t => ¬ P.lost p t)
     (SeesAllInSelf := fun p t => ¬ P.lost p t)
-    (Faithful := fun _ _ => True)
+    (Faithful := fun p t => p = .stranger → P.phase t = true)
     (Diligent := fun p t => ¬ P.lost p t)
     (Doubting := fun p t => P.lost p t)
 
@@ -615,8 +626,9 @@ state of 15.4 and does not, so that the ought is not mistaken for a fact. -/
     (UnderstandsTeaching := Destined P)
 
 /-- The vocabulary of chapter 16. The demoniac are those who have not turned to Krishna, and whoever is lost was born to that nature. Everyone but Krishna ought to
-forsake the three gates, whether or not anyone does. What scripture enjoins is left as a choice, `E`; it forbids Arjuna to live on alms. -/
-@[reducible] def natureOf (E : Pers → Deed → Prop) : @Ch16.NatureVocab (world P) :=
+forsake the three gates, whether or not anyone does. What scripture enjoins, and who has cast it aside, are left as choices, `E` and `C`; it forbids Arjuna to live on
+alms. -/
+@[reducible] def natureOf (E : Pers → Deed → Prop) (C : Pers → P.T → Prop) : @Ch16.NatureVocab (world P) :=
   @Ch16.NatureVocab.mk (world P)
     (BornTo := fun n p t => match n with
       | .divine => Destined P p t
@@ -637,12 +649,48 @@ forsake the three gates, whether or not anyone does. What scripture enjoins is l
     (Greedy := fun p t => P.lost p t)
     (OughtToForsake := fun p _ _ => p ≠ .krishna)
     (PracticesOwnGood := fun p t => ¬ P.lost p t)
-    (CastsAsideScripture := fun p t => P.lost p t)
+    (CastsAsideScripture := C)
     (ScriptureEnjoins := E)
     (ScriptureForbids := fun p a => p = .arjuna ∧ a = .alms)
 
-/-- The same, with scripture enjoining the battle on Arjuna. -/
-@[reducible] def nature : @Ch16.NatureVocab (world P) := natureOf P fun p a => p = .arjuna ∧ a = .battle
+/-- The same, with scripture enjoining the battle and ordinary work on Arjuna, and cast aside by the lost. -/
+@[reducible] def nature : @Ch16.NatureVocab (world P) := natureOf P (fun p a => p = .arjuna ∧ (a = .battle ∨ a = .work)) P.lost
+
+/-- The vocabulary of chapter 17. Ordinary work counts as sacrifice, gift and austerity. Of what kind a person's faith is, is left as a choice, `F`. Arjuna and the stranger
+sacrifice to those to whom such faith goes; the sage has faith and sacrifices to nobody. The lost practice austerity only in the phase of equanimity. -/
+@[reducible] def faithOf (F : Pers → P.T → Guna) : @Ch17.FaithVocab (world P) :=
+  @Ch17.FaithVocab.mk (world P)
+    (FaithOf := fun p g t => g = F p t)
+    (SacrificesTo := fun p r t => (p = .arjuna ∨ p = .stranger) ∧ Ch17.kindOf r = F p t)
+    (TerribleAusterity := fun p t => P.lost p t)
+    (TormentsBody := fun p t => P.lost p t)
+    (TormentsKrishna := fun p t => P.lost p t)
+    (DemoniacResolve := fun p t => P.lost p t)
+    (FoodDear := fun p g t => g = F p t)
+    (IsSacrifice := fun a => a = .work)
+    (IsGift := fun a => a = .work)
+    (austerity := fun _ => .work)
+    (Keeps := fun p _ t => P.lost p t → P.phase t = true)
+    (HoldsAsDuty := fun _ _ _ => True)
+    (DoneWith := fun p _ _ _ => p ≠ .stranger)
+    (SteadfastIn := fun p _ t => P.lost p t → P.phase t = true)
+    (ForHonor := fun p _ t => P.lost p t)
+    (TormentsSelf := fun p _ t => P.lost p t)
+    (ToDestroyAnother := fun p _ t => P.lost p t)
+    (ToNonReturner := fun _ _ _ => True)
+    (RightlyPlaced := fun _ _ t => P.phase t = true)
+    (ForReturn := fun p _ t => P.lost p t)
+    (Grudging := fun p _ t => P.lost p t)
+    (Contemptuous := fun p _ t => P.lost p t)
+    (ExpoundsVeda := fun _ _ => True)
+    (UttersTat := fun _ _ => True)
+    (AspiresToLiberation := fun p t => P.lost p t → P.phase t = true)
+    (MeantForThese := fun _ _ _ => True)
+    (IsSat := fun p _ t => p = .stranger → P.phase t = true)
+    (Avails := fun p _ _ t => p = .stranger → P.phase t = true)
+
+/-- The same, with everyone's faith of the kind that predominates in him. -/
+@[reducible] def faith : @Ch17.FaithVocab (world P) := faithOf P P.mood
 
 /-- Off, on, off: the phases realize every transient thing. -/
 theorem off_on_off (b : Bool) : ∃ t₁ t₂ t₃, P.le t₁ t₂ ∧ P.le t₂ t₃ ∧
@@ -728,7 +776,7 @@ theorem textual : @Ch02.Textual (world P) := by
     intro p t y
     have y : P.lost p t → P.phase t = true := y .gainLoss
     constructor <;> (rintro ⟨e, h⟩; simp [y e] at h)
-  case bg_2_51 => exact fun _ _ _ h => ⟨h .work, h .work⟩
+  case bg_2_51 => exact fun _ _ _ h => ⟨free_of_results h, free_of_results h⟩
   all_goals (intros; compute)
 
 theorem interp : @Ch02.Interp (world P) := by
@@ -763,8 +811,8 @@ macro "compute₃" : tactic => `(tactic| simp_all [world, agency, cosmos, sorts,
 
 theorem unattached_iff (p : Pers) (t : P.T) :
     @Ch03.Unattached (world P) p t ↔ ¬ P.lost p t :=
-  ⟨fun u => @Ch03.Unattached.results (world P) p t u .work,
-   fun h => @Ch03.Unattached.mk (world P) p t (fun _ => h) (fun _ => h)⟩
+  ⟨fun u => free_of_results (@Ch03.Unattached.results (world P) p t u),
+   fun h => @Ch03.Unattached.mk (world P) p t (fun _ => h) (fun _ x => h x.1)⟩
 
 theorem textual₃ : @Ch03.Textual (world P) (gunas P) (action P) := by
   apply @Ch03.Textual.mk (world P) (gunas P) (action P)
@@ -786,10 +834,10 @@ theorem textual₃ : @Ch03.Textual (world P) (gunas P) (action P) := by
     · exact absurd (e.symm.trans h.1) nofun
     · exact absurd (e.symm.trans h.1) nofun
   case bg_3_22_no_duty => exact fun _ t h => P.krishna_never_lost t h.1
-  case bg_3_22_nothing_sought => exact fun _ t => P.krishna_never_lost t
+  case bg_3_22_nothing_sought => exact fun _ t h => P.krishna_never_lost t h.1
   case bg_3_28 => exact fun p t h => (unattached_iff P p t).2 h
-  case bg_3_29 => exact fun _ _ h => ⟨.work, h⟩
-  case bg_3_31 => exact fun p t h => @Ch03.Teaching.no_expectation (world P) (action P) p t (h t (P.le_refl t)) .work
+  case bg_3_29 => exact fun _ _ h => ⟨.battle, h, nofun⟩
+  case bg_3_31 => exact fun p t h => free_of_results (@Ch03.Teaching.no_expectation (world P) (action P) p t (h t (P.le_refl t)))
   case bg_3_43 => exact fun _ t _ s => ⟨t, P.le_refl t, fun _ d => s d.1⟩
   case bg_3_37_sin => exact fun _ _ h => ⟨(), h.1, P.mood_sin h.1 h.2⟩
   case bg_3_37_rajas => exact fun _ _ _ h => h.2.symm
@@ -833,7 +881,7 @@ theorem textual₄ :
   case bg_4_35_sees => exact fun _ t h => ⟨t, P.le_refl t, h⟩
   case bg_4_37 => exact fun _ _ h _ _ => h
   case bg_4_38 =>
-    exact fun p t h => ⟨t, P.le_refl t, @Ch02.KarmaYoga.no_result_seeking (world P) p t h .work⟩
+    exact fun p t h => ⟨t, P.le_refl t, free_of_results (@Ch02.KarmaYoga.no_result_seeking (world P) p t h)⟩
   case bg_4_39_knowledge => exact fun _ t _ h _ => ⟨t, P.le_refl t, h⟩
   case bg_4_39_peace => exact fun _ t h => ⟨t, P.le_refl t, h⟩
   case bg_4_40_ruin => exact fun _ _ _ _ h => h
@@ -885,7 +933,7 @@ theorem textual₆ : @Ch06.Textual (world P) (devotion P) (gunas P) (action P) (
     (renunciation P) (meditation P) := by
   apply @Ch06.Textual.mk (world P) (devotion P) (gunas P) (action P) (knowledge P)
     (renunciation P) (meditation P)
-  case bg_6_1 => exact fun _ _ _ _ _ h => h .work
+  case bg_6_1 => exact fun _ _ _ _ _ h => free_of_results h
   case bg_6_2_same => exact fun _ _ => Iff.rfl
   case bg_6_2_expectations => exact fun _ _ h => h
   case bg_6_3_wishes => exact fun _ _ h => .inl ⟨h, rfl⟩
@@ -935,7 +983,7 @@ theorem textual₆ : @Ch06.Textual (world P) (devotion P) (gunas P) (action P) (
 theorem interp₆ (r : P.ArrivedFree) : @Ch06.Interp (world P) (knowledge P) (meditation P) := by
   apply @Ch06.Interp.mk (world P) (knowledge P) (meditation P)
   case interp_bg_6_constant_renouncer_is_monk => exact fun _ _ h => h
-  case interp_bg_6_seeking_is_expecting => exact fun _ _ _ h => h
+  case interp_bg_6_seeking_is_expecting => exact fun _ _ _ h => h.1
   case interp_bg_6_yoga_is_good =>
     exact fun _ _ f =>
       (@Ch06.FallenFromYoga.deflected (world P) (knowledge P) (meditation P) _ _ f).2
@@ -1225,7 +1273,7 @@ theorem textual₁₃ : @Ch13.Textual (world P) (devotion P) (knowledge P) (renu
   case bg_13_25_meditation => exact fun _ t h => h t (P.le_refl t) t (P.le_refl t)
   case bg_13_25_sankhya => exact fun _ t h => ⟨t, P.le_refl t, h⟩
   case bg_13_25_karma => exact fun p t h =>
-    ⟨t, P.le_refl t, @Ch02.KarmaYoga.no_result_seeking (world P) p t h .work⟩
+    ⟨t, P.le_refl t, free_of_results (@Ch02.KarmaYoga.no_result_seeking (world P) p t h)⟩
   case bg_13_26 => exact fun _ t h => h t (P.le_refl t)
   case bg_13_29_injury => exact fun _ _ d n => n d
   case bg_13_29_goal => exact fun _ _ d => destined_reaches P d
@@ -1247,7 +1295,7 @@ theorem textual₁₄_of (K : @Ch13.KnowerVocab (world P))
   case bg_14_2_pain => exact fun _ _ _ k l _ _ l' _ _ => P.freed_for_good (P.freed_for_good k l) l'
   case bg_14_5 => exact fun _ _ _ _ n => ⟨_, Classical.not_not.1 n, rfl⟩
   case bg_14_6 => exact fun _ _ h => ⟨h.1, h.1⟩
-  case bg_14_7 => exact fun _ _ h => ⟨.work, h.1⟩
+  case bg_14_7 => exact fun _ _ h => ⟨.battle, h.1, nofun⟩
   case bg_14_8 => exact fun _ _ h => ⟨h.1, h.1, h.1⟩
   case bg_14_9 => exact fun _ _ _ n h => ⟨Classical.not_not.1 n, h⟩
   case bg_14_10 => exact fun _ _ _ _ h n h' => n (h'.trans h.symm)
@@ -1313,18 +1361,18 @@ theorem textual₁₅ : @Ch15.Textual (world P) (devotion P) (action P) (meditat
 theorem interp₁₅ (r : P.OneGoal) : @Ch15.Interp (world P) (knowledge P) (meditation P) :=
   @Ch15.Interp.mk (world P) (knowledge P) (meditation P) r
 
-theorem shows_divine {E : Pers → Deed → Prop} {p : Pers} {t : P.T} (h : ¬ P.lost p t) (q : Ch16.DivineQuality) :
-    @Ch16.ShowsDivine (world P) (devotee P) (knower P) (natureOf P E) p t q := by
+theorem shows_divine {E : Pers → Deed → Prop} {C : Pers → P.T → Prop} {p : Pers} {t : P.T} (h : ¬ P.lost p t) (q : Ch16.DivineQuality) :
+    @Ch16.ShowsDivine (world P) (devotee P) (knower P) (natureOf P E C) p t q := by
   cases q <;> exact h
 
-theorem shows_demoniac {E : Pers → Deed → Prop} {p : Pers} {t : P.T} (h : P.lost p t) (v : Ch16.DemoniacQuality) :
-    @Ch16.ShowsDemoniac (world P) (renunciation P) (knower P) (natureOf P E) p t v := by
+theorem shows_demoniac {E : Pers → Deed → Prop} {C : Pers → P.T → Prop} {p : Pers} {t : P.T} (h : P.lost p t) (v : Ch16.DemoniacQuality) :
+    @Ch16.ShowsDemoniac (world P) (renunciation P) (knower P) (natureOf P E C) p t v := by
   cases v <;> first | exact h | exact fun n => n h
 
-/-- Chapter 16, for any scripture that enjoins on Arjuna nothing but the battle. -/
-theorem textual₁₆_of (E : Pers → Deed → Prop) (i : ∀ a, E .arjuna a → a = .battle) :
-    @Ch16.Textual (world P) (action P) (knowledge P) (renunciation P) (meditation P) (devotee P) (knower P) (natureOf P E) := by
-  apply @Ch16.Textual.mk (world P) (action P) (knowledge P) (renunciation P) (meditation P) (devotee P) (knower P) (natureOf P E)
+/-- Chapter 16, for any scripture that enjoins on Arjuna nothing but the battle and ordinary work, whoever has cast it aside. -/
+theorem textual₁₆_of (E : Pers → Deed → Prop) (C : Pers → P.T → Prop) (i : ∀ a, E .arjuna a → a = .battle ∨ a = .work) :
+    @Ch16.Textual (world P) (action P) (knowledge P) (renunciation P) (meditation P) (devotee P) (knower P) (natureOf P E C) := by
+  apply @Ch16.Textual.mk (world P) (action P) (knowledge P) (renunciation P) (meditation P) (devotee P) (knower P) (natureOf P E C)
   case bg_16_3 => exact fun _ t h q => let ⟨u, l, n⟩ := h t (P.le_refl t); ⟨u, l, shows_divine P n q⟩
   case bg_16_4 => exact fun _ t h v => ⟨t, P.le_refl t, shows_demoniac P h v⟩
   case bg_16_5 => exact fun _ t h => P.turned_destined h t (P.le_refl t)
@@ -1348,14 +1396,53 @@ theorem textual₁₆_of (E : Pers → Deed → Prop) (i : ∀ a, E .arjuna a �
   case bg_16_21_ought => exact fun _ _ _ h => h
   case bg_16_22_good => exact fun _ t h => h t (P.le_refl t) .greed
   case bg_16_22_goal => exact fun _ _ _ h => P.reaches h
-  case bg_16_23 => exact fun _ _ h _ n => n h
-  case bg_16_24_enjoined => exact fun a _ h _ => .inr ⟨rfl, i a h⟩
+  case bg_16_23 => exact fun _ _ _ ⟨_, d⟩ n => n d.1
+  case bg_16_24_enjoined => exact fun a _ h _ => (i a h).elim (fun e => .inr ⟨rfl, e⟩) .inl
   case bg_16_24_forbidden => rintro _ _ ⟨_, rfl⟩ (h | ⟨_, h⟩) <;> exact nomatch h
 
 theorem textual₁₆ : @Ch16.Textual (world P) (action P) (knowledge P) (renunciation P) (meditation P) (devotee P) (knower P) (nature P) :=
-  textual₁₆_of P _ fun _ h => h.2
+  textual₁₆_of P _ _ fun _ h => h.2
 
 theorem interp₁₆ : @Ch16.Interp (world P) (seeker P) (nature P) := @Ch16.Interp.mk (world P) (seeker P) (nature P) fun _ _ => Iff.rfl
+
+/-- Chapter 17, for any scripture and whoever has cast it aside, for any kinds of faith, and for any word `K` for the knower whose marks agree with `knower P`. -/
+theorem textual₁₇_of (K : @Ch13.KnowerVocab (world P)) (k : ∀ p m t, @Ch13.HasMark (world P) K p m t ↔ ¬ P.lost p t)
+    (E : Pers → Deed → Prop) (C : Pers → P.T → Prop) (F : Pers → P.T → Guna) :
+    @Ch17.Textual (world P) (knowledge P) (renunciation P) (departure P) (devotee P) K (natureOf P E C) (faithOf P F) := by
+  apply @Ch17.Textual.mk (world P) (knowledge P) (renunciation P) (departure P) (devotee P) K (natureOf P E C) (faithOf P F)
+  case bg_17_2 => exact fun p _ t _ => ⟨F p t, rfl⟩
+  case bg_17_4 => exact fun _ _ _ h => h.2
+  case bg_17_6_torments => exact fun _ _ h => have x := @Ch17.HarshAscetic.austerity (world P) (renunciation P) K (natureOf P E C) (faithOf P F) _ _ h; ⟨x, x⟩
+  case bg_17_6_resolve => exact fun _ _ h => @Ch17.HarshAscetic.austerity (world P) (renunciation P) K (natureOf P E C) (faithOf P F) _ _ h
+  case bg_17_7 => exact fun _ _ _ h => h
+  case bg_17_18 =>
+    intro p q t h
+    obtain ⟨t', l, x, n⟩ := P.lost_sins <|
+      @Ch17.RajasicAusterity.for_honor (world P) (renunciation P) (devotee P) K (natureOf P E C) (faithOf P F) _ _ _ h
+    refine ⟨t', l, ?_⟩
+    cases q
+    case rectitude => exact fun y => (k _ _ _).1 y x
+    case nonInjury => exact fun y => (k _ _ _).1 y x
+    case purity => exact fun y => y x
+    case truthfulSpeech => exact fun y => y x
+    case study => exact fun y => y x
+    case serenity => exact fun y => y x
+    case silence => exact fun y => y x
+    case selfRestraint => exact fun y => y x
+    all_goals exact fun y => nomatch n.symm.trans (y x)
+  case bg_17_24 => exact fun _ _ _ _ _ _ _ => trivial
+  case bg_17_25 =>
+    intro p a t m i _
+    have e : a = .work := i.elim id fun i => i.elim id fun ⟨_, e⟩ => e
+    exact ⟨trivial, fun s => nomatch (s.2 e).symm.trans (m s.1)⟩
+  case bg_17_27_steadfast => exact fun _ _ _ _ _ f => f
+  case bg_17_27_meant => exact fun _ _ _ _ _ f => f
+  case bg_17_28_asat => exact fun _ _ _ _ n => n
+  case bg_17_28_avail => exact fun _ _ _ _ n _ => n
+
+theorem textual₁₇ :
+    @Ch17.Textual (world P) (knowledge P) (renunciation P) (departure P) (devotee P) (knower P) (nature P) (faith P) :=
+  textual₁₇_of P _ (fun _ _ _ => Iff.rfl) _ _ _
 
 /-! ## Instances -/
 
@@ -1534,7 +1621,7 @@ theorem twoEras_regular (A : Type) (s : Pers → A) : (twoEras A s).Regular := �
 /-- Finite: some list contains every element. -/
 def Listable (α : Type) : Prop := ∃ l : List α, ∀ a, a ∈ l
 
-/-- A reading, over `W`, of the words that chapters 3 to 16 add. -/
+/-- A reading, over `W`, of the words that chapters 3 to 17 add. -/
 structure Reading (W : World) where
   guna : @GunaVocab W
   devotion : @DevotionVocab W
@@ -1553,8 +1640,9 @@ structure Reading (W : World) where
   quality : @Ch14.QualityVocab W
   supreme : @Ch15.SupremeVocab W
   nature : @Ch16.NatureVocab W
+  faith : @Ch17.FaithVocab W
 
-/-- All premises of chapters 2 to 16, textual and interpretive, except the bridge of chapter 15. -/
+/-- All premises of chapters 2 to 17, textual and interpretive, except the bridge of chapter 15. -/
 structure AllButGoalLink (W : World) (R : Reading W) : Prop where
   textual₂ : @Ch02.Textual W
   interp₂ : @Ch02.Interp W
@@ -1584,8 +1672,9 @@ structure AllButGoalLink (W : World) (R : Reading W) : Prop where
   textual₁₅ : @Ch15.Textual W R.devotion R.action R.meditation R.seeker R.knower R.supreme
   textual₁₆ : @Ch16.Textual W R.action R.knowledge R.renunciation R.meditation R.devotee R.knower R.nature
   interp₁₆ : @Ch16.Interp W R.seeker R.nature
+  textual₁₇ : @Ch17.Textual W R.knowledge R.renunciation R.departure R.devotee R.knower R.nature R.faith
 
-/-- All premises of chapters 2 to 16, textual and interpretive, together. -/
+/-- All premises of chapters 2 to 17, textual and interpretive, together. -/
 structure AllHold (W : World) (R : Reading W) : Prop extends AllButGoalLink W R where
   interp₁₅ : @Ch15.Interp W R.knowledge R.meditation
 
@@ -1594,13 +1683,13 @@ def Holds (W : World) : Prop := ∃ R, AllHold W R
 
 @[reducible] def reading : Reading (world P) :=
   ⟨gunas P, devotion P, action P, knowledge P, renunciation P, meditation P, seeker P,
-    departure P, immanence P, vibhuti P, vision P, devotee P, field P, knower P, quality P, supreme P, nature P⟩
+    departure P, immanence P, vibhuti P, vision P, devotee P, field P, knower P, quality P, supreme P, nature P, faith P⟩
 
 theorem all_but_goal_link (r : P.ArrivedFree) : AllButGoalLink (world P) (reading P) :=
   ⟨textual P, interp P, textual₃ P, interp₃ P, textual₄ P, interp₄ P r,
     textual₅ P, interp₅ P, textual₆ P, interp₆ P r, textual₇ P, interp₇ P, textual₈ P, interp₈ P,
     textual₉ P, textual₁₀ P, textual₁₁ P, textual₁₂ P, interp₁₂ P, textual₁₃ P, interp₁₃ P,
-    textual₁₄ P, interp₁₄ P, textual₁₅ P, textual₁₆ P, interp₁₆ P⟩
+    textual₁₄ P, interp₁₄ P, textual₁₅ P, textual₁₆ P, interp₁₆ P, textual₁₇ P⟩
 
 theorem all_hold (r : P.Regular) : AllHold (world P) (reading P) :=
   ⟨all_but_goal_link P r.1, interp₁₅ P r.2⟩
@@ -1641,11 +1730,11 @@ theorem relinquished (p : Pers) (t : P.T) (h : ¬ P.lost p t) :
   @Ch02.Relinquished.mk (world P) _ _ (fun _ d => h d.1) h h h
 
 theorem karma_yoga (p : Pers) (t : P.T) (h : ¬ P.lost p t) : @Ch02.KarmaYoga (world P) p t :=
-  @Ch02.KarmaYoga.mk (world P) _ _ (fun _ e => absurd e h) (fun _ => h) (fun e => h e.1)
+  @Ch02.KarmaYoga.mk (world P) _ _ (fun _ e => absurd e h) (fun _ x => h x.1) (fun e => h e.1)
 
 theorem follows_teaching (p : Pers) (t : P.T) (h : ¬ P.lost p t) :
     @Ch03.Teaching (world P) (action P) p t :=
-  @Ch03.Teaching.mk (world P) (action P) _ _ (fun _ _ => .of_freed h) h h (fun _ => h) h
+  @Ch03.Teaching.mk (world P) (action P) _ _ (fun _ _ => .of_freed h) h h (fun _ x => h x.1) h
 
 /-- The model contains a released embodied person at life's end who has relinquished, a sinful
 moment and a dutiful one, and someone who dwells on objects while holding back the organs of
@@ -1708,7 +1797,7 @@ theorem fallen_yogi_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
     fun _ _ => ⟨(true, false), fun _ => rfl, h⟩
   ⟨world (twoEras Pers id), reading _, all_hold _ (twoEras_regular _ _), (false, true), fun _ => rfl,
     .inr rfl, @Ch06.FallenFromYoga.mk (world (twoEras Pers id)) (knowledge _) (meditation _) _ _
-      trivial (fun n => n l) ⟨l, d⟩,
+      nofun (fun n => n l) ⟨l, d⟩,
     l, ⟨(), l, rfl⟩, ⟨false, ⟨nofun, rfl⟩, fun w => nomatch w.2⟩, h, h⟩
 
 /-- 7.18 as encoded does not decide between one Self and many. Here no two persons share a Self, and
@@ -1854,7 +1943,7 @@ theorem seeker_is_very_dear_model : ∃ (W : World) (R : Reading W), AllHold W R
   have l : (twoEras Pers id).lost .arjuna (false, false) := .inl ⟨rfl, rfl⟩
   have d : Destined (twoEras Pers id) .arjuna (false, false) :=
     fun _ _ => ⟨(true, false), fun _ => rfl, by simp⟩
-  ⟨world (twoEras Pers id), reading _, all_hold _ (twoEras_regular _ _), (false, false), d, trivial, d, ⟨(), l, rfl⟩,
+  ⟨world (twoEras Pers id), reading _, all_hold _ (twoEras_regular _ _), (false, false), d, nofun, d, ⟨(), l, rfl⟩,
     fun n => n l, d⟩
 
 /-- The ladder of 12.8–11 is open to all, but nothing says that everyone takes a step on it. The stranger never has the mind
@@ -1956,7 +2045,7 @@ theorem freed_in_this_life_model : ∃ (W : World) (R : Reading W), AllHold W R 
   ⟨world (line Pers id), reading _, all_hold _ (line_regular _ _), Nat.le_total,
     (2 : Nat), (by decide : (2 : Nat) ≤ 3), ⟨l, rfl⟩, ⟨(), l, rfl⟩, fun n => n l,
     @Ch06.FallenFromYoga.mk (world (line Pers id)) (knowledge _) (meditation _) _ _
-      trivial (fun n => n l) ⟨l, d⟩,
+      nofun (fun n => n l) ⟨l, d⟩,
     ⟨true, fun (t : Nat) (i : 2 ≤ t) =>
       ⟨nofun, decide_eq_true (Nat.le_trans (by decide : 1 ≤ 2) i)⟩⟩, h, h⟩
 
@@ -1977,7 +2066,7 @@ moment before he is freed. -/
       · exact (line Pers id).freed_not_reborn h l
       · exact decide_eq_true (Nat.le_trans (by decide) l) }
 
-/-- 8.16 and 8.21 do not prove that attaining releases. Here every textual premise of chapters 2 to 16
+/-- 8.16 and 8.21 do not prove that attaining releases. Here every textual premise of chapters 2 to 17
 holds, and every bridge of chapters 2, 3, 5, 7, 8, 12, 13, 14, 15 and 16; and yet someone, in the middle of a life, has
 attained Krishna and the highest Goal, will never be born again, and is not released yet. At life's
 end this cannot happen: see `Ch08.attaining_releases_at_lifes_end`. -/
@@ -1996,7 +2085,8 @@ theorem no_return_alone_is_not_release : ∃ (W : World) (R : Reading W),
       @Ch14.Textual W R.devotion R.guna R.action R.knowledge R.renunciation R.seeker R.departure R.devotee R.knower
         R.quality ∧
       @Ch15.Textual W R.devotion R.action R.meditation R.seeker R.knower R.supreme ∧
-      @Ch16.Textual W R.action R.knowledge R.renunciation R.meditation R.devotee R.knower R.nature) ∧
+      @Ch16.Textual W R.action R.knowledge R.renunciation R.meditation R.devotee R.knower R.nature ∧
+      @Ch17.Textual W R.knowledge R.renunciation R.departure R.devotee R.knower R.nature R.faith) ∧
     (@Ch02.Interp W ∧ @Ch03.Interp W R.guna R.action ∧ @Ch05.Interp W R.renunciation ∧
       @Ch07.Interp W R.knowledge R.seeker ∧ @Ch08.Interp W R.seeker R.departure ∧
       @Ch12.Interp W R.action R.knowledge R.meditation R.devotee ∧ @Ch13.Interp W R.knower ∧
@@ -2005,7 +2095,7 @@ theorem no_return_alone_is_not_release : ∃ (W : World) (R : Reading W),
       (∃ b, W.Wears p b t) ∧ ¬ W.AtLifesEnd p t ∧ ¬ @Ch08.Returns W p t ∧ ¬ W.Released p t :=
   ⟨world attainedEarly, reading _,
     ⟨textual _, textual₃ _, textual₄ _, textual₅ _, textual₆ _, textual₇ _, textual₈ _,
-      textual₉ _, textual₁₀ _, textual₁₁ _, textual₁₂ _, textual₁₃ _, textual₁₄ _, textual₁₅ _, textual₁₆ _⟩,
+      textual₉ _, textual₁₀ _, textual₁₁ _, textual₁₂ _, textual₁₃ _, textual₁₄ _, textual₁₅ _, textual₁₆ _, textual₁₇ _⟩,
     ⟨interp _, interp₃ _, interp₅ _, interp₇ _, interp₈ _, interp₁₂ _, interp₁₃ _, interp₁₄ _, interp₁₅ _ fun _ _ => Iff.rfl, interp₁₆ _⟩,
     Pers.arjuna, (2 : Nat), .inr ⟨rfl, rfl⟩, .inr ⟨rfl, rfl⟩, ⟨true, nofun, rfl⟩,
     (by simp : ¬ (¬ attainedEarly.lost .arjuna 2 ∨ attainedEarly.dying .arjuna 2)),
@@ -2082,7 +2172,7 @@ theorem textual₁₅_allImmortal : @Ch15.Textual (world P) (devotion P) (action
     h.bg_15_15_vedas h.bg_15_16 h.bg_15_17_krishna h.bg_15_17_other h.bg_15_18_mutable h.bg_15_18_immutable h.bg_15_19_all
     h.bg_15_19_adores h.bg_15_20
 
-/-- 14.20 does not prove the bridge "immortality is release" for everyone. Here every textual premise of chapters 2 to 16 holds, and every
+/-- 14.20 does not prove the bridge "immortality is release" for everyone. Here every textual premise of chapters 2 to 17 holds, and every
 bridge except that one; and yet someone is called immortal who is not released. For one beyond the qualities this cannot happen: see
 `Ch14.bg_14_20`. -/
 theorem immortality_model : ∃ (W : World) (R : Reading W),
@@ -2100,7 +2190,8 @@ theorem immortality_model : ∃ (W : World) (R : Reading W),
       @Ch14.Textual W R.devotion R.guna R.action R.knowledge R.renunciation R.seeker R.departure R.devotee R.knower
         R.quality ∧
       @Ch15.Textual W R.devotion R.action R.meditation R.seeker R.knower R.supreme ∧
-      @Ch16.Textual W R.action R.knowledge R.renunciation R.meditation R.devotee R.knower R.nature) ∧
+      @Ch16.Textual W R.action R.knowledge R.renunciation R.meditation R.devotee R.knower R.nature ∧
+      @Ch17.Textual W R.knowledge R.renunciation R.departure R.devotee R.knower R.nature R.faith) ∧
     (@Ch02.Interp W ∧ @Ch03.Interp W R.guna R.action ∧ @Ch04.Interp W R.knowledge ∧ @Ch05.Interp W R.renunciation ∧
       @Ch06.Interp W R.knowledge R.meditation ∧ @Ch07.Interp W R.knowledge R.seeker ∧
       @Ch08.Interp W R.seeker R.departure ∧ @Ch12.Interp W R.action R.knowledge R.meditation R.devotee ∧
@@ -2114,7 +2205,8 @@ theorem immortality_model : ∃ (W : World) (R : Reading W),
         (allImmortal _) (nature _) h₁₆.bg_16_3 h₁₆.bg_16_4 h₁₆.bg_16_5 h₁₆.bg_16_5_arjuna h₁₆.bg_16_7_knows h₁₆.bg_16_7_lacks
         h₁₆.bg_16_10_desire h₁₆.bg_16_10_notions h₁₆.bg_16_15 h₁₆.bg_16_16_engrossed h₁₆.bg_16_16_hell h₁₆.bg_16_18_resort
         h₁₆.bg_16_18_hate h₁₆.bg_16_19 h₁₆.bg_16_20 h₁₆.bg_16_21_gate h₁₆.bg_16_21_greed h₁₆.bg_16_21_ought h₁₆.bg_16_22_good
-        h₁₆.bg_16_22_goal h₁₆.bg_16_23 h₁₆.bg_16_24_enjoined h₁₆.bg_16_24_forbidden⟩,
+        h₁₆.bg_16_22_goal h₁₆.bg_16_23 h₁₆.bg_16_24_enjoined h₁₆.bg_16_24_forbidden,
+      textual₁₇_of _ (allImmortal _) (fun _ _ _ => Iff.rfl) _ _ _⟩,
     ⟨interp _, interp₃ _, interp₄ _ (twoEras_regular _ _).1, interp₅ _, interp₆ _ (twoEras_regular _ _).1, interp₇ _,
       interp₈ _, interp₁₂ _,
       @Ch14.Interp.mk (world (twoEras Pers id)) (allImmortal _) (quality _) fun _ _ _ h => h.1,
@@ -2193,7 +2285,7 @@ theorem divine_warrior_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
         · exact fun ⟨_, d⟩ => n d.1
         · exact n
         · exact n,
-      ⟨rfl, rfl⟩, .inr ⟨rfl, rfl⟩, .inr (.inr ⟨rfl, rfl, fun e => absurd e h⟩), fun r => h r.1⟩,
+      ⟨rfl, .inl rfl⟩, .inr ⟨rfl, rfl⟩, .inr (.inr ⟨rfl, rfl, fun e => absurd e h⟩), fun r => h r.1⟩,
     Pers.stranger, (), nofun, .inr rfl, rfl⟩
 
 /-- Chapter 16 does not say that scripture enjoins the battle. Here everything holds, the battle falls to Arjuna and he ought to fight it, and scripture enjoins nothing. -/
@@ -2201,9 +2293,108 @@ theorem scripture_silent_model : ∃ (W : World) (R : Reading W), AllHold W R �
     (∀ p a, ¬ @Ch16.ScriptureEnjoins W R.nature p a) ∧
       ∃ t, W.Occasion W.arjuna W.battle t ∧ W.Ought W.arjuna W.battle t :=
   have a := all_hold (twoEras Pers id) (twoEras_regular _ _)
-  ⟨world (twoEras Pers id), { reading (twoEras Pers id) with nature := natureOf _ fun _ _ => False },
-    { a with textual₁₆ := textual₁₆_of _ _ (fun _ h => h.elim), interp₁₆ := @Ch16.Interp.mk (world (twoEras Pers id)) (seeker _) (natureOf _ _) fun _ _ => Iff.rfl },
+  ⟨world (twoEras Pers id), { reading (twoEras Pers id) with nature := natureOf _ (fun _ _ => False) (twoEras Pers id).lost },
+    { a with textual₁₆ := textual₁₆_of _ _ _ (fun _ h => h.elim), interp₁₆ := @Ch16.Interp.mk (world (twoEras Pers id)) (seeker _) (natureOf _ _ _) fun _ _ => Iff.rfl, textual₁₇ := textual₁₇_of _ _ (fun _ _ _ => Iff.rfl) _ _ _ },
     fun _ _ h => h, (true, false), .inr ⟨rfl, rfl⟩, .inr ⟨rfl, rfl⟩⟩
+
+/-- Any choice of the kinds of faith, and of who has cast scripture aside, fits everything else. -/
+theorem all_hold_with (r : P.Regular) (C : Pers → P.T → Prop) (F : Pers → P.T → Guna) :
+    AllHold (world P) { reading P with nature := natureOf P (fun p a => p = .arjuna ∧ (a = .battle ∨ a = .work)) C, faith := faithOf P F } :=
+  { all_hold P r with
+    textual₁₆ := textual₁₆_of P _ C fun _ h => h.2
+    interp₁₆ := @Ch16.Interp.mk (world P) (seeker P) (natureOf P _ C) fun _ _ => Iff.rfl
+    textual₁₇ := textual₁₇_of P _ (fun _ _ _ => Iff.rfl) _ C F }
+
+/-- **17.1 is open.** Those Arjuna asks about, who cast scripture aside and sacrifice with faith, can have sattvic faith, sacrifice to the gods and desire nothing. In the first
+world nobody who has cast scripture aside is perfect. In the second Arjuna, who has cast it aside, is perfect and released. All premises hold in both. -/
+theorem scripture_question_is_open :
+    (∃ (W : World) (R : Reading W), AllHold W R ∧
+      (∃ p t, @Ch17.AskedAbout W R.knowledge R.nature R.faith p t ∧ @Ch17.FaithOf W R.faith p .sattva t ∧
+        @Ch17.SacrificesTo W R.faith p .gods t ∧ ∀ o, ¬ W.Desires p o t) ∧
+      ∀ p t, @Ch16.CastsAsideScripture W R.nature p t → ¬ @Ch12.Perfected W R.devotee p t) ∧
+    ∃ (W : World) (R : Reading W), AllHold W R ∧
+      ∃ p t, @Ch17.AskedAbout W R.knowledge R.nature R.faith p t ∧ @Ch17.FaithOf W R.faith p .sattva t ∧
+        @Ch17.SacrificesTo W R.faith p .gods t ∧ (∀ o, ¬ W.Desires p o t) ∧ @Ch12.Perfected W R.devotee p t ∧ W.Released p t :=
+  have l : (withQualities .sattva .sattva).lost .arjuna (false, true) := .inl ⟨rfl, rfl⟩
+  have h : ¬ (twoEras Pers id).lost .arjuna (true, false) := by simp
+  ⟨⟨world (withQualities .sattva .sattva), reading _, all_hold _ (twoEras_regular Pers id),
+      ⟨Pers.arjuna, (false, true),
+        @Ch17.AskedAbout.mk (world (withQualities .sattva .sattva)) (knowledge _) (nature _) (faith _) _ _ l nofun ⟨.gods, .inl rfl, rfl⟩,
+        rfl, ⟨.inl rfl, rfl⟩, fun _ d => (nomatch (d.2 : Guna.sattva = Guna.rajas))⟩,
+      fun _ _ c n => n c⟩,
+    ⟨world (twoEras Pers id), _, all_hold_with _ (twoEras_regular _ _) (fun _ _ => True) (twoEras Pers id).mood,
+      Pers.arjuna, (true, false),
+      @Ch17.AskedAbout.mk (world (twoEras Pers id)) (knowledge _) (natureOf _ _ _) (faithOf _ _) _ _ trivial nofun ⟨.gods, .inl rfl, rfl⟩,
+      rfl, ⟨.inl rfl, rfl⟩, fun _ d => h d.1, h, h⟩⟩
+
+/-- 17.2–3 do not say whether one's faith is fixed by birth. In the first world everyone always has the same faith. In the second Arjuna's was rajasic and is sattvic now, in another
+body. The first also shows 17.4 beside 7.20: someone under rajas, desiring and resorting to other gods, has sattvic faith and sacrifices to the gods. -/
+theorem faith_by_birth_is_open :
+    (∃ (W : World) (R : Reading W), AllHold W R ∧
+      (∀ p g t t', @Ch17.FaithOf W R.faith p g t ↔ @Ch17.FaithOf W R.faith p g t') ∧
+      ∃ p o t, @Ch07.ResortsToOthers W R.seeker p t ∧ W.Desires p o t ∧ @GunaVocab.Predominates W R.guna p .rajas t ∧
+        @Ch17.FaithOf W R.faith p .sattva t ∧ @Ch17.SacrificesTo W R.faith p .gods t) ∧
+    ∃ (W : World) (R : Reading W), AllHold W R ∧
+      let now := @Ch04.now W R.knowledge
+      ∃ s, W.le s now ∧ @Ch17.FaithOf W R.faith W.arjuna .rajas s ∧ ¬ @Ch17.FaithOf W R.faith W.arjuna .sattva s ∧
+        @Ch17.FaithOf W R.faith W.arjuna .sattva now ∧ ¬ @Ch17.FaithOf W R.faith W.arjuna .rajas now :=
+  have n : ¬ Destined (twoEras Pers id) .stranger (false, true) :=
+    fun d => let ⟨_, _, h⟩ := d _ id; h (.inr rfl)
+  ⟨⟨world (twoEras Pers id), _, all_hold_with _ (twoEras_regular _ _) (twoEras Pers id).lost (fun _ _ => .sattva), fun _ _ _ _ => Iff.rfl,
+      Pers.stranger, (), (false, true), n, ⟨.inr rfl, rfl⟩, rfl, rfl, ⟨.inr rfl, rfl⟩⟩,
+    ⟨world (twoEras Pers id), reading _, all_hold _ (twoEras_regular _ _), (false, true), fun _ => rfl, rfl, nofun, rfl, nofun⟩⟩
+
+/-- **A sattvic deed is not yet release** (17.11, 17.17, 17.20 with 14.6). Arjuna once, aspiring to liberation, sacrificed, gave and practiced austerity in the sattvic way, with sattva
+predominating and no desire. Sattva bound him all the same; he died unreleased and was born again. -/
+theorem sattvic_deed_is_not_release_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
+    let now := @Ch04.now W R.knowledge
+    ∃ s a q, W.le s now ∧ @Ch17.AspiresToLiberation W R.faith W.arjuna s ∧ @Ch17.SattvicSacrifice W R.nature R.faith W.arjuna a s ∧
+      @Ch17.SattvicGift W R.faith W.arjuna a s ∧ @Ch17.SattvicAusterity W R.knowledge R.devotee R.knower R.nature R.faith W.arjuna q s ∧
+      @GunaVocab.Predominates W R.guna W.arjuna .sattva s ∧ (∀ o, ¬ W.Desires W.arjuna o s) ∧ @Ch14.Binds W R.quality .sattva W.arjuna s ∧
+      W.AtLifesEnd W.arjuna s ∧ ¬ W.Released W.arjuna s ∧ @Ch06.NewBodyAt W W.arjuna s now :=
+  have l : (withQualities .sattva .sattva).lost .arjuna (false, true) := .inl ⟨rfl, rfl⟩
+  have x : ¬ @World.SeeksResult (world (withQualities .sattva .sattva)) Pers.arjuna Deed.work (false, true) := fun h => nomatch h.2 rfl
+  ⟨world (withQualities .sattva .sattva), reading _, all_hold _ (twoEras_regular Pers id),
+    (false, true), Deed.work, .continence, fun _ => rfl, fun _ => rfl,
+    @Ch17.SattvicSacrifice.mk (world (withQualities .sattva .sattva)) (nature _) (faith _) _ _ _ rfl (.inl rfl) ⟨rfl, .inr rfl⟩ x trivial,
+    @Ch17.SattvicGift.mk (world (withQualities .sattva .sattva)) (faith _) _ _ _ rfl (.inl rfl) trivial trivial rfl,
+    @Ch17.SattvicAusterity.mk (world (withQualities .sattva .sattva)) (knowledge _) (devotee _) (knower _) (nature _) (faith _) _ _ _
+      (fun _ => rfl) nofun x (fun _ => rfl),
+    rfl, fun _ d => (nomatch (d.2 : Guna.sattva = Guna.rajas)), ⟨l, rfl⟩, .inr rfl, fun n => n l, false, ⟨nofun, rfl⟩, fun w => nomatch w.2⟩
+
+/-- The other kinds are not empty either. Someone without faith offers a tamasic sacrifice, of no use to him here or hereafter. Arjuna was once a harsh ascetic of 17.5–6, of demoniac resolve and yet not
+of demoniac nature; his sacrifice was rajasic, his gifts and austerities rajasic and tamasic. Now he is released. -/
+theorem lower_kinds_model : ∃ (W : World) (R : Reading W), AllHold W R ∧
+    let now := @Ch04.now W R.knowledge
+    (∃ p a t, ¬ @Ch04.Faithful W R.knowledge p t ∧ @Ch17.TamasicSacrifice W R.knowledge R.nature R.faith p a t ∧
+      ∀ s, ¬ @Ch17.Avails W R.faith p a s t) ∧
+    (∃ s, W.le s now ∧ @Ch17.HarshAscetic W R.renunciation R.knower R.nature R.faith W.arjuna s ∧ @Ch17.DemoniacResolve W R.faith W.arjuna s ∧
+      ¬ @Ch16.HasNature W R.nature .demoniac W.arjuna s ∧
+      ∃ a, @Ch17.RajasicSacrifice W R.renunciation R.knower R.nature R.faith W.arjuna a s ∧
+        @Ch17.RajasicGift W R.faith W.arjuna a s ∧ @Ch17.TamasicGift W R.faith W.arjuna a s) ∧
+    (∃ s q, W.le s now ∧ @Ch17.RajasicAusterity W R.renunciation R.devotee R.knower R.nature R.faith W.arjuna q s ∧
+      @Ch17.TamasicAusterity W R.devotee R.knower R.nature R.faith W.arjuna q s) ∧
+    W.Released W.arjuna now :=
+  have l : ∀ b, (twoEras Pers id).lost .arjuna (false, b) := fun _ => .inl ⟨rfl, rfl⟩
+  have h : ¬ (twoEras Pers id).lost .arjuna (true, false) := by simp
+  have n : ¬ (Pers.stranger = .stranger → (false, false).2 = true) := fun f => nomatch f rfl
+  ⟨world (twoEras Pers id), reading _, all_hold _ (twoEras_regular _ _),
+    ⟨Pers.stranger, Deed.work, (false, false), n,
+      @Ch17.TamasicSacrifice.mk (world (twoEras Pers id)) (knowledge _) (nature _) (faith _) _ _ _ rfl (.inl rfl) (fun e => nomatch e.1)
+        (fun _ e => e rfl) n, fun _ => n⟩,
+    ⟨(false, false), fun _ => rfl,
+      @Ch17.HarshAscetic.mk (world (twoEras Pers id)) (renunciation _) (knower _) (nature _) (faith _) _ _ (l _) (fun e => e (l _)) (l _)
+        ⟨(), l _, rfl⟩ ⟨(), l _⟩,
+      l _, fun x => x nofun, Deed.work,
+      @Ch17.RajasicSacrifice.mk (world (twoEras Pers id)) (renunciation _) (knower _) (nature _) (faith _) _ _ _ rfl (.inl rfl) ⟨l _, fun _ => rfl⟩
+        (fun e => e (l _)),
+      @Ch17.RajasicGift.mk (world (twoEras Pers id)) (faith _) _ _ _ rfl (.inl rfl) (.inl (l _)) (l _),
+      @Ch17.TamasicGift.mk (world (twoEras Pers id)) (faith _) _ _ _ rfl (.inl rfl) nofun (l _)⟩,
+    ⟨(false, true), .continence, fun _ => rfl,
+      @Ch17.RajasicAusterity.mk (world (twoEras Pers id)) (renunciation _) (devotee _) (knower _) (nature _) (faith _) _ _ _ (fun _ => rfl) (l _)
+        (fun e => e (l _)),
+      @Ch17.TamasicAusterity.mk (world (twoEras Pers id)) (devotee _) (knower _) (nature _) (faith _) _ _ _ (fun _ => rfl) (l _) (l _) (.inl (l _))⟩,
+    h⟩
 
 /-- Free, and for Arjuna at least one moment after he was freed. -/
 def Late (p : Pers) (n : Nat) : Prop := ¬ (line Pers id).lost p n ∧ (p = .arjuna → 4 ≤ n)
@@ -2225,7 +2416,7 @@ theorem late_ahead {p : Pers} {n : Nat} (h : ¬ (line Pers id).lost p n) : ∃ m
     reaches := late_ahead
     atGoal_unborn := fun h l => (line Pers id).freed_not_reborn h.1 l }
 
-/-- **The bridge of chapter 15 is an assumption, in both directions.** With every textual premise and every other bridge of chapters 2 to 16, someone can be at the highest
+/-- **The bridge of chapter 15 is an assumption, in both directions.** With every textual premise and every other bridge of chapters 2 to 17, someone can be at the highest
 Goal and not yet have attained Krishna, and someone can have attained Krishna and not yet be at the highest Goal. So the verses as encoded do not prove the link. -/
 theorem goal_link_is_an_assumption :
     (∃ (W : World) (R : Reading W), AllButGoalLink W R ∧
@@ -2239,11 +2430,44 @@ theorem goal_link_is_an_assumption :
 
 end Gita.Model
 
-/-- No contradiction follows from the premises of chapters 2 to 16 together. -/
-theorem Gita.Ch16.consistent :
+/-- No contradiction follows from the premises of chapters 2 to 17 together. -/
+theorem Gita.Ch17.consistent :
     ¬ ∀ (W : Gita.World) (R : Gita.Model.Reading W), Gita.Model.AllHold W R → False :=
   fun h => let ⟨W, ⟨R, a⟩, _⟩ := Gita.Model.finite_model
   h W R a
+
+/-- No contradiction follows from the premises of chapters 2 to 16 together. -/
+theorem Gita.Ch16.consistent :
+    ¬ ∀ (W : Gita.World) (G : @Gita.GunaVocab W) (D : @Gita.DevotionVocab W)
+      (V : @Gita.Ch03.ActionVocab W) (K : @Gita.Ch04.KnowledgeVocab W)
+      (N : @Gita.Ch05.RenunciationVocab W) (M : @Gita.Ch06.MeditationVocab W)
+      (S : @Gita.Ch07.SeekerVocab W) (E : @Gita.Ch08.DepartureVocab W)
+      (I : @Gita.Ch09.ImmanenceVocab W) (B : @Gita.Ch10.VibhutiVocab W)
+      (F : @Gita.Ch11.VisionVocab W) (T : @Gita.Ch12.DevoteeVocab W)
+      (L : @Gita.FieldVocab W) (O : @Gita.Ch13.KnowerVocab W)
+      (Q : @Gita.Ch14.QualityVocab W) (U : @Gita.Ch15.SupremeVocab W)
+      (X : @Gita.Ch16.NatureVocab W),
+      @Gita.Ch02.Textual W → @Gita.Ch02.Interp W →
+      @Gita.Ch03.Textual W G V → @Gita.Ch03.Interp W G V →
+      @Gita.Ch04.Textual W D V K → @Gita.Ch04.Interp W K →
+      @Gita.Ch05.Textual W V K N → @Gita.Ch05.Interp W N →
+      @Gita.Ch06.Textual W D G V K N M → @Gita.Ch06.Interp W K M →
+      @Gita.Ch07.Textual W D V K M S → @Gita.Ch07.Interp W K S →
+      @Gita.Ch08.Textual W K M S E → @Gita.Ch08.Interp W S E →
+      @Gita.Ch09.Textual W D V K M S E I →
+      @Gita.Ch10.Textual W D K N M I B →
+      @Gita.Ch11.Textual W D S F →
+      @Gita.Ch12.Textual W D V K N M S T → @Gita.Ch12.Interp W V K M T →
+      @Gita.Ch13.Textual W D K N M S T L O → @Gita.Ch13.Interp W O →
+      @Gita.Ch14.Textual W D G V K N S E T O Q → @Gita.Ch14.Interp W O Q →
+      @Gita.Ch15.Textual W D V M S O U → @Gita.Ch15.Interp W K M →
+      @Gita.Ch16.Textual W V K N M T O X → @Gita.Ch16.Interp W S X → False :=
+  fun h => let ⟨W, ⟨R, a⟩, _⟩ := Gita.Model.finite_model
+  h W R.guna R.devotion R.action R.knowledge R.renunciation R.meditation R.seeker R.departure
+    R.immanence R.vibhuti R.vision R.devotee R.field R.knower R.quality R.supreme R.nature
+    a.textual₂ a.interp₂ a.textual₃ a.interp₃ a.textual₄ a.interp₄ a.textual₅ a.interp₅
+    a.textual₆ a.interp₆ a.textual₇ a.interp₇ a.textual₈ a.interp₈ a.textual₉ a.textual₁₀ a.textual₁₁ a.textual₁₂ a.interp₁₂
+    a.textual₁₃ a.interp₁₃ a.textual₁₄ a.interp₁₄ a.textual₁₅ a.interp₁₅ a.textual₁₆ a.interp₁₆
 
 /-- No contradiction follows from the premises of chapters 2 to 15 together. -/
 theorem Gita.Ch15.consistent :

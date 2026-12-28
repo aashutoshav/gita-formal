@@ -19,7 +19,8 @@ Source: Swami Gambirananda's translation in `data/gita.json`.
 | 14 | 27 | 24 | 3 | Complete |
 | 15 | 20 | 18 | 2 | Complete |
 | 16 | 24 | 18 | 6 | Complete |
-| 1, 17–18 | 153 | 0 | 0 | Not started |
+| 17 | 28 | 27 | 1 | Complete |
+| 1, 18 | 125 | 0 | 0 | Not started |
 
 "Formalized" means at least one premise, definition or theorem encodes the verse. It does not
 mean that every phrase is encoded; the Notes column says what was left out.
@@ -30,13 +31,13 @@ mean that every phrase is encoded; the Notes column says what was left out.
 - 12 interpretive bridges (`Ch02.Interp`)
 - 47 theorems in `Ch02.lean`
 - `bg_2_22` was corrected while working on chapter 8 (decision 51)
-- Consistency: `Ch02.consistent`; jointly with chapters 3 to 16, `Ch16.consistent`
+- Consistency: `Ch02.consistent`; jointly with chapters 3 to 17, `Ch17.consistent`
 
 The premises are fields of the classes `Textual` and `Interp`, not Lean `axiom`s. That is what
 makes consistency provable inside Lean. `#print axioms` on any theorem shows at most Lean's
 own `propext`, `Classical.choice` and `Quot.sound`.
 
-No theorem in chapters 2 to 16 uses `bg_2_34` yet.
+No theorem in chapters 2 to 17 uses `bg_2_34` yet.
 Chapter 3 put five more to use that chapter 2 had left idle: `bg_2_49`, `bg_2_55`, `bg_2_57`,
 `bg_2_59_vision` and `bg_2_61`. Chapter 4 did the same for `bg_2_56`,
 chapter 6 for `bg_2_15`, `bg_2_25_unmanifest` and `bg_2_52`, and chapter 12 for `bg_2_23`.
@@ -148,7 +149,7 @@ Not flaws, but the translator's reading:
 - `Core.lean` and `Ch02.lean` were not changed
 - `bg_3_31` and `bg_3_43` were corrected from the Sanskrit after chapter 14 (decisions 142 and 143)
 
-No theorem in chapters 3 to 16 uses `bg_3_7` yet. Chapter 16 put `bg_3_32` to use.
+No theorem in chapters 3 to 17 uses `bg_3_7` yet. Chapter 16 put `bg_3_32` to use.
 Chapter 5 put `bg_3_5_gunas` and `bg_3_31` to use, and chapter 6 `bg_3_4`.
 
 ### Forward references
@@ -242,7 +243,7 @@ Not flaws, but the translator's reading:
 - Consistency of chapters 2 to 4 together: `Ch04.consistent`, from `Model.finite_model`
 - `Core.lean`, `Ch02.lean` and `Ch03.lean` were not changed
 
-No theorem in chapters 4 to 16 uses these 7 premises yet: `bg_4_5_krishna`, `bg_4_5_arjuna`, `bg_4_7`, `bg_4_9_attains`, `bg_4_14_knower`, `bg_4_23`, `bg_4_35_sees`.
+No theorem in chapters 4 to 17 uses these 7 premises yet: `bg_4_5_krishna`, `bg_4_5_arjuna`, `bg_4_7`, `bg_4_9_attains`, `bg_4_14_knower`, `bg_4_23`, `bg_4_35_sees`.
 Chapter 7 put `bg_4_3` to use.
 
 ### Forward references
@@ -330,7 +331,7 @@ Not flaws, but the translator's reading:
 - Consistency of chapters 2 to 5 together: `Ch05.consistent`, from `Model.finite_model`
 - `Core.lean` and chapters 2 to 4 were not changed
 
-No theorem in chapters 5 to 16 uses these 2 premises yet: `bg_5_4_fools`, `bg_5_12_peace`.
+No theorem in chapters 5 to 17 uses these 2 premises yet: `bg_5_4_fools`, `bg_5_12_peace`.
 Chapter 6 put `bg_5_21_self` to use.
 
 **A gap in the source, found while working on chapter 6.** The English of 5.3 in `data/gita.json`
@@ -394,7 +395,7 @@ chapter 6 and kept apart from its monk (decision 28). Still to compare: 18.2 (re
   `Model.freed_in_this_life_model` shows someone who falls and recovers in the same life.
 - `Core.lean` and chapters 2 to 5 were not changed
 
-No theorem in chapters 6 to 16 uses these 3 premises yet: `bg_6_30`, `bg_6_31`, `bg_6_32`.
+No theorem in chapters 6 to 17 uses these 3 premises yet: `bg_6_30`, `bg_6_31`, `bg_6_32`.
 Chapter 7 put `bg_6_46` to use.
 
 The four bridges and decisions 28 to 38 are accepted by the project author.
@@ -483,7 +484,7 @@ The four bridges and decisions 28 to 38 are accepted by the project author.
   be released at some time (`arjuna_will_be_released`), so the models in which he is lost forever
   were replaced.
 
-No theorem in chapters 7 to 16 uses these 2 premises yet: `bg_7_24`, `bg_7_25`. Chapter 15 put `bg_7_5` to use.
+No theorem in chapters 7 to 17 uses these 2 premises yet: `bg_7_24`, `bg_7_25`. Chapter 15 put `bg_7_5` to use.
 Chapter 9 put `bg_7_6_source`, `bg_7_17_dear` and `bg_7_23_gods` to use.
 
 Both bridges and decisions 39 to 49 are accepted by the project author.
@@ -557,7 +558,7 @@ No line is missing and no clause is garbled. Points where the wording matters:
   only in one of the two phases (the other is Brahma's night), the lost can also be at life's end and
   are reborn only then, and `Practices` holds of whoever will be freed.
 
-No theorem in chapters 8 to 16 uses `bg_8_20` yet.
+No theorem in chapters 8 to 17 uses `bg_8_20` yet.
 
 The bridge and decisions 50 to 60 are accepted by the project author.
 
@@ -637,7 +638,7 @@ from Ramanuja's school. `data/` was not changed.
 - `Core.lean` and chapters 2 to 8 were not changed. In `Model.lean`, `AbidesInKrishna` now holds of whoever
   will be freed, since 9.29 says it of every devotee.
 
-No theorem in chapters 9 to 16 uses these 2 premises yet: `bg_9_21`, `bg_9_22`.
+No theorem in chapters 9 to 17 uses these 2 premises yet: `bg_9_21`, `bg_9_22`.
 Chapter 10 put `bg_9_29_impartial` to use, and chapter 14 `bg_9_31_devotee`.
 
 Decisions 63 to 73 are accepted by the project author.
@@ -1149,7 +1150,7 @@ Not flaws, but the Sanskrit allows two readings:
 - `Core.lean` and chapters 2 to 14 were not changed. `Model.lean` was: who has attained Krishna (`arrived`) and who is at the highest Goal
   (`atGoal`) used to be one thing there. Now they are two, so that the bridge can be shown to be an assumption.
 
-No theorem in chapters 15 to 16 uses these 4 premises yet: `bg_15_1`, `bg_15_4`, `bg_15_9`, `bg_15_15_vedas`.
+No theorem in chapters 15 to 17 uses these 4 premises yet: `bg_15_1`, `bg_15_4`, `bg_15_9`, `bg_15_15_vedas`.
 
 The bridge and decision 145 were decided by the project author; decisions 146 to 159 are accepted by the project author.
 
@@ -1228,7 +1229,7 @@ in 15.16 Sankaranarayan has "the one that *speaks*" for the unchanging; in 15.15
 - `Core.lean` and chapters 2 to 15 were not changed. `Model.lean` was: who has turned to Krishna (`turned`) is now a choice of its own. Before, whoever was ever an evildoer
   there was never freed, so the model could not show that the demoniac may turn.
 
-No theorem in chapter 16 uses these 4 premises yet: `bg_16_4`, `bg_16_5`, `bg_16_7_knows`, `bg_16_21_ought`.
+No theorem in chapters 16 to 17 uses these 4 premises yet: `bg_16_4`, `bg_16_5`, `bg_16_7_knows`, `bg_16_21_ought`.
 
 Decision 160 was decided by the project author; the bridge and decisions 161 to 171 are accepted by the project author.
 
@@ -1288,6 +1289,74 @@ In `data/verse.json`, 16.15 also contains the text of 16.16.
 | 16.22 | `bg_16_22_good`<br>`bg_16_22_goal` | – | `FreedFromGates`<br>`bg_16_22`<br>`freed_from_the_gates_he_fights` | `AtHighestGoal`<br>`no_desire_no_sin` | See decision 169. Goal = attaining Krishna by decision 145 |
 | 16.23 | `bg_16_23` | – | `bg_16_23` | `Perfected`<br>`Ch02.bg_2_70_happy` | See decision 170 |
 | 16.24 | `bg_16_24_enjoined`<br>`bg_16_24_forbidden` | – | `bg_16_24`<br>`scripture_does_not_forbid_the_battle` | `Ought`<br>`Occasion`<br>`Ch03.bg_3_8_fight` | See decision 171 |
+
+## Chapter 17 totals
+
+- 12 textual premises (`Ch17.Textual`)
+- No interpretive bridge
+- 29 theorems in `Ch17.lean`
+- Consistency of chapters 2 to 17 together: `Ch17.consistent`, from `Model.finite_model`. Four more models: `scripture_question_is_open` (17.1 can be answered either way),
+  `faith_by_birth_is_open` (one's faith can stay the same or change; and someone driven by desire can worship the gods with sattvic faith), `sattvic_deed_is_not_release_model`
+  (sattvic deeds, and still death and rebirth), and `lower_kinds_model` (the rajasic and tamasic kinds, the harsh ascetics, and deeds without faith all occur).
+- `Core.lean` and chapters 2 to 16 were not changed. `Model.lean` was: the lost no longer seek the result of *every* act, or no deed of an unreleased person could be sattvic there; the stranger
+  is now sometimes without faith, or 17.13 and 17.28 would have been about nobody; and who has cast scripture aside is a choice.
+
+`bg_17_27_meant` is not used by any theorem yet.
+
+Decision 172 was decided by the project author; decisions 173 to 183 are accepted by the project author.
+
+### Flaws in the English of the data
+
+| Verse | In the data | Sanskrit | What was done |
+|---|---|---|---|
+| 17.26 | "something *coming into being* and someone *becoming* good" | *sad-bhāve sādhu-bhāve ca*, "in the sense of *being real* and of *being good*". By 2.16 the real never comes into being | Sanskrit followed (`bg_17_26`) |
+| 17.10 | "not properly *cooked*"; "left over by others" is missing | *yāta-yāma*, "*past its time*"; *ucchiṣṭa*, "*leftovers*" | Data, corrected (`foods`) |
+| 17.1 | "*ignoring* the injunctions"; "distribute wealth, etc. in honour of gods and others" | *utsṛjya*, "having *cast aside*", as in 16.23; the rest is added | Sanskrit followed (`CastsAsideScripture`) |
+| 17.5 | "passion, attachment, and strength"; "pride" | *kāma-rāga-bala*, better "the *force of desire* and attachment"; *ahaṁkāra*, "*egoism*" | Sanskrit followed (`HarshAscetic`) |
+| 17.6 | "all the *organs*"; "*non-discriminating*"; "*conviction*" | *bhūta-grāma*, "the aggregate of the *elements*"; *acetasaḥ*, "*senseless*"; *niścaya*, "*resolve*" | Sanskrit followed (`TormentsBody`, `DemoniacResolve`) |
+| 17.17 | "*self-controlled*" | *yukta*, here "*steadfast, collected*" | `SteadfastIn` (decision 179) |
+| 17.19 | "with a *foolish intent*" | *mūḍha-grāheṇa*, "out of a *deluded notion*" | Read as in 16.10 |
+| 17.18 | "earning a *name*"; "*belonging to this world*" | *satkāra*, "being *received with respect*"; *iha*, "*here*" | `ForHonor` |
+| 17.7 | "Food, which is dear to all, is of three kinds" | "The food *dear to each* is threefold" | Sanskrit followed (`bg_17_7`) |
+| 17.28 | "of no avail" | *asat*, "*not sat*", the denial of the word of 17.26–27 | Sanskrit followed (`IsSat`) |
+| 17.3 | "composed of faith *as the dominant factor*" | *śraddhā-maya*, "made of faith" | Added words not used |
+
+In `data/verse.json` the Devanagari of 17.23 lacks "Om", and that of 17.25 is cut off.
+
+## Chapter 17 verse by verse
+
+"Reused" lists earlier declarations that the row's premises and theorems use directly.
+
+| Verse | Textual premise | Bridge | Theorem or definition | Reused from Ch 2–16 | Notes |
+|---|---|---|---|---|---|
+| 17.1 | – | – | `AskedAbout`<br>`bg_17_1`<br>`if_sattvic_faith_were_enough` | `CastsAsideScripture`<br>`Faithful`<br>`Ch16.bg_16_23` | **Open.** See decision 172 |
+| 17.2 | `bg_17_2` | – | `if_every_faith_were_faithful`<br>`the_devotee_goes_beyond` | `Faithful`<br>`bg_14_26` | See decisions 173 and 174 |
+| 17.3 | `bg_17_2` | – | `if_faith_were_the_quality_of_the_moment` | `Predominates` | "Everyone" is encoded; "he is what his faith is" is how 17.4 is read. That faith accords with the mind is data |
+| 17.4 | `bg_17_4` | – | `Recipient`<br>`kindOf`<br>`driven_by_desire_is_not_sattva`<br>`if_everyone_sacrificed_by_his_faith` | `ResortsToOthers`<br>`bg_7_20`<br>`bg_14_10` | See decision 175 |
+| 17.5 | – | – | `HarshAscetic` | `ShowsDemoniac`<br>`Proud`<br>`Desires`<br>`AttachedTo` | Conditions of 17.6 |
+| 17.6 | `bg_17_6_torments`<br>`bg_17_6_resolve` | – | `bg_17_6`<br>`tormenting_does_not_touch_the_self`<br>`if_the_resolve_were_the_nature` | `bg_2_23`<br>`bg_13_3`<br>`bg_13_32_tainted`<br>`HasNature` | "Senseless" is proved as `Deluded`. See decision 176 |
+| 17.7 | `bg_17_7` | – | `bg_17_8` | – | See decision 177 |
+| 17.8 | `bg_17_7` | – | `foods` | – | The foods are data |
+| 17.9 | `bg_17_7` | – | `foods` | – | The foods are data |
+| 17.10 | `bg_17_7` | – | `foods` | – | The foods are data |
+| 17.11 | – | – | `SattvicSacrifice`<br>`bg_17_11`<br>`faith_without_scripture_is_in_no_list` | `ScriptureEnjoins`<br>`SeeksResult`<br>`Ch06.bg_6_1` | See decision 178 |
+| 17.12 | – | – | `RajasicSacrifice`<br>`sattvic_is_not_rajasic`<br>`seeking_the_result_is_pitiable` | `ShowsDemoniac`<br>`bg_2_49` | See decision 178 |
+| 17.13 | – | – | `TamasicSacrifice` | `Faithful` | See decision 178 |
+| 17.14 | – | – | `AusterityPart`<br>`Practises`<br>`with_every_austerity_he_fights` | `HasTrait`<br>`HasMark`<br>`refusal_is_desire` | Non-injury does not forbid the battle |
+| 17.15 | – | – | `Practises` | `HasQuality` | – |
+| 17.16 | – | – | `Practises`<br>`serenity_and_restraint_are_already_steadiness` | `Serene`<br>`SensesControlled`<br>`bg_2_61`<br>`bg_2_65_steady` | See decision 180 |
+| 17.17 | – | – | `SattvicAusterity`<br>`if_steadfast_meant_disciplined` | `Disciplined` | See decision 179. "Supreme" dropped, as in 12.2 |
+| 17.18 | `bg_17_18` | – | `RajasicAusterity`<br>`bg_17_18` | `ShowsDemoniac` | "Unsteady, impermanent": then or later it is dropped |
+| 17.19 | – | – | `TamasicAusterity` | `Deluded`<br>`HoldsFalseNotions` | – |
+| 17.20 | – | – | `SattvicGift`<br>`offered_to_krishna_they_free` | `Ch09.bg_9_28` | See decision 178 |
+| 17.21 | – | – | `RajasicGift` | `SeeksResult` | See decision 178 |
+| 17.22 | – | – | `TamasicGift` | – | See decision 178 |
+| 17.23 | – | – | – | – | Data. Om stands for Brahman in 8.13 too |
+| 17.24 | `bg_17_24` | – | `bg_17_24` | `UttersOm`<br>`bg_8_13` | Om at a rite is not yet the departure of 8.13 |
+| 17.25 | `bg_17_25` | – | `aspiring_is_not_seeking_a_result`<br>`if_aspiring_were_desire` | `SeeksResult`<br>`desire_excludes_release` | See decision 181 |
+| 17.26 | – | – | `bg_17_26` | `nothing_comes_to_be`<br>`bg_2_16_real` | Proved: "coming into being" cannot be meant. The rest is data |
+| 17.27 | `bg_17_27_steadfast`<br>`bg_17_27_meant` | – | `bg_17_27` | `Faithful` | See decision 182 |
+| 17.28 | `bg_17_28_asat`<br>`bg_17_28_avail` | – | `bg_17_28`<br>`if_nothing_without_faith_freed`<br>`bg_17_28_and_4_40` | `Ch06.bg_6_1`<br>`bg_4_40_ruin` | See decision 183 |
 
 ## Interpretive decisions
 
@@ -1806,6 +1875,27 @@ Corrections in chapter 3 after chapter 14, from comparing chapters 2 to 4 with t
      (`scripture_does_not_forbid_the_battle`). The criticism of 2.42–46 is of rites done for enjoyment, not of scripture as a guide to what ought to be done; one can follow it without being such a
      ritualist (`Model.divine_warrior_model`). Which texts are scripture is not said.
 
+172. **What becomes of those who cast scripture aside but have faith (17.1) stays open.** Decided by the project author. Encoded is only what the verses settle: such people's faith shows in whom they sacrifice to, and if they desire anything they are under rajas and have no perfection
+     (`bg_17_1`). Of those who desire nothing the premises say nothing; they can be perfect or not (`Model.scripture_question_is_open`). Either way their sacrifice is in none of the lists of 17.11–13
+     (`faith_without_scripture_is_in_no_list`).
+173. **The faith of 17.2–3 is not the `Faithful` of chapter 4.** By 17.3 everyone has the first; by 4.40, 17.13 and 17.28 some lack the second (`if_every_faith_were_faithful`).
+174. **Whether one's faith is fixed by birth is not said, and it is not the quality of the moment.** "Born of one's own nature" does not say that it cannot change (`Model.faith_by_birth_is_open`; compare decision 161).
+     If it were the quality that predominates now, nobody could worship the gods out of desire (`if_faith_were_the_quality_of_the_moment`).
+175. **Whom one worships shows what one's faith is (17.4), and not the other way round.** The converse would make every devotee of Krishna sacrifice to gods or spirits (`if_everyone_sacrificed_by_his_faith`).
+     `SacrificesTo` is not the `ResortsToOthers` of 7.20, which comes of desire and so of rajas. A devotee goes beyond the qualities whatever his faith (`the_devotee_goes_beyond`).
+176. **Of demoniac *resolve* (17.6) is not said to be of demoniac *nature*.** What the stronger reading adds is `if_the_resolve_were_the_nature`. "Torment Me in the body" describes the person's deed; nothing touches the Self,
+     and whose Self he is there is not said (`tormenting_does_not_touch_the_self`).
+177. **People like the food of their kind (17.7–10), but liking a food does not show one's kind.**
+178. **The kinds of sacrifice, austerity and gift are definitions, of one deed at one time.** Each list is read whole, so a mixed deed has no name. "Not seeking the result" is of that deed only. So a sattvic deed is not yet
+     release (`Model.sattvic_deed_is_not_release_model`); seeking no result of *any* act, in doing one's duty, is (`bg_17_11`).
+179. ***Yukta* in 17.17 is "steadfast in it", not the `Disciplined` of chapter 2.** Otherwise only the released could practice sattvic austerity (`if_steadfast_meant_disciplined`).
+180. **Serenity and self-restraint (17.16) are those of 2.61–65,** which already bring steady wisdom and release (`serenity_and_restraint_are_already_steadiness`). So each part of the austerity is taken by itself.
+181. **Aspiring to liberation (17.25) is neither seeking a result nor a desire.** The verse itself denies the first (`aspiring_is_not_seeking_a_result`). The second would put every such person under rajas (`if_aspiring_were_desire`).
+182. **What 17.27 calls *sat* is what is done with faith.** 17.27 does not say so, but 17.28 calls everything done without faith *asat*; without the condition the two would imply that nobody is steadfast without faith. *Tad-arthīya* is
+     "meant for these", as in the data; some read "meant for That", for God.
+183. **"Of no use here or hereafter" (17.28) is said of the deed, not of release.** So 6.1 still holds: whoever does his duty without seeking any result is released (`bg_17_28`). The stronger reading would mean that such a person always has
+     faith (`if_nothing_without_faith_freed`). *Asat* of a deed is not the *asat* of 2.16.
+
 ## Where the schools differ
 
 Notes only: nothing here is a premise, and no theorem depends on it. A row is added only when one
@@ -1842,6 +1932,8 @@ commentaries. Check them against the commentaries before relying on them.
 | What is the *brahma* from which action comes? | 3.15 | The Vedas | The body, or Nature. (Adidevananda's 3.15 in `data/translation.json` has "Brahman, i.e., the physical body") | Not looked into | The Vedas, as in the translation (`bg_3_15_veda`). **This is not neutral,** but only `Ch03.bg_3_15` depends on it |
 | Are some souls lost forever? | 16.19–20; compare 4.36, 7.15, 9.30–32, 16.22 | No; ignorance can end for anyone | Generally no; the Lord's casting them down is just, and can be read as correction. Check | Yes; some souls are bound for lasting darkness | Open, by decision of the project author (decision 160). It excludes no reading |
 | Does one's nature at birth settle one's end? | 16.3–6; compare 9.32 | No | No | Broadly yes: souls differ in kind by nature. Check | Not said (decision 161). **This is not fully neutral:** the bridge of chapter 16 lets one who was demoniac become otherwise |
+| What of those who cast scripture aside but have faith? | 17.1–6; compare 16.23–24, 17.13, 17.28 | They do not know the injunction and follow the custom of their elders with faith; their faith sorts them. Whoever knows it and rejects it falls under 16.23. Check | Acts outside scripture bear no good fruit; the three kinds are of faith within it, and 17.5–6 describe those outside. Check | Not looked into | Open, by decision of the project author (decision 172). It excludes no reading |
+| Is one's faith fixed by one's nature? | 17.2–3; compare 16.3–6 | No; it comes from the impressions of past lives | No; it follows the mind, which can change | Broadly yes: it follows the soul's own inborn nature. Check | Not said (decision 174). It excludes no reading |
 
 The translation is itself not neutral: Swami Gambirananda follows Shankara, and his wording leans
 that way, for example in 5.7 and 7.18. `one_self_model` and `many_selves_model` vary only the number of Selves; they do not represent

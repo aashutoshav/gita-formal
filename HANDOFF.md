@@ -4,8 +4,7 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 
 ## Where things stand
 
-- Chapters 2 to 16 are formalized, accepted by the user, build cleanly, and are pushed to `main`.
-  Repository: https://github.com/aashutoshav/gita-formal.
+- Chapters 2 to 17 are formalized, accepted by the user, build cleanly, and are pushed to `main`.
 - With chapter 8 the user had 2.22 in `Ch02.lean` and 6.41 and 6.43 in `Ch06.lean` corrected.
 - At Chapter 13 the user decided that **one Self or many stays open** (decision 114).
 - **The user wants the corrected meaning formalized, never a mistake in the English.** Where the Sanskrit and the English differ, follow
@@ -15,7 +14,8 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
   bridge `interp_bg_15_goal_is_attaining_krishna`). Decisions 146–159 are accepted too.
 - At Chapter 16 the user decided that **whether the demoniac are lost forever stays open** (decision 160): keep `demoniac_later_freed_model` and `lost_forever_model` true.
   The bridge `interp_bg_16_demoniac_is_evildoer` and decisions 161–171 are accepted too.
-- **Next: Chapter 17.** Chapters 1, 17 and 18 are untouched.
+- At Chapter 17 the user decided that **17.1 stays open** (decision 172: those who cast scripture aside but have faith): keep `scripture_question_is_open` true. Decisions 173–183 are accepted too.
+- **Next: Chapter 18.** Chapters 1 and 18 are untouched.
 
 | Chapter | Encoded | Data | Textual premises | Bridges | Theorems |
 |---|---|---|---|---|---|
@@ -34,6 +34,7 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 | 14 | 24 of 27 | 3 | 23 | 1 | 31 |
 | 15 | 18 of 20 | 2 | 21 | 1 | 31 |
 | 16 | 18 of 24 | 6 | 23 | 1 | 24 |
+| 17 | 27 of 28 | 1 | 12 | 0 | 29 |
 
 ## Working with the user
 
@@ -99,7 +100,8 @@ The grep must print nothing. The first one must end in "Build completed successf
    they do not return" for "having gone to which, they do not return"; 15.8, the order reversed, "departs" on assuming a body; 15.16, "existing as Maya" for "unchanging" and "people" for
    "Persons"; 15.20, "fulfills their duties" for "has done what was to be done"; 15.5, "non-discrimination" for "delusion" and "association" for "attachment"; 15.3–4, one sentence split. In chapter 16: 16.19, "forever" for
    "unceasingly"; 16.5, "is Liberation" for "is for liberation"; 16.10, "bad adjectives" for "false notions"; 16.4, seven items for six; 16.2, "control of the inner self" for "peace"; 16.20–21, "souls"
-   for "deluded" and "destroys the soul" for "ruinous to oneself". The verses are in the list `verses` of `data/gita.json`, each with `chapter` and `verse`.
+   for "deluded" and "destroys the soul" for "ruinous to oneself". In chapter 17: 17.26, "coming into being" for "being real"; 17.10, "not properly cooked" for "past its time", and "leftovers" missing;
+   17.1, "ignoring" for "having cast aside"; 17.6, "organs" for "elements"; 17.17, "self-controlled" for "steadfast". The verses are in the list `verses` of `data/gita.json`, each with `chapter` and `verse`.
 
 ## How the code is organized
 
@@ -111,9 +113,9 @@ The grep must print nothing. The first one must end in "Build completed successf
     `RenunciationVocab` in Ch 5, `MeditationVocab` in Ch 6, `SeekerVocab` in Ch 7, `DepartureVocab` in Ch 8,
     `ImmanenceVocab` in Ch 9, `VibhutiVocab` in Ch 10, `VisionVocab` in Ch 11,
     `DevoteeVocab` in Ch 12, `KnowerVocab` in Ch 13, `QualityVocab` in Ch 14, `SupremeVocab` in Ch 15,
-    `NatureVocab` in Ch 16);
+    `NatureVocab` in Ch 16, `FaithVocab` in Ch 17);
   - `class Textual`: premises named `bg_N_verse`;
-  - `class Interp` (none in Ch 9 to 11, one each in Ch 12 to 16): bridges, named `interp_…` in Ch 2 and `interp_bg_N_…` from Ch 3 on;
+  - `class Interp` (none in Ch 9 to 11 and 17, one each in Ch 12 to 16): bridges, named `interp_…` in Ch 2 and `interp_bg_N_…` from Ch 3 on;
   - theorems whose signatures list exactly the premise classes they use, for example
     `[Ch02.Textual] [Ch02.Interp] [Textual]`, and whose docstrings name reused premises and
     bridges;
@@ -132,12 +134,14 @@ The grep must print nothing. The first one must end in "Build completed successf
   the same body), `deliverance_model` (12.6–7 for one who still desires), `dear_warrior_model` (all the marks of 12.13–19 in an
   Arjuna who fights), `seeker_is_very_dear_model` (12.20), `off_the_ladder_model` (12.8–11), `one_knower_model` and `two_knowers_model` (13.2–3 fit one Self and many),
   `field_knower_model` (13.8–12, 13.22, 13.30), `hearer_model` (13.26), `death_in_each_quality_model` (14.14–15), `beyond_the_qualities_model` (14.22–25 in an Arjuna who
-  fights, whichever quality predominates), `immortality_model` (14.20 does not replace Ch 13's bridge), `prepared_arjuna_model` (15.5–20), `goal_link_is_an_assumption` (Ch 15's bridge is not provable), `demoniac_later_freed_model`, `lost_forever_model`, `divine_warrior_model`, `scripture_silent_model` (Ch 16), and `ChNN.consistent`. `Destined p t` says that a time when `p` is
+  fights, whichever quality predominates), `immortality_model` (14.20 does not replace Ch 13's bridge), `prepared_arjuna_model` (15.5–20), `goal_link_is_an_assumption` (Ch 15's bridge is not provable), `demoniac_later_freed_model`, `lost_forever_model`, `divine_warrior_model`, `scripture_silent_model` (Ch 16), `scripture_question_is_open`, `faith_by_birth_is_open`, `sattvic_deed_is_not_release_model`, `lower_kinds_model` (Ch 17), and `ChNN.consistent`.
+  Since chapter 17 the lost seek the results of ordinary work only in the phase of sin (use `free_of_results`), the stranger lacks faith in that phase, `natureOf P E C` takes who has cast scripture aside, `faithOf P F` takes the kinds of faith, and
+  `all_hold_with` proves everything for any `C` and `F`. `Destined p t` says that a time when `p` is
   not lost always lies ahead; it interprets `Devoted`, `Strives`, `Practices`,
   `AbidesInKrishna` and, since chapter 10, `MindOnKrishna`, and since chapter 12 `ForGod` and `BestYogi`.
   `TakesRefuge` is the parameter `turned` since chapter 16, and `EvilDoer` its opposite; whoever has turned is `Destined`.
 - **`COVERAGE.md`**: totals, one row per verse, forward references, and the numbered
-  interpretive decisions (1–171 so far). Edit it directly.
+  interpretive decisions (1–183 so far). Edit it directly.
 
 ## Steps for a new chapter
 
@@ -287,6 +291,9 @@ top of the finished base, with no chapter depending on them.
 
 ## Results worth reusing
 
+- `Ch17.serenity_and_restraint_are_already_steadiness`: `Serene` or `SensesControlled` gives `Steady`, no desire and `Released`, at once.
+- `Ch17.driven_by_desire_is_not_sattva`: whoever `ResortsToOthers` is not under sattva then.
+- `Ch17.bg_17_28`: a deed without faith is of no use, and duty without seeking any result still frees.
 - `Ch16.bg_16_22`: `FreedFromGates` (from now on no desire, anger or greed) gives no sin and no hell, and then or later `AtHighestGoal`, `AttainsKrishna` and `Released`.
 - `Ch16.bg_16_5_bondage`, `bg_16_7`: while `HasNature .demoniac`, one is bound, unreleased, deluded and without refuge.
 - `Ch16.if_one_turns`: whoever takes refuge after being demoniac is demoniac no more and reaches the highest Goal.
@@ -372,6 +379,7 @@ top of the finished base, with no chapter depending on them.
   3.42 were pointed out and left as they are, with no explicit verdict.
 - **Decided (Ch 15):** reaching the highest Goal is attaining Krishna (decision 145). **Also accepted:** decisions 146–159.
 - **Decided (Ch 16):** whether the demoniac are lost forever stays open (decision 160). **Also accepted:** `interp_bg_16_demoniac_is_evildoer` and decisions 161–171.
+- **Decided (Ch 17):** 17.1 stays open (decision 172). **Also accepted:** decisions 173–183.
 - **Rule of thumb from 2.22, 6.41 and 6.43:** a premise about rebirth should apply at life's end, not at
   any moment, and should say that the body is new (decisions 51, 61 and 62).
 - **Presented without objection, not explicitly accepted:** the other seven Ch 2 bridges.
@@ -401,17 +409,17 @@ known to settle it; 18.55 is worth a look.
 
 ## Points to carry into later chapters
 
-Chapter 17 has not been read in full yet.
+Chapter 18 has not been read in full yet.
 
-- 17.1 asks about those who cast aside the injunction of scripture (*śāstra-vidhim utsṛjya*, the words of 16.23) but have faith: compare `CastsAsideScripture` and `Faithful`. 17.5–6 speak of those "of demoniac
-  resolve": compare `HasNature .demoniac`, `ShowsDemoniac` and `HatesKrishna`. 17.11–13 speak of sacrifice according to the injunction and against it: compare 16.17 (data) and `ScriptureEnjoins`.
+- 18.5–6 return to sacrifice, gift and austerity, and 18.7–9 sort renunciation by the three qualities: compare the definitions of Ch 17 (`SattvicSacrifice` and the others, `IsPractice`, `HoldsAsDuty`) and `AspiresToLiberation`.
+- 18.66 ("abandoning all dharmas") bears on 17.1 and 16.23–24 if casting scripture aside is ever made worse than it is now.
 - 18.66 ("I shall release you from all sins") and 18.67 (who must not be told: the fault-finder) bear on 16.18–20 and `FaultFinder`. 18.41–48 may say whether the battle is enjoined (16.24, decision 171).
 - 18.56 has "the eternal, undecaying state" (*padam avyayam*), the words of 15.5, and 18.62 "the eternal abode" (*sthāna*) and "with your whole being" (*sarva-bhāvena*), the words of 15.19.
   Compare decisions 145, 146 and 157.
 - 14.26, "qualifies for becoming Brahman" (*brahma-bhūyāya kalpate*, `FitForBrahman`) returns word for word in 18.53, and 18.54 goes on from
   there. It is not linked to `OneWithBrahman` or `AttainsKrishna` (decision 131).
 - 14.27, Krishna as the basis of Brahman, is data. 15.16–18 do not say what it means.
-- Chapters 17 and 18 sort faith, food, knowledge, action and happiness by the three qualities: reuse `Predominates`, `qualityOf` and `Sign`.
+- Chapter 18 sorts knowledge, action and happiness by the three qualities: reuse `Predominates`, `qualityOf` and `Sign`.
   18.40 says that nobody on earth or in heaven is free from them, which must be squared with `BeyondGunas` (14.20–26).
 - Devotion words: `Devoted` leads to `AttainsKrishna` (7.23). `MindOnKrishna` follows for the man of
   Knowledge (7.18), and at life's end it leads to `AttainsKrishna` (8.5). `Devoted` also gives
@@ -462,7 +470,7 @@ import Gita
 open Lean Elab Command
 
 def chapters := [`Gita.Ch02, `Gita.Ch03, `Gita.Ch04, `Gita.Ch05, `Gita.Ch06, `Gita.Ch07, `Gita.Ch08,
-  `Gita.Ch09, `Gita.Ch10, `Gita.Ch11, `Gita.Ch12, `Gita.Ch13, `Gita.Ch14, `Gita.Ch15, `Gita.Ch16]
+  `Gita.Ch09, `Gita.Ch10, `Gita.Ch11, `Gita.Ch12, `Gita.Ch13, `Gita.Ch14, `Gita.Ch15, `Gita.Ch16, `Gita.Ch17]
 def classes := chapters.flatMap fun c => [c ++ `Textual, c ++ `Interp]
 
 /-- Premises used by `n`, directly or through other project declarations. -/

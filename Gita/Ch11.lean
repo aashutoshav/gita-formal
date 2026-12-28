@@ -101,8 +101,9 @@ class Textual : Prop where
   bg_11_24 : ∃ t, SeesCosmicForm arjuna t ∧ Fearful arjuna t ∧ ¬ Peaceful arjuna t
   -- Time, the destroyer
   /-- 11.32: even without you, the warriors will cease to exist. Read as: those whom Krishna has "killed" fall in
-  this battle, with no condition that Arjuna fights. "All the warriors" is narrowed to them, since by 11.34
-  Arjuna will conquer.
+  this battle, with no condition that Arjuna fights. "All the warriors" is narrowed to them. The Sanskrit has
+  *pratyanīkeṣu*, "in the opposing ranks", which most read as the enemy's, so Arjuna is not among them in any case. That
+  *all* of these fall in this battle is not claimed.
 
   **Accepted by the project author.** -/
   bg_11_32 : ∀ p, SlainByKrishna p → ∃ t, SlainIn p battle t
@@ -207,10 +208,10 @@ theorem bg_11_40_one_self [Ch02.Textual] (stronger : ∀ a b, Pervades a (.atman
   stronger _ _ (bg_2_24_omnipresent _ _)
 
 /-- 11.43: nothing is greater than Krishna (7.7), and no one is his equal, at least in this: nobody else comprehends
-him (10.15). In what other respects he has no equal is not encoded. Uses `bg_7_7_highest` and `bg_10_15`. -/
+him (10.2, 7.26). In what other respects he has no equal is not encoded. Uses `bg_7_7_highest` and `bg_10_2_alone`. -/
 theorem bg_11_43 [Ch07.Textual] [Ch10.Textual] :
     (∀ e, ¬ HigherThanKrishna e) ∧ ∀ p t, p ≠ krishna → ¬ Comprehends p t :=
-  ⟨bg_7_7_highest, fun p t n c => n ((bg_10_15 p t).1 c)⟩
+  ⟨bg_7_7_highest, fun p t n c => n (bg_10_2_alone p t c)⟩
 
 /-! ## Block 3: Time, the warriors and the instrument (11.32–11.34) -/
 
@@ -300,14 +301,14 @@ theorem sole_devotion_brings_knowledge [Ch04.Textual] [Ch07.Interp] [Textual] (p
 
 /-- 11.54, "known in reality", against 10.15, "You alone know Yourself": being known by devotion is not being
 comprehended as Krishna comprehends himself. Arjuna saw the form, so he was devoted to Krishna alone, and will know
-him; and Arjuna is not Krishna. Uses `bg_10_15` and `Ch04.krishna_is_not_arjuna`. Compare
+him; and Arjuna is not Krishna. Uses `bg_10_2_alone` and `Ch04.krishna_is_not_arjuna`. Compare
 `Ch10.knowing_in_truth_is_not_comprehending`. -/
 theorem arjuna_will_know_but_not_comprehend [Ch04.Textual] [Ch10.Textual] [Textual] :
     ∃ t, KnowsKrishna arjuna t ∧ ¬ Comprehends arjuna t :=
   let ⟨t, s, _⟩ := Textual.bg_11_24
   let ⟨t', _, d⟩ := bg_11_53 _ t s
   let ⟨u, _, k⟩ := bg_11_54_known _ t' d
-  ⟨u, k, fun c => krishna_is_not_arjuna ((bg_10_15 _ u).1 c).symm⟩
+  ⟨u, k, fun c => krishna_is_not_arjuna (bg_10_2_alone _ u c).symm⟩
 
 /-- 11.20–23 against 11.53: in the vision the three worlds, demons among them, gaze at the form. If every creature
 really saw it in the sense of 11.53, every one would have been devoted to Krishna alone, and so all would be released

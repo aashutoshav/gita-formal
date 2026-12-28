@@ -209,7 +209,9 @@ class Textual : Prop where
   bg_5_24_absorbed : ∀ p t, ContentInSelf p t → PleasureWithin p t → LightWithin p t →
     ∃ t', t ≼ t' ∧ OneWithBrahman p t'
   /-- 5.25: seers free of sin and doubt, with senses under control, doing good to all, attain
-  absorption. "Attenuated" sins (*kṣīṇa*) are read as sins neither carried nor incurred any more. -/
+  absorption. "Attenuated" sins (*kṣīṇa*) are read as sins neither carried nor incurred any more.
+
+  **Accepted by the project author.** -/
   bg_5_25 : ∀ p t, FreeOfSin p t → ¬ Doubting p t → SensesControlled p t → DoesGoodToAll p t →
     ∃ t', t ≼ t' ∧ OneWithBrahman p t'
   /-- 5.26: for those controlled, free from desire and anger, who have known the Self, there is

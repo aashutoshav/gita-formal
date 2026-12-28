@@ -302,11 +302,11 @@ class Textual : Prop where
   **Accepted by the project author.** -/
   bg_17_2 : ∀ p b t, Wears p b t → ∃ g, FaithOf p g t
   /-- 17.4: the sattvic sacrifice to the gods, the rajasic to yakshas and rakshasas, the tamasic to ghosts and spirits. "The sattvic" are those whose faith is sattvic,
-  since one "is what his faith is" (17.3). Read as a sign: to whom a person sacrifices shows what his faith is. The converse is not encoded; see
-  `if_everyone_sacrificed_by_his_faith`.
+  since one "is what his faith is" (17.3). Read as: *if* one sacrifices to any of these, it is to those of his own kind. That everyone does sacrifice to them is not said;
+  see `if_everyone_sacrificed_by_his_faith`. An earlier version had only the sign, now proved in `worship_shows_faith`.
 
   **Accepted by the project author.** -/
-  bg_17_4 : ∀ p r t, SacrificesTo p r t → FaithOf p (kindOf r) t
+  bg_17_4 : ∀ p g r t, FaithOf p g t → SacrificesTo p r t → kindOf r = g
   /-- 17.6: the harsh ascetics torment the elements in the body, and Krishna who is in the body.
 
   **Accepted by the project author.** -/
@@ -352,17 +352,23 @@ open Ch02.Textual Ch02.Interp Ch03.Textual Ch04.Textual Ch05.Textual Ch06.Textua
 
 /-! ## Block 1: Arjuna's question (17.1) -/
 
+/-- 17.4 with 17.2: to whom an embodied being sacrifices shows what his faith is. -/
+theorem worship_shows_faith [Textual] (p : Person) (b : Body) (r : Recipient) (t : Time) (w : Wears p b t) (h : SacrificesTo p r t) :
+    FaithOf p (kindOf r) t :=
+  let ⟨g, f⟩ := bg_17_2 p b t w
+  bg_17_4 p g r t f h ▸ f
+
 /-- 17.1, what the verses do settle. The faith of the people asked about shows in whom they sacrifice to (17.4). And if they desire anything, rajas predominates in them,
 and by 16.23 they have neither perfection, nor happiness, nor the highest Goal. What of those among them who desire nothing? That is left open. Uses `Ch16.bg_16_23` and
 `bg_3_37_rajas`. Bridges: `interp_bg_3_clinging_binds`, `interp_action_bondage_is_rebirth`, `interp_bg_6_highest_goal_releases`.
 
 **Accepted by the project author:** the question stays open. -/
 theorem bg_17_1 [Ch02.Textual] [Ch02.Interp] [Ch03.Textual] [Ch03.Interp] [Ch06.Interp] [Ch16.Textual] [Textual]
-    (p : Person) (t : Time) (h : AskedAbout p t) :
+    (p : Person) (b : Body) (t : Time) (w : Wears p b t) (h : AskedAbout p t) :
     (∃ r, SacrificesTo p r t ∧ FaithOf p (kindOf r) t) ∧
       ((∃ o, Desires p o t) → GunaVocab.Predominates p .rajas t ∧ ¬ Perfected p t ∧ ¬ Happy p t ∧ ¬ AtHighestGoal p t) :=
   let ⟨r, s⟩ := h.sacrifices
-  ⟨⟨r, s, bg_17_4 p r t s⟩, fun d => ⟨let ⟨o, x⟩ := d; bg_3_37_rajas p o t x, Ch16.bg_16_23 p t h.casts_aside d⟩⟩
+  ⟨⟨r, s, worship_shows_faith p b r t w s⟩, fun d => ⟨let ⟨o, x⟩ := d; bg_3_37_rajas p o t x, Ch16.bg_16_23 p t h.casts_aside d⟩⟩
 
 /-- 17.1 with 17.11–13: a sacrifice that scripture does not enjoin, offered with faith and without seeking its result, is in *none* of the three lists. The sattvic is
 enjoined, the rajasic seeks a result, the tamasic is without faith. So a sattvic faith does not make such a sacrifice sattvic. -/
@@ -395,8 +401,8 @@ theorem driven_by_desire_is_not_sattva [Ch03.Textual] [Ch07.Textual] [Ch14.Textu
 /-- And so, if the kind of faith were the quality that predominates at the moment, nobody could sacrifice to the gods out of desire, against 7.20–22. Not a contradiction
 by itself. Uses `driven_by_desire_is_not_sattva`. -/
 theorem if_faith_were_the_quality_of_the_moment [Ch03.Textual] [Ch07.Textual] [Ch14.Textual] [Textual]
-    (misreading : ∀ p g t, FaithOf p g t → GunaVocab.Predominates p g t) : ¬ ∃ p t, ResortsToOthers p t ∧ SacrificesTo p .gods t :=
-  fun ⟨p, t, r, s⟩ => driven_by_desire_is_not_sattva p t r (misreading p _ t (bg_17_4 p .gods t s))
+    (misreading : ∀ p g t, FaithOf p g t → GunaVocab.Predominates p g t) : ¬ ∃ p b t, Wears p b t ∧ ResortsToOthers p t ∧ SacrificesTo p .gods t :=
+  fun ⟨p, b, t, w, r, s⟩ => driven_by_desire_is_not_sattva p t r (misreading p _ t (worship_shows_faith p b .gods t w s))
 
 /-- 17.4, the converse reading that everyone sacrifices as his faith is. Then every embodied being, at every time, and so every devotee of Krishna too, would sacrifice to
 gods, yakshas, rakshasas, ghosts or spirits. The verse is not read so. -/
@@ -448,8 +454,8 @@ def foods : Guna → List String
   | .tamas => ["past its time", "without taste", "putrid", "stale", "left over by others", "unfit for sacrifice"]
 
 /-- 17.7–10 with 17.4: whoever sacrifices to the gods likes the foods of 17.8, and so on for the other kinds. -/
-theorem bg_17_8 [Textual] (p : Person) (r : Recipient) (t : Time) (h : SacrificesTo p r t) : FoodDear p (kindOf r) t :=
-  bg_17_7 p _ t (bg_17_4 p r t h)
+theorem bg_17_8 [Textual] (p : Person) (b : Body) (r : Recipient) (t : Time) (w : Wears p b t) (h : SacrificesTo p r t) : FoodDear p (kindOf r) t :=
+  bg_17_7 p _ t (worship_shows_faith p b r t w h)
 
 /-! ## Block 5: sacrifice, austerity, gift (17.11–17.22) -/
 

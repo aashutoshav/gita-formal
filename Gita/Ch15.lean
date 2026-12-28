@@ -510,10 +510,10 @@ theorem knowing_krishna_is_knowing_all_if [Ch07.Textual] [Textual]
   ⟨bg_15_19_all p t u (as_supreme p t k), bg_7_2 p t k, bg_15_19_adores p t u (as_supreme p t k)⟩
 
 /-- 15.19 against 10.15: "all-knowing" does not mean knowing Krishna as he knows himself. If it did, only Krishna could know Krishna as the supreme Person. Uses
-`Ch10.Textual.bg_10_15`. -/
+`Ch10.Textual.bg_10_2_alone`. -/
 theorem all_knowing_is_not_comprehending [Ch10.Textual] [Textual] (misreading : ∀ p t, KnowsAll p t → Comprehends p t) :
     ¬ ∃ p t, p ≠ krishna ∧ ¬ Deluded p t ∧ KnowsSupremePerson p t :=
-  fun ⟨p, t, n, u, k⟩ => n ((Ch10.Textual.bg_10_15 p t).1 (misreading p t (bg_15_19_all p t u k)))
+  fun ⟨p, t, n, u, k⟩ => n (Ch10.Textual.bg_10_2_alone p t (misreading p t (bg_15_19_all p t u k)))
 
 /-- 15.20 with 3.25: whoever understands this becomes wise and has nothing left to do *for himself*, and just because he is wise, he still ought to do his obligatory work when it
 falls to him. Uses `bg_3_25`. Compare `Ch03.steady_still_acts`. -/

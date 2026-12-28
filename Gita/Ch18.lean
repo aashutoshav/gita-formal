@@ -503,7 +503,9 @@ class Textual : Prop where
   "Alone" is read as in 7.14. Freed from all sins: he carries none from before, and incurs none. That he never sins again is not said.
 
   An earlier version said that from some time on he sins no more, and left out the sins already committed and who frees him. Corrected at the project author's
-  decision, after the comparison with the seven translators. -/
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
   bg_18_66 : ∀ t, GivesUpDharmas arjuna t → TakesRefuge arjuna t → ¬ ResortsToOthers arjuna t →
     ∃ t', t ≼ t' ∧ FreedByKrishna arjuna t' ∧ FreeOfSin arjuna t'
   /-- 18.71: whoever hears this with faith and without caviling comes to the good worlds of those who do good deeds, the worlds of 6.41. "Freed" (*mukta*) is not encoded: it is not said from what. -/

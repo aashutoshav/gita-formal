@@ -26,7 +26,7 @@ imbued with" are read as "then or later", as before.
 (10.7) is `Disciplined`. "Come to Me" (10.10) is `AttainsKrishna`.
 
 **Three ways of knowing Krishna.** The chapter says that not even gods and sages know him (10.2, 10.14),
-that only he knows himself (10.15), and that whoever knows him in a certain way is freed (10.3, 10.7).
+that nobody else does (7.26; 10.15 is Arjuna's), and that whoever knows him in a certain way is freed (10.3, 10.7).
 One word for all of this is contradictory or empties a verse; see
 `knowing_in_truth_is_not_comprehending` and `the_promised_knowing_is_not_comprehending`.
 
@@ -152,7 +152,9 @@ class Textual : Prop where
   **Accepted by the project author.** -/
   bg_10_3 : ∀ p t, KnowsBirthless p t → ¬ Deluded p t
   /-- 10.3: and he is freed from *all* sins. Read as: he carries none any more. (That he incurs none is proved in
-  `bg_10_3`.) Added when 2.50, 3.13 and 18.66 received a word for past sins. -/
+  `bg_10_3`.) Added when 2.50, 3.13 and 18.66 received a word for past sins.
+
+  **Accepted by the project author.** -/
   bg_10_3_sins : ∀ p t, KnowsBirthless p t → ¬ BearsSin p t
   /-- 10.4–5: these dispositions of beings spring from Me alone.
 
@@ -163,11 +165,14 @@ class Textual : Prop where
 
   **Accepted by the project author.** -/
   bg_10_7 : ∀ p t, KnowsMajesty p t → ∃ t', t ≼ t' ∧ ∀ u, t' ≼ u → Disciplined p u
-  /-- 10.15: "You alone know Yourself." Said by Arjuna. 10.2 and 10.14, that gods, sages and demons do not
-  know him, are cases of this.
+  /-- 10.2, with 7.26: nobody but Krishna comprehends him. "Neither the gods nor the great sages know" his origin, and
+  "no one knows Me". Both are Krishna's words.
+
+  An earlier version took this from 10.15, "You alone know Yourself". But Arjuna says that, and his words tell us only
+  about Arjuna (decision 200).
 
   **Accepted by the project author.** -/
-  bg_10_15 : ∀ p t, Comprehends p t ↔ p = krishna
+  bg_10_2_alone : ∀ p t, Comprehends p t → p = krishna
   -- The wise who adore him
   /-- 10.8: realizing that I am the origin of all, the wise adore Me. "The wise" is read as describing
   those who realize this, not as a further condition.
@@ -210,30 +215,30 @@ open Ch02.Textual Ch03.Textual Ch05.Textual Ch06.Textual Ch07.Textual Ch09.Textu
 
 /-! ## Block 1: who knows Krishna (10.2–3, 10.7, 10.12–15) -/
 
-/-- 10.2, 10.14: nobody but Krishna comprehends him, be it a god, a sage or a demon, and whatever body such
+/-- 10.2, 10.14–15: nobody but Krishna comprehends him, be it a god, a sage or a demon, and whatever body such
 a one has springs from Krishna. The verse gives the second as the reason for the first ("for I am the
 source of them all"). That inference is not analyzed; each half is proved separately. Uses `bg_2_28`
 and `bg_7_6_origin`. -/
 theorem bg_10_2 [Ch02.Textual] [Ch07.Textual] [Textual] (p : Person) (t : Time) (n : p ≠ krishna) :
     ¬ Comprehends p t ∧ ∀ b, Wears p b t → FromKrishna (.body b) :=
-  ⟨fun c => n ((bg_10_15 p t).1 c), fun b _ =>
+  ⟨fun c => n (bg_10_2_alone p t c), fun b _ =>
     let ⟨_, u, _, _, _, _, m, _⟩ := bg_2_28 b
     (bg_7_6_origin _ u m).1⟩
 
-/-- 10.15 against 7.3: "You alone know Yourself" cannot use the knowing of 7.3, "one perchance knows Me in
+/-- 10.2 and 7.26 against 7.3: "no one knows Me" cannot use the knowing of 7.3, "one perchance knows Me in
 truth". That one is not Krishna. Uses `bg_7_3`. -/
 theorem knowing_in_truth_is_not_comprehending [Ch07.Textual] [Textual] :
     ¬ ∀ p t, KnowsKrishna p t → Comprehends p t :=
   fun misreading => let ⟨p, t, n, k⟩ := bg_7_3
-  n ((bg_10_15 p t).1 (misreading p t k))
+  n (bg_10_2_alone p t (misreading p t k))
 
-/-- 10.3 and 10.7 against 10.15. If the knowing that frees from sin, or the knowing that brings yoga, were
+/-- 10.3 and 10.7 against 10.2 and 7.26. If the knowing that frees from sin, or the knowing that brings yoga, were
 the one that Krishna alone has, only he could have either, and both promises would be empty. But 10.3 is
 about "mortals". 10.2 and 10.7 both say "majesty" in English; the Sanskrit has two words. -/
 theorem the_promised_knowing_is_not_comprehending [Textual]
     (misreading : ∀ p t, KnowsBirthless p t ∨ KnowsMajesty p t → Comprehends p t) :
     ¬ ∃ p t, p ≠ krishna ∧ (KnowsBirthless p t ∨ KnowsMajesty p t) :=
-  fun ⟨p, t, n, k⟩ => n ((bg_10_15 p t).1 (misreading p t k))
+  fun ⟨p, t, n, k⟩ => n (bg_10_2_alone p t (misreading p t k))
 
 /-- 10.3: whoever knows Krishna as birthless is freed from all sins, at once. That he is
 undeluded and carries no sin are premises. By 3.39–40 desire deludes, so such a person desires nothing, and by 3.37 without desire there is

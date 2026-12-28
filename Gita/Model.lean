@@ -364,7 +364,7 @@ def Destined (p : Pers) (t : P.T) : Prop := ∀ t', P.le t t' → ∃ u, P.le t'
     (KnowsSelfBeyondIntellect := fun p t => ¬ P.lost p t)
     (alms := .alms)
     (ArisesFrom := fun x y => (x, y) ∈ [(.creatures, .food), (.food, .rain),
-      (.rain, .sacrifice), (.sacrifice, .action), (.action, .veda), (.veda, .immutable)])
+      (.rain, .sacrifice), (.sacrifice, .action), (.action, .brahma), (.brahma, .immutable)])
     (HigherThan := fun x y => (x, y) ∈ [(.organs, .body), (.mind, .organs),
       (.intellect, .mind), (.self, .intellect)])
 
@@ -456,7 +456,7 @@ theorem destined_reaches {p : Pers} {t : P.T} (d : Destined P p t) :
     (IsMeansFor := fun p m t => (P.lost p t ∧ m = .action) ∨ (¬ P.lost p t ∧ m = .calm))
     (OwnFriend := fun p t => ¬ P.lost p t)
     (OwnEnemy := fun p t => P.lost p t)
-    (SelfRevealed := fun p t => ¬ P.lost p t)
+    (SelfComposed := fun p t => ¬ P.lost p t)
     (Practices := Destined P)
     (MindControlled := fun p t => ¬ P.lost p t)
     (AbidesInKrishna := Destined P)
@@ -1058,7 +1058,7 @@ theorem textual₆ : @Ch06.Textual (world P) (devotion P) (gunas P) (action P) (
     exact fun _ _ h => .inr ⟨@Ch06.Ascended.no_thought (world P) (action P) (meditation P) _ _ h, rfl⟩
   case bg_6_6_friend => exact fun _ _ h => h
   case bg_6_6_enemy => exact fun _ _ h => Classical.not_not.1 h
-  case bg_6_7_revealed => exact fun _ _ h _ => h
+  case bg_6_7_composed => exact fun _ _ h _ => h
   case bg_6_7_poised => exact fun _ _ h _ _ => h
   case bg_6_9 => exact fun _ _ h => h
   case bg_6_15 => exact fun _ t h _ => ⟨t, P.le_refl t, h, h, t, P.le_refl t, h⟩
@@ -1282,7 +1282,7 @@ theorem textual₁₀ : @Ch10.Textual (world P) (devotion P) (knowledge P) (renu
   case bg_10_5 => exact fun _ => trivial
   case bg_10_7 =>
     exact fun _ t h => let ⟨u, l, n⟩ := h t (P.le_refl t); ⟨u, l, fun _ l' => P.freed_for_good n l'⟩
-  case bg_10_15 => exact fun _ _ => Iff.rfl
+  case bg_10_2_alone => exact fun _ _ h => h
   case bg_10_8 => exact fun _ _ d => d
   case bg_10_9 => exact fun _ _ d => ⟨d, d⟩
   case bg_10_10_given => exact fun _ t d => d t (P.le_refl t) t (P.le_refl t)
@@ -1524,7 +1524,7 @@ theorem textual₁₇_of (K : @Ch13.KnowerVocab (world P)) (k : ∀ p m t, @Ch13
     @Ch17.Textual (world P) (knowledge P) (renunciation P) (departure P) (devotee P) K (natureOf P E C) (faithOf P F) := by
   apply @Ch17.Textual.mk (world P) (knowledge P) (renunciation P) (departure P) (devotee P) K (natureOf P E C) (faithOf P F)
   case bg_17_2 => exact fun p _ t _ => ⟨F p t, rfl⟩
-  case bg_17_4 => exact fun _ _ _ h => h.2
+  case bg_17_4 => exact fun _ _ _ _ f h => h.2.trans f.symm
   case bg_17_6_torments => exact fun _ _ h => have x := @Ch17.HarshAscetic.austerity (world P) (renunciation P) K (natureOf P E C) (faithOf P F) _ _ h; ⟨x, x⟩
   case bg_17_6_resolve => exact fun _ _ h => @Ch17.HarshAscetic.austerity (world P) (renunciation P) K (natureOf P E C) (faithOf P F) _ _ h
   case bg_17_7 => exact fun _ _ _ h => h

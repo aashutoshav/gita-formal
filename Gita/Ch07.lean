@@ -200,7 +200,9 @@ class Textual : Prop where
   resorting to other deities, for whom 7.20 has the same verb (*prapadyante*). "Difficult" is not encoded.
 
   An earlier version left out "alone". Corrected at the project author's
-  decision, after the comparison with the seven translators. -/
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
   bg_7_14 : ∀ p t, TakesRefuge p t → ¬ ResortsToOthers p t → ∃ t', t ≼ t' ∧ CrossedMaya p t'
   /-- 7.15: the evildoers are deprived of their wisdom. The same loss of knowledge is ascribed to
   desire in 7.20 and 3.39, so `KnowledgeCovered` is reused. -/

@@ -209,7 +209,7 @@ Not flaws, but the translator's reading:
 | 3.12 | – | – | – | – | Data. Creation story; no encoded argument uses it |
 | 3.13 | `bg_3_13_remnants`<br>`bg_3_13_selfish` | – | `yoga_keeps_the_wheel` | `bg_2_50` | "Freed from all sins" (decision 219) |
 | 3.14 | `bg_3_14_food`<br>`bg_3_14_rain`<br>`bg_3_14_sacrifice`<br>`bg_3_14_action` | – | `bg_3_15` | – |  |
-| 3.15 | `bg_3_15_veda`<br>`bg_3_15_immutable` | – | `bg_3_15` | – | "Forever based on sacrifice" not encoded |
+| 3.15 | `bg_3_15_brahma`<br>`bg_3_15_immutable` | – | `bg_3_15` | – | "Forever based on sacrifice" not encoded. See decision 227 |
 | 3.16 | `bg_3_16` | – | `yoga_keeps_the_wheel`<br>`off_the_wheel_not_one_pointed` | `bg_2_44`<br>`bg_2_50` | Exempts the person content in the Self; see decision 12 |
 | 3.17 | `bg_3_17` | – | `steady_still_acts`<br>`no_need_is_not_no_ought` | `interp_2_55_marks`<br>`bg_2_37_therefore_fight` | See decision 11 |
 | 3.18 | `bg_3_18` | – | `steady_is_released` | `bg_2_51`<br>`steady_has_yoga`<br>`interp_2_55_marks` | "No dependence on any object" not encoded separately |
@@ -318,7 +318,7 @@ Not flaws, but the translator's reading:
 | 4.32 | – | – | `bg_4_32` | `bg_3_14_action` | Restates 3.14 |
 | 4.33 | – | – | `bg_4_33` | – | "Greater than sacrifices requiring materials" not encoded |
 | 4.34 | – | – | – | – | Data. How to learn from a teacher |
-| 4.35 | `bg_4_35_undeluded`<br>`bg_4_35_sees` | – | `knowledge_ends_desire` | `bg_3_39`<br>`bg_3_40`<br>`no_desire_no_sin` | Whether this implies a single Self is left open |
+| 4.35 | `bg_4_35_undeluded`<br>`bg_4_35_sees` | – | `knowledge_ends_desire` | `bg_3_39`<br>`bg_3_40`<br>`no_desire_no_sin` | "In this way" (*evam*) not encoded, see decision 229. Whether this implies a single Self is left open |
 | 4.36 | `bg_4_36` | – | `bg_4_36` | – | Premise: past sins are gone. That none is incurred is derived. See decision 219 |
 | 4.37 | `bg_4_37` | `interp_bg_4_burned_does_not_bind` | `bg_4_37_unbound` | `freedom_is_through_action` |  |
 | 4.38 | `bg_4_38` | – | `bg_4_33` | `KarmaYoga` | "Nothing purifying … comparable" not encoded. Constant karma-yoga is asked for (decision 220) |
@@ -434,7 +434,7 @@ The four bridges and decisions 28 to 38 are accepted by the project author.
 | 6.4 | – | – | `Ascended` | `Unattached` | Definitional verse |
 | 6.5 | – | – | `bg_6_5` | – | Derived from 6.6. "One should save oneself by oneself" not encoded. See decision 32 |
 | 6.6 | `bg_6_6_friend`<br>`bg_6_6_enemy` | – | `bg_6_5` | – | "Conquered" read as 6.7's control of body and organs |
-| 6.7 | `bg_6_7_revealed`<br>`bg_6_7_poised` | – | `bg_6_7`<br>`revealed_is_not_manifest` | `bg_2_15`<br>`bg_2_25_unmanifest`<br>`bg_2_61`<br>`steady_has_yoga` | "Honor and dishonor" not encoded. See decision 33 |
+| 6.7 | `bg_6_7_composed`<br>`bg_6_7_poised` | – | `bg_6_7`<br>`composed_is_not_manifest` | `bg_2_15`<br>`bg_2_25_unmanifest`<br>`bg_2_61`<br>`steady_has_yoga` | "Honor and dishonor" not encoded. See decisions 33 and 228 |
 | 6.8 | – | – | `bg_6_8` | `bg_2_61`<br>`bg_2_66_wisdom`<br>`interp_2_55_marks` | Derived; no new premise. Treating gold and stone alike is read as desiring neither |
 | 6.9 | `bg_6_9` | – | `bg_6_9_learned`<br>`bg_6_9_persons` | `bg_5_18` | The persons are listed as data |
 | 6.10 | – | – | `bg_6_10_practice` | – | Data. Practice; the word `Practices` stands for 6.10–14 |
@@ -750,7 +750,7 @@ chapter 8.
 | Verse | Textual premise | Theorem or definition | Reused from Ch 2–9 | Notes |
 |---|---|---|---|---|
 | 10.1 | – | – | – | Data. Announces the topic |
-| 10.2 | – | `bg_10_2` | `bg_2_28`<br>`bg_7_6_origin` | Derived from 10.15, for everyone. That his being their source is the *reason* is not analyzed. See decision 74 |
+| 10.2 | `bg_10_2_alone` | `bg_10_2` | `bg_2_28`<br>`bg_7_6_origin` | For everyone, with 7.26. That his being their source is the *reason* is not analyzed. See decisions 74 and 225 |
 | 10.3 | `bg_10_3`<br>`bg_10_3_sins` | `bg_10_3`<br>`bg_10_3_if_in_truth` | `bg_3_39`<br>`bg_3_40`<br>`no_desire_no_sin` | "Undeluded" and "freed from past sins" are premises; no new sin is derived. See decision 75. See decision 219 |
 | 10.4 | `bg_10_5` | `Disposition`<br>`bg_10_5` | – | One premise with 10.5. "Fear" restored from the Sanskrit |
 | 10.5 | `bg_10_5` | `bg_10_5`<br>`springing_from_krishna_is_not_being_assigned` | `bg_2_14_produce`<br>`bg_2_14_transient`<br>`bg_5_14`<br>`bg_7_6_origin` | See decision 81 |
@@ -763,7 +763,7 @@ chapter 8.
 | 10.12 | – | `bg_10_12`<br>`bg_10_12_titles` | `bg_2_24_omnipresent`<br>`Ch04.bg_4_6` | Derived for "eternal", "Birthless" and "Omnipresent"; the other titles are data. "Supreme Light" is *dhāma*, the "abode" of 8.21: see decision 78 |
 | 10.13 | – | `bg_10_12`<br>`bg_10_13_witnesses` | – | Shares its translation with 10.12 |
 | 10.14 | – | `bg_10_2` | – | Derived, with 10.2. Arjuna's acceptance is not encoded |
-| 10.15 | `bg_10_15` | `bg_10_2`<br>`knowing_in_truth_is_not_comprehending` | `bg_7_3` | "By Yourself" not encoded. See decision 74 |
+| 10.15 | – | `bg_10_2`<br>`knowing_in_truth_is_not_comprehending` | `bg_10_2_alone`<br>`bg_7_3` | Derived, "alone" only, from Krishna's own words. Arjuna's words are no premise. See decisions 74 and 225 |
 | 10.16 | – | – | – | Data. Arjuna's request. Pervading is 2.24 |
 | 10.17 | – | – | – | Data. Arjuna's question; see decision 75 |
 | 10.18 | – | – | – | Data. Arjuna's request |
@@ -866,7 +866,7 @@ Not flaws, but the wording matters:
 | 11.29 | – | – | – | Data. Simile |
 | 11.30 | – | – | – | Data. Second half restored from the Sanskrit in the paraphrase |
 | 11.31 | – | – | – | Data. Arjuna's question |
-| 11.32 | `bg_11_32` | `ceasing_to_exist_is_not_of_the_self`<br>`settled_death_leaves_the_duty` | `Ch02.bg_2_20_eternal`<br>`bg_2_33_sin`<br>`Ch02.bg_2_37_therefore_fight` | "I am Time" is not encoded; compare 10.30 and 10.33. See decisions 86 and 87 |
+| 11.32 | `bg_11_32` | `ceasing_to_exist_is_not_of_the_self`<br>`settled_death_leaves_the_duty` | `Ch02.bg_2_20_eternal`<br>`bg_2_33_sin`<br>`Ch02.bg_2_37_therefore_fight` | "I am Time" is not encoded; compare 10.30 and 10.33. See decisions 86, 87 and 230 |
 | 11.33 | – | `bg_11_33`<br>`bg_11_33_instrument`<br>`already_killed_is_not_yet_dead`<br>`killed_by_me_is_not_by_his_self` | `bg_2_37_wins`<br>`bg_4_20`<br>`bg_2_19_not_killer` | Derived from 11.34. See decisions 86, 87 and 89 |
 | 11.34 | `bg_11_34_slain`<br>`bg_11_34_conquers` | `bg_11_33`<br>`two_outcomes_from_11_34` | – | See decision 88 |
 | 11.35 | – | – | – | Data. Narrative frame |
@@ -877,7 +877,7 @@ Not flaws, but the wording matters:
 | 11.40 | – | `bg_11_40`<br>`bg_11_40_one_self` | `bg_2_24_omnipresent`<br>`bg_2_25_unmanifest`<br>`something_is_manifest` | **"Thus You are all" is left out.** See decision 96 |
 | 11.41 | – | – | – | Data. Half of a sentence |
 | 11.42 | – | – | – | Data. The other half |
-| 11.43 | – | `bg_11_43` | `bg_7_7_highest`<br>`bg_10_15` | Derived. "No equal" only in comprehending him; Father and Teacher are data |
+| 11.43 | – | `bg_11_43` | `bg_7_7_highest`<br>`bg_10_2_alone` | Derived. "No equal" only in comprehending him; Father and Teacher are data |
 | 11.44 | – | – | – | Data. Apology |
 | 11.45 | – | – | – | Data. Delight and fear together; see `bg_11_24` |
 | 11.46 | – | – | – | Data. Arjuna's request |
@@ -1219,7 +1219,7 @@ in 15.16 Sankaranarayan has "the one that *speaks*" for the unchanging; in 15.15
 | 15.16 | `bg_15_16` | – | `Purusha`<br>`no_self_is_mutable_if_mutable_is_perishable`<br>`the_immutable_is_not_that_of_12_3` | `bg_2_25_unmanifest`<br>`Ch12.bg_12_3` | See decision 147 |
 | 15.17 | `bg_15_17_krishna`<br>`bg_15_17_other` | – | `bg_15_18`<br>`bg_15_17_many_selves`<br>`bg_15_17_one_self` | `bg_9_5_sustain` | See decisions 147 and 156 |
 | 15.18 | `bg_15_18_mutable`<br>`bg_15_18_immutable` | – | `bg_15_18` | `bg_7_7_highest`<br>`Ch02.bg_2_18_self` | "Well known in the world and the Veda" is data |
-| 15.19 | `bg_15_19_all`<br>`bg_15_19_adores` | – | `bg_15_19`<br>`knowing_krishna_is_knowledge_if`<br>`knowing_krishna_is_knowing_all_if`<br>`all_knowing_is_not_comprehending` | `bg_7_13`<br>`bg_7_2`<br>`devotee_is_released`<br>`Ch10.bg_10_15` | See decisions 151 and 157 |
+| 15.19 | `bg_15_19_all`<br>`bg_15_19_adores` | – | `bg_15_19`<br>`knowing_krishna_is_knowledge_if`<br>`knowing_krishna_is_knowing_all_if`<br>`all_knowing_is_not_comprehending` | `bg_7_13`<br>`bg_7_2`<br>`devotee_is_released`<br>`Ch10.bg_10_2_alone` | See decisions 151 and 157 |
 | 15.20 | `bg_15_20` | – | `bg_15_20`<br>`understanding_does_not_excuse_arjuna` | `NeedsToDo`<br>`Enlightened`<br>`bg_3_25` | See decision 148 |
 
 ## Chapter 16 totals
@@ -1336,7 +1336,7 @@ In `data/verse.json` the Devanagari of 17.23 lacks "Om", and that of 17.25 is cu
 | 17.1 | – | – | `AskedAbout`<br>`bg_17_1`<br>`if_sattvic_faith_were_enough` | `CastsAsideScripture`<br>`Faithful`<br>`Ch16.bg_16_23` | **Open.** See decision 172 |
 | 17.2 | `bg_17_2` | – | `if_every_faith_were_faithful`<br>`the_devotee_goes_beyond` | `Faithful`<br>`bg_14_26` | See decisions 173 and 174 |
 | 17.3 | `bg_17_2` | – | `if_faith_were_the_quality_of_the_moment` | `Predominates` | "Everyone" is encoded; "he is what his faith is" is how 17.4 is read. That faith accords with the mind is data |
-| 17.4 | `bg_17_4` | – | `Recipient`<br>`kindOf`<br>`driven_by_desire_is_not_sattva`<br>`if_everyone_sacrificed_by_his_faith` | `ResortsToOthers`<br>`bg_7_20`<br>`bg_14_10` | See decision 175 |
+| 17.4 | `bg_17_4` | – | `Recipient`<br>`worship_shows_faith`<br>`kindOf`<br>`driven_by_desire_is_not_sattva`<br>`if_everyone_sacrificed_by_his_faith` | `ResortsToOthers`<br>`bg_7_20`<br>`bg_14_10` | See decisions 175 and 226 |
 | 17.5 | – | – | `HarshAscetic` | `ShowsDemoniac`<br>`Proud`<br>`Desires`<br>`AttachedTo` | Conditions of 17.6 |
 | 17.6 | `bg_17_6_torments`<br>`bg_17_6_resolve` | – | `bg_17_6`<br>`tormenting_does_not_touch_the_self`<br>`if_the_resolve_were_the_nature` | `bg_2_23`<br>`bg_13_3`<br>`bg_13_32_tainted`<br>`HasNature` | "Senseless" is proved as `Deluded`. See decision 176 |
 | 17.7 | `bg_17_7` | – | `bg_17_8` | – | See decision 177 |
@@ -1708,7 +1708,7 @@ From chapter 6. All are accepted by the project author.
     `interp_bg_6_seeking_is_expecting`.
 32. **"Self" in 6.5–6 is the person's body, mind and organs,** as 6.7 says, and not the *atman*.
 33. **The supreme Self "becomes manifest" (6.7) to the yogi, not in the world.** Otherwise it
-    clashes with 2.25 (`revealed_is_not_manifest`).
+    clashes with 2.25 (`composed_is_not_manifest`). Since decision 228 the word is "composed".
 34. **6.29–31 are about how the yogi sees.** Whether there is one Self stays open (decisions 2
     and 26). By 2.24 every Self is in everything in any case (`bg_6_29_either_way`), and
     `bg_6_29_one_self` shows which stronger reading would decide the question.
@@ -1855,7 +1855,7 @@ From chapter 10. All are accepted by the project author.
 
 74. **"Knowing" Krishna has three senses.** "You alone know Yourself" (10.15) contradicts 7.3, where someone
     knows him in truth (`knowing_in_truth_is_not_comprehending`), so knowing him as he knows himself is a
-    new word, `Comprehends`. 10.2 and 10.14 are then cases of 10.15, for everyone and not only gods, sages
+    new word, `Comprehends`. Since decision 225 the premise rests on 10.2 and 7.26, for everyone and not only gods, sages
     and demons. The knowings that 10.3 and 10.7 reward are not that one either, or both promises would
     be empty (`the_promised_knowing_is_not_comprehending`).
 75. **Knowing him as birthless (10.3) is not said to be knowing him in truth (7.3).** It has its own word,
@@ -2127,7 +2127,7 @@ Corrections in chapter 3 after chapter 14, from comparing chapters 2 to 4 with t
 173. **The faith of 17.2–3 is not the `Faithful` of chapter 4.** By 17.3 everyone has the first; by 4.40, 17.13 and 17.28 some lack the second (`if_every_faith_were_faithful`).
 174. **Whether one's faith is fixed by birth is not said, and it is not the quality of the moment.** "Born of one's own nature" does not say that it cannot change (`Model.faith_by_birth_is_open`; compare decision 161).
      If it were the quality that predominates now, nobody could worship the gods out of desire (`if_faith_were_the_quality_of_the_moment`).
-175. **Whom one worships shows what one's faith is (17.4), and not the other way round.** The converse would make every devotee of Krishna sacrifice to gods or spirits (`if_everyone_sacrificed_by_his_faith`).
+175. **Whom one worships shows what one's faith is (17.4).** Since decision 226 this is proved from the literal reading. The converse would make every devotee of Krishna sacrifice to gods or spirits (`if_everyone_sacrificed_by_his_faith`).
      `SacrificesTo` is not the `ResortsToOthers` of 7.20, which comes of desire and so of rajas. A devotee goes beyond the qualities whatever his faith (`the_devotee_goes_beyond`).
 176. **Of demoniac *resolve* (17.6) is not said to be of demoniac *nature*.** What the stronger reading adds is `if_the_resolve_were_the_nature`. "Torment Me in the body" describes the person's deed; nothing touches the Self,
      and whose Self he is there is not said (`tormenting_does_not_touch_the_self`).
@@ -2166,8 +2166,8 @@ Corrections in chapter 3 after chapter 14, from comparing chapters 2 to 4 with t
      Sanskrit has a real tension: 18.48 forbids giving up (*na tyajet*) what is one's own *karma*, and 18.66 speaks of having given up (*parityajya*) all *dharmas*.
 198. ***Sannyāsa* and *tyāga* have two definitions (18.2), not said to be one.** *Decided by the project author.* 18.12's *sannyāsin* is set against the non-*tyāgin*, and is read as the *tyāgin* of 18.11.
 199. **18.73 is an event, at one moment.** *Decided by the project author.* Then he has no delusion and no doubt, and he fights. That it lasts is not said (`if_it_lasted`). 11.1 has "*this* delusion", and so stays data (decision 92).
-200. **Whose words count.** *Decided by the project author.* Krishna's words can be premises about how things are; Arjuna's tell us only about Arjuna, whether said before the teaching or after. One earlier premise rests on Arjuna's words, `Ch10.Textual.bg_10_15` ("You
-     alone know Yourself"). Krishna says nearly as much in 10.2 and 7.26. Chapter 10 was not changed; a note there waits for the project author.
+200. **Whose words count.** *Decided by the project author.* Krishna's words can be premises about how things are; Arjuna's tell us only about Arjuna, whether said before the teaching or after. One earlier premise rested on Arjuna's words, `Ch10.Textual.bg_10_15` ("You
+     alone know Yourself"). Krishna says nearly as much in 10.2 and 7.26. Since decision 225 the premise rests on those.
 201. **"Not proper to give up" (18.7) is read as an ought, for everyone.** 3.8 was said to Arjuna and 3.25 of the enlightened.
 202. **"The fruit of *tyāga*" (18.8) is read as the peace of 12.12.** The verse does not say what the fruit is.
 203. **18.40: the qualities are *present* in every embodied being.** That nobody is *beyond* them (14.20–26) is not said. Otherwise nobody could die released (`present_is_not_binding`).
@@ -2188,27 +2188,40 @@ Corrections in chapter 3 after chapter 14, from comparing chapters 2 to 4 with t
 ### After the comparison with the seven translators
 
 See `TRANSLATIONS.md`. The project author decided that these be corrected, and that a reading be judged by how it fits the whole and not by an earlier acceptance. The project author
-is reviewing the wording one decision at a time: 215, 216 and the bridge of 218 are accepted, the rest **waits for their verdict**.
+accepted 215 and 216 after seeing each with its Sanskrit, and 217–224 all together.
 
 215. **Four slips corrected.** 5.14, the Self creates no *actions* (*karmāṇi*), not "objects of desire". 2.44, those who delight in enjoyment *and* are carried away by the flowery speech. 2.65, the serene are *soon* steady.
      6.15, the *peace* abides in Krishna (`HasPeaceInKrishna`), not the yogi. **Accepted by the project author.**
 216. **3.9 and 4.23 speak of sacrifice, not of God.** `ForSacrifice` is a word of its own, kept apart from `ForGod` (3.30, 9.27, 18.46). No verse says that whatever is done for sacrifice is done for Krishna, though 9.24 comes near. So "the unbound offer all to
      Krishna" now holds only given that link (`Ch09.unbound_offers_all`). **Accepted by the project author.**
 217. **2.51 names the wise; it does not make them.** The premise is split: whoever has this wisdom and gives up results is one of "the wise" (`bg_2_51_wise`), and such people are freed from birth (`bg_2_51`). Together the two say exactly what the
-     old premise said, so no result changes. What changed is that giving up results is no longer *described* as what makes one wise.
+     old premise said, so no result changes. What changed is that giving up results is no longer *described* as what makes one wise. **Accepted by the project author.**
 218. **Attachment to action is not the same as seeking a result (3.29, 14.7).** It has its own word, `ClingsToAct`. The new bridge `interp_bg_3_clinging_binds` says that whoever is attached to an act is bound by action. No verse says so in these words; 3.9, 3.29 with 3.31,
      9.9 and 14.7 lean on it. The proofs that delusion, desire and sin exclude release now rest on it. "Unattached" (decision 14) now means attached to no act either, and 9.9 needs a premise that Krishna is not. Lost: that whoever thinks "I am the doer", or
      is under rajas, is *pitiable* (2.49). Now: he is bound.
      **The bridge is accepted by the project author.** It is a real assumption: `Model.clinging_bridge_is_independent` has a world where every other premise and bridge of chapters 2 to 18 holds and it fails. The narrower claim, that the *deluded* are bound, fails there too, for someone
-     deluded in a moment of sattva who desires nothing and does everything for sacrifice. Without the bridge, 5.12 with 6.1 still bind whoever desires or sins while doing an obligatory duty (`Ch06.desire_binds_in_duty`, `sin_binds_in_duty`). Whether *everyone* who desires is bound without it is not settled.
+     deluded in a moment of sattva who desires nothing and does everything for sacrifice. Without the bridge, 5.12 with 6.1 still bind whoever desires or sins while doing an obligatory duty (`Ch06.desire_binds_in_duty`, `sin_binds_in_duty`). Whether *everyone* who desires is bound without it is not settled. **Accepted by the project author.**
 219. **Sins one still carries have a word, `BearsSin`; so does merit, `BearsVirtue`.** `FreeOfSin` means: carries none and incurs none. It is used in 2.50, 3.13, 4.36, 5.25, 6.27–28, 6.45, 7.28, 10.3 and 18.66. That Knowledge and the knowing of 10.3 take
-     away past sins are premises, since the verses say so. How merit and sin are carried is not said. No model yet shows someone who carries a sin without incurring one at that moment.
-220. **4.38 speaks of one *perfected* in yoga.** Read as: whoever practices karma-yoga from then on without a break finds Knowledge in time.
+     away past sins are premises, since the verses say so. How merit and sin are carried is not said. No model yet shows someone who carries a sin without incurring one at that moment. **Accepted by the project author.**
+220. **4.38 speaks of one *perfected* in yoga.** Read as: whoever practices karma-yoga from then on without a break finds Knowledge in time. **Accepted by the project author.**
 221. **"Can", "some", "many", "seek" and "is for" are no longer guarantees.** 4.10, 13.25 (three ways) and 11.54 ("can be seen"): it has happened to someone. 6.36 and 6.45: for one who keeps striving. 12.9 is advice; 8.8 says what practice leads to
-     (`Ch12.bg_12_9`). 16.5: a nature is `MeantFor` its outcome. That devotees (7.23) and those who take refuge (9.32) are freed is untouched. Lost: `no_one_but_you_is_not_forever`, and release for whoever once strove.
-222. **"Alone" at 7.14, and 8.12 with 8.13.** *Mām eva*: refuge without resorting to other deities. 8.12–13 are one sentence, so its disciplines are conditions (`DepartsInYoga`).
-223. **18.66: Krishna frees him from all sins.** Refuge in him *alone*; then or later Arjuna is `FreedByKrishna` and `FreeOfSin`, past sins included. That he never sins again is no longer claimed, since the verse does not say it. "All *dharmas*" stays open (decision 197).
-224. **6.3: calm (*śama*) is the means for one who has ascended.** "Alone" is dropped, and with it the proof that the two stages exclude each other (`bg_6_3_stages`).
+     (`Ch12.bg_12_9`). 16.5: a nature is `MeantFor` its outcome. That devotees (7.23) and those who take refuge (9.32) are freed is untouched. Lost: `no_one_but_you_is_not_forever`, and release for whoever once strove. **Accepted by the project author.**
+222. **"Alone" at 7.14, and 8.12 with 8.13.** *Mām eva*: refuge without resorting to other deities. 8.12–13 are one sentence, so its disciplines are conditions (`DepartsInYoga`). **Accepted by the project author.**
+223. **18.66: Krishna frees him from all sins.** Refuge in him *alone*; then or later Arjuna is `FreedByKrishna` and `FreeOfSin`, past sins included. That he never sins again is no longer claimed, since the verse does not say it. "All *dharmas*" stays open (decision 197). **Accepted by the project author.**
+224. **6.3: calm (*śama*) is the means for one who has ascended.** "Alone" is dropped, and with it the proof that the two stages exclude each other (`bg_6_3_stages`). **Accepted by the project author.**
+
+### The six readings left open by the comparison
+
+**Decisions 225–230 are accepted by the project author,** after each was explained to them.
+
+225. **Nobody but Krishna comprehends him: now from Krishna's own words (10.2 with 7.26), not from Arjuna's (10.15).** This follows decision 200. `bg_10_2_alone` replaces `bg_10_15`. That Krishna comprehends himself is no longer a premise; nothing used it.
+     10.2 names only gods and sages; that it holds of everyone is taken from "no one knows Me" (7.26).
+226. **17.4 in its own direction: the sattvic sacrifice to the gods.** Read as: if one sacrifices to any of the beings named, it is to those of his own kind. That worship shows one's faith is now proved, for embodied beings (`worship_shows_faith`, with 17.2). It is
+     stronger in one way: one person cannot sacrifice at one time to beings of two kinds. That everyone sacrifices to them is still not claimed.
+227. **3.15 keeps the word *brahma*.** Only Gambirananda and Ramsukhdas have "the Vedas". It is not the supreme Brahman of 8.3, since it arises from the Immutable.
+228. **6.7: the supreme Self is *composed* (*samāhitaḥ*), not "becomes manifest".** `SelfComposed` replaces `SelfRevealed`. No theorem changed in strength.
+229. **4.35 stays: never deluded again.** "In this way" (*evam*) is left out. Delusion comes of ignorance (5.15), Knowledge destroys ignorance (5.16), and 2.72 has no such phrase.
+230. **11.32 stays: those whom Krishna has "killed" fall in this battle.** *Pratyanīkeṣu* is most naturally the enemy's ranks. That *all* of them fall in this battle is not claimed, so this says less than the verse.
 
 ## Where the schools differ
 
@@ -2243,7 +2256,7 @@ commentaries. Check them against the commentaries before relying on them.
 | What do those of 14.2 attain (*sādharmya*)? | 14.2; compare 4.10, 14.19 | Identity: they become Krishna's own nature | Likeness: they come to share his attributes, and remain distinct | Likeness; the difference remains | `AttainsKrishna`, neither identity nor mere likeness (decision 136). It says less than each school does. The translation, "identity with Me", leans toward Advaita |
 | What is the "great *Brahman*" of 14.3–4? | 14.3–4 | His Maya, or Nature, made of the three gunas | Unconscious Nature; the seed is the mass of souls | Reported to be Lakshmi, his consort. Check | Nature (decision 137). What the seed is, is left open. **This is not neutral** if the Dvaita reading is as reported |
 | How is Krishna the basis of Brahman, and what is becoming Brahman? | 14.26–27; compare 5.24, 18.53–54 | One reality: the inner Self is the basis of Brahman, or Brahman without qualities of Brahman with qualities. Becoming Brahman is release | Brahman here is the released self, and Krishna is what it rests on | Brahman here is reported not to be the supreme Lord himself. Check | 14.27 is data. Becoming Brahman is a word of its own, not linked to `AttainsKrishna` or `OneWithBrahman` (decision 131). By 18.53–54 it comes to `InBrahman`, and supreme devotion follows (decision 210). Placing devotion after it suits the second and third more easily |
-| What is the *brahma* from which action comes? | 3.15 | The Vedas | The body, or Nature. (Adidevananda's 3.15 in `data/translation.json` has "Brahman, i.e., the physical body") | Not looked into | The Vedas, as in the translation (`bg_3_15_veda`). **This is not neutral,** but only `Ch03.bg_3_15` depends on it |
+| What is the *brahma* from which action comes? | 3.15 | The Vedas | The body, or Nature. (Adidevananda's 3.15 in `data/translation.json` has "Brahman, i.e., the physical body") | Not looked into | Open: the word *brahma* is kept (`bg_3_15_brahma`, decision 227). Only that it is not the supreme Brahman is excluded, since it arises from the Immutable |
 | Are some souls lost forever? | 16.19–20; compare 4.36, 7.15, 9.30–32, 16.22 | No; ignorance can end for anyone | Generally no; the Lord's casting them down is just, and can be read as correction. Check | Yes; some souls are bound for lasting darkness | Open, by decision of the project author (decision 160). It excludes no reading |
 | Does one's nature at birth settle one's end? | 16.3–6; compare 9.32 | No | No | Broadly yes: souls differ in kind by nature. Check | Not said (decision 161). **This is not fully neutral:** the bridge of chapter 16 lets one who was demoniac become otherwise |
 | What of those who cast scripture aside but have faith? | 17.1–6; compare 16.23–24, 17.13, 17.28 | They do not know the injunction and follow the custom of their elders with faith; their faith sorts them. Whoever knows it and rejects it falls under 16.23. Check | Acts outside scripture bear no good fruit; the three kinds are of faith within it, and 17.5–6 describe those outside. Check | Not looked into | Open, by decision of the project author (decision 172). It excludes no reading |

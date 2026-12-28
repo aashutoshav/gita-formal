@@ -82,11 +82,11 @@ class MeditationVocab [World] where
   OwnFriend : Person → Time → Prop
   /-- One's self acts like an enemy (6.5–6). -/
   OwnEnemy : Person → Time → Prop
-  /-- The supreme Self becomes manifest to the person (6.7). Distinct from `ManifestAt`, which
-  2.25 denies of the Self; see `revealed_is_not_manifest`.
+  /-- The supreme Self of the person is *samāhita*, composed (6.7). The English of the data has "becomes manifest".
+  Distinct from `ManifestAt`, which 2.25 denies of the Self; see `composed_is_not_manifest`.
 
   **Accepted by the project author.** -/
-  SelfRevealed : Person → Time → Prop
+  SelfComposed : Person → Time → Prop
   /-- Concentrates the mind in the manner of 6.10–14 (*yuñjan*, 6.15, 6.28; *abhyāsa*, 6.35). -/
   Practices : Person → Time → Prop
   /-- The mind is under control (6.15, 6.18, 6.36). Distinct from `SensesControlled`: 3.42 ranks
@@ -148,7 +148,7 @@ class MeditationVocab [World] where
   YogiHigherThan : Aspirant → Prop
 
 export MeditationVocab (Monk HasExpectations WishesToAscend IsMeansFor OwnFriend OwnEnemy
-  SelfRevealed Practices MindControlled AbidesInKrishna HasPeaceInKrishna GivenTo SeesSelf AbsoluteBliss
+  SelfComposed Practices MindControlled AbidesInKrishna HasPeaceInKrishna GivenTo SeesSelf AbsoluteBliss
   SeesSelfInAll SeesKrishnaInAll LostToKrishna EstablishedInUnity FeelsAsOwn BestYogi
   MindOnKrishna Strives Deflected EngagedInGood DeplorableEnd InRighteousWorlds BornInto
   RegainsWisdom AtHighestGoal YogiHigherThan)
@@ -212,7 +212,9 @@ class Textual : Prop where
 
   The English of the data has "inaction alone", and an earlier version said that nothing else is a means. The Sanskrit has
   no "alone": its *eva* goes with "for that same person". Corrected at the project author's
-  decision, after the comparison with the seven translators. -/
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
   bg_6_3_ascended : ∀ p t, Ascended p t → IsMeansFor p .calm t
   -- Self-mastery
   /-- 6.6: one who has conquered his own self is his own friend. "Conquered" (*jita*) is the word
@@ -220,8 +222,11 @@ class Textual : Prop where
   bg_6_6_friend : ∀ p t, SensesControlled p t → OwnFriend p t
   /-- 6.6: for one who has not, his self acts like an enemy. -/
   bg_6_6_enemy : ∀ p t, ¬ SensesControlled p t → OwnEnemy p t
-  /-- 6.7: to one who has this control and is tranquil, the supreme Self becomes manifest. -/
-  bg_6_7_revealed : ∀ p t, SensesControlled p t → Peaceful p t → SelfRevealed p t
+  /-- 6.7: the supreme Self of one who has this control and is tranquil is composed (*samāhitaḥ*). The English of the
+  data has "becomes manifest", which no other translator has, and an earlier version followed it.
+
+  **Accepted by the project author.** -/
+  bg_6_7_composed : ∀ p t, SensesControlled p t → Peaceful p t → SelfComposed p t
   /-- 6.7: he should be poised amid cold and heat, happiness and sorrow. Read as a description, as
   5.20 was: the contacts that produce these (2.14) do not torment him. -/
   bg_6_7_poised : ∀ p t, SensesControlled p t → Peaceful p t → ∀ c, ¬ Tormented p c t
@@ -260,11 +265,15 @@ class Textual : Prop where
   bg_6_24 : ∀ p o t, Desires p o t → HasExpectations p t
   /-- 6.27: supreme Bliss comes to the yogi whose mind is tranquil, whose rajas is eliminated, who
   is identified with Brahman and untainted. "Identified with Brahman" is *brahma-bhūta*, as in
-  5.24, so `InBrahman` is reused. "Alone" is not encoded. -/
+  5.24, so `InBrahman` is reused. "Alone" is not encoded.
+
+  **Accepted by the project author.** -/
   bg_6_27 : ∀ p t, Peaceful p t → ¬ GunaVocab.Predominates p .rajas t → InBrahman p t →
     FreeOfSin p t → ∃ t', t ≼ t' ∧ AbsoluteBliss p t'
   /-- 6.28: constantly concentrating thus, the taintless yogi attains the absolute bliss of
-  contact with Brahman. -/
+  contact with Brahman.
+
+  **Accepted by the project author.** -/
   bg_6_28 : ∀ p t, (∀ t', t ≼ t' → Practices p t') → FreeOfSin p t →
     ∃ t', t ≼ t' ∧ AbsoluteBliss p t'
   -- The vision of sameness
@@ -290,7 +299,9 @@ class Textual : Prop where
   abilities. Read as: whoever goes on striving, with the mind under control, does attain it, then or later.
 
   An earlier version promised it to anyone who strives for a moment. Corrected at the project author's
-  decision, after the comparison with the seven translators. -/
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
   bg_6_36 : ∀ p t, (∀ t', t ≼ t' → Strives p t' ∧ MindControlled p t') → ∃ t', t ≼ t' ∧ Disciplined p t'
   /-- 6.40: "no one engaged in good meets with a deplorable end", here or hereafter. -/
   bg_6_40 : ∀ p t, EngagedInGood p t → ∀ t', t ≼ t' → ¬ DeplorableEnd p t'
@@ -318,7 +329,9 @@ class Textual : Prop where
   births it takes.
 
   An earlier version promised it to whoever strives at one moment. Corrected at the project author's
-  decision, after the comparison with the seven translators. -/
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
   bg_6_45 : ∀ p t, (∀ t', t ≼ t' → Strives p t') → ∃ t', t ≼ t' ∧ FreeOfSin p t' ∧ AtHighestGoal p t'
   -- The best of yogis
   /-- 6.46: a yogi is higher than those of austerity, of knowledge and of action. -/
@@ -469,22 +482,22 @@ theorem bg_6_5 [Textual] (p : Person) (t : Time) : OwnFriend p t ∨ OwnEnemy p 
   · exact .inl (bg_6_6_friend p t c)
   · exact .inr (bg_6_6_enemy p t c)
 
-/-- 6.7 against 2.25: "the supreme Self becomes manifest" cannot mean that it appears in the world
+/-- 6.7 against 2.25: the English "the supreme Self becomes manifest" cannot mean that it appears in the world
 as bodies do. 2.25 calls the Self unmanifest, so nobody could then be both controlled and
 tranquil. Uses `bg_2_25_unmanifest`. -/
-theorem revealed_is_not_manifest [Ch02.Textual] [Textual]
-    (misreading : ∀ p t, SelfRevealed p t → ManifestAt (.atman (selfOf p)) t) :
+theorem composed_is_not_manifest [Ch02.Textual] [Textual]
+    (misreading : ∀ p t, SelfComposed p t → ManifestAt (.atman (selfOf p)) t) :
     ¬ ∃ p t, SensesControlled p t ∧ Peaceful p t :=
-  fun ⟨p, t, c, h⟩ => bg_2_25_unmanifest _ t (misreading p t (bg_6_7_revealed p t c h))
+  fun ⟨p, t, c, h⟩ => bg_2_25_unmanifest _ t (misreading p t (bg_6_7_composed p t c h))
 
 /-- 6.7 with 2.15: the controlled and tranquil one, whom cold and heat do not torment and who is
 the same in happiness and sorrow, is fit for immortality. Honor and dishonor are not encoded. Uses
 `bg_2_15`, `bg_2_61` and `Ch02.steady_has_yoga`. Bridge: `interp_disciplined_is_yoga`. -/
 theorem bg_6_7 [Ch02.Textual] [Ch02.Interp] [Textual] (p : Person) (t : Time)
     (c : SensesControlled p t) (h : Peaceful p t) :
-    SelfRevealed p t ∧ EvenIn p .happinessSorrow t ∧ FitForImmortality p t :=
+    SelfComposed p t ∧ EvenIn p .happinessSorrow t ∧ FitForImmortality p t :=
   have e := (steady_has_yoga p t (bg_2_61 p t c)).1 .happinessSorrow
-  ⟨bg_6_7_revealed p t c h, e, bg_2_15 p t (bg_6_7_poised p t c h) e⟩
+  ⟨bg_6_7_composed p t c h, e, bg_2_15 p t (bg_6_7_poised p t c h) e⟩
 
 /-- 6.8: one with organs under control is Self-absorbed (*yukta*), and a lump of earth and gold
 are alike to him in that he desires neither. No new premise is needed; satisfaction with knowledge

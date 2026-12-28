@@ -28,7 +28,7 @@ open Gita.Ch02 hiding Textual Interp recorded
 /-! ## Vocabulary -/
 
 /-- Links of the wheel of sacrifice (3.14–15). -/
-inductive Link | creatures | food | rain | sacrifice | action | veda | immutable
+inductive Link | creatures | food | rain | sacrifice | action | brahma | immutable
   deriving DecidableEq, Repr
 
 /-- The ranks of 3.42. -/
@@ -135,7 +135,9 @@ class Textual : Prop where
   /-- 3.13: those who partake of the remnants of sacrifice are freed from *all* sins (*sarva-kilbiṣaiḥ*).
 
   An earlier version said only that they incur none. Corrected at the project author's
-  decision, after the comparison with the seven translators. -/
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
   bg_3_13_remnants : ∀ p t, EatsRemnants p t → FreeOfSin p t
   /-- 3.13: those who cook for themselves incur sin. -/
   bg_3_13_selfish : ∀ p t, CooksForSelf p t → IncursSin p t
@@ -147,10 +149,14 @@ class Textual : Prop where
   bg_3_14_sacrifice : ArisesFrom .rain .sacrifice
   /-- 3.14: sacrifice from action. -/
   bg_3_14_action : ArisesFrom .sacrifice .action
-  /-- 3.15: action from the Vedas. -/
-  bg_3_15_veda : ArisesFrom .action .veda
-  /-- 3.15: the Vedas from the Immutable. -/
-  bg_3_15_immutable : ArisesFrom .veda .immutable
+  /-- 3.15: action from *brahma*. The English of the data has "the Vedas"; the Sanskrit word is kept, and what it
+  means here (the Vedas, the creator, Nature) is left open. It is not the supreme, immutable Brahman of 8.3, since it
+  arises from the Immutable.
+
+  **Accepted by the project author.** -/
+  bg_3_15_brahma : ArisesFrom .action .brahma
+  /-- 3.15: that *brahma* from the Immutable. -/
+  bg_3_15_immutable : ArisesFrom .brahma .immutable
   /-- 3.16: one who does not follow the wheel lives in vain, sinfully, indulging the senses.
 
   **Interpretive restriction.** We exempt the person content in the Self, because 3.17 goes on
@@ -186,7 +192,9 @@ class Textual : Prop where
   /-- 3.29: the deluded become attached to the *activities* of the gunas (*sajjante guṇa-karmasu*).
 
   An earlier version said that they seek results, which is a different attachment. Corrected at the project author's
-  decision, after the comparison with the seven translators. -/
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
   bg_3_29 : ∀ p t, Deluded p t → ∃ a, ClingsToAct p a t
   /-- 3.31: those who *constantly* (*nityam*) follow this teaching are freed from their actions. "Constantly" is read as: from
   that time on.
@@ -313,7 +321,7 @@ theorem bg_3_15 [Textual] :
     UltimatelyFrom .creatures .action ∧ UltimatelyFrom .creatures .immutable :=
   ⟨.step bg_3_14_food (.step bg_3_14_rain (.step bg_3_14_sacrifice (.direct bg_3_14_action))),
    .step bg_3_14_food (.step bg_3_14_rain (.step bg_3_14_sacrifice (.step bg_3_14_action
-     (.step bg_3_15_veda (.direct bg_3_15_immutable)))))⟩
+     (.step bg_3_15_brahma (.direct bg_3_15_immutable)))))⟩
 
 /-- 3.13 and 3.16 with 2.50: one who has yoga does not cook for self alone, and follows the
 wheel unless content in the Self. Uses `bg_2_50`. -/

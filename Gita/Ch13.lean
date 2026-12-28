@@ -222,11 +222,17 @@ class Textual : Prop where
   /-- 13.25: *some* (*kecit*) realize the Self through meditation, that is, by constant practice of it.
 
   An earlier version said in all three clauses that everyone who goes that way arrives. Corrected at the project author's
-  decision, after the comparison with the seven translators. -/
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
   bg_13_25_meditation : ∃ p t, (∀ t', t ≼ t' → Practices p t') ∧ ∃ t', t ≼ t' ∧ SeesSelf p t'
-  /-- 13.25: others (*anye*) through Sankhya-Yoga. That they are other persons than the first is not encoded. -/
+  /-- 13.25: others (*anye*) through Sankhya-Yoga. That they are other persons than the first is not encoded.
+
+  **Accepted by the project author.** -/
   bg_13_25_sankhya : ∃ p t, FollowsSankhya p t ∧ ∃ t', t ≼ t' ∧ SeesSelf p t'
-  /-- 13.25: still others (*apare*) through Karma-Yoga. -/
+  /-- 13.25: still others (*apare*) through Karma-Yoga.
+
+  **Accepted by the project author.** -/
   bg_13_25_karma : ∃ p t, KarmaYoga p t ∧ ∃ t', t ≼ t' ∧ SeesSelf p t'
   /-- 13.26: others, who do not know thus but have heard from others and are devoted to hearing, certainly overcome death too.
   **Accepted by the project author.** -/

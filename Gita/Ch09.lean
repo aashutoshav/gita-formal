@@ -174,7 +174,9 @@ class Textual : Prop where
   bg_9_7_project : ∀ t, Night t → ∃ t', t ≼ t' ∧ ¬ Night t' ∧ Performs krishna projection t'
   /-- 9.9: Krishna sits as if unconcerned, *unattached to those actions* (*asaktaṁ teṣu karmasu*). "Those" are the acts of
   9.7–8; read of every act. Added when 3.29 received its own word for attachment to action; before that the verse was
-  proved from 3.22. -/
+  proved from 3.22.
+
+  **Accepted by the project author.** -/
   bg_9_9 : ∀ a t, ¬ ClingsToAct krishna a t
   -- Those who disregard him, and those who adore
   /-- 9.11–12: the foolish who disregard Me are possessed of a fiendish, demonic nature. This is the

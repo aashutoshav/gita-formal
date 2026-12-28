@@ -5,7 +5,7 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 ## Where things stand
 
 - **All 18 chapters are formalized** and proved consistent together (`Ch18.consistent`): 701 verses, 499 formalized and 202 kept as data; 451 textual premises, 32 bridges, 547 theorems in the chapter files.
-- All chapters were accepted by the user and pushed to `main`. **The corrections after the comparison with the translators (decisions 215–224) are built, proved consistent, audited and pushed.**
+- All chapters were accepted by the user and pushed to `main`. **The corrections after the comparison with the translators (decisions 215–230) are built, proved consistent, audited and pushed.**
 - With chapter 8 the user had 2.22 in `Ch02.lean` and 6.41 and 6.43 in `Ch06.lean` corrected.
 - At Chapter 13 the user decided that **one Self or many stays open** (decision 114).
 - **The user wants the corrected meaning formalized, never a mistake in the English.** Where the Sanskrit and the English differ, follow
@@ -20,10 +20,10 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
   premise. Decisions 185–195 are accepted too, including that Duryodhana stays out of `Core.lean`. `Ch01.lean` imports chapters 2 to 16, and no chapter may depend on it, except 18.
 - At Chapter 18 the user chose, for four verses, the reading that fits the rest, since the chapter gathers up the whole (decisions 196–199): 18.47 (one's duty is never the *source* of a sin), 18.66 ("all dharmas" stays open), 18.2 (two definitions), 18.73 (an event).
   They know that the fit is then no evidence that the poem agrees with itself.
-- **Rule from the user (decision 200): the Gita is what Krishna says.** Arjuna's words tell us only about Arjuna, whether said before or after the teaching. `Ch10.Textual.bg_10_15` rests on Arjuna's words; the user was offered a note there and has not answered.
+- **Rule from the user (decision 200): the Gita is what Krishna says.** Arjuna's words tell us only about Arjuna, whether said before or after the teaching. `Ch10` once took a premise from Arjuna's words (10.15); since decision 225 it rests on 10.2 and 7.26 (`bg_10_2_alone`).
 - Decisions 201–214 are accepted too. **Next:** nothing is agreed; see "Ideas for what comes next".
 - **All premises were compared with the seven translators** at the user's request; the report is `TRANSLATIONS.md`. The user then had 13 premises corrected, 9 guarantees softened, and 3.9 (with 4.23) and 2.51 corrected: decisions 215–224.
-  They accepted the new bridge `interp_bg_3_clinging_binds` (218), knowing that it is proved independent of the rest. They are reviewing the wording one decision at a time: 215 and 216 are accepted. **Waiting for their verdict:** the wording of 217–224. Still open from the report: 4.35, 3.15, 6.7, 10.15, 11.32 and 17.4. The data has translators only, no commentaries.
+  They accepted the new bridge `interp_bg_3_clinging_binds` (218), knowing that it is proved independent of the rest. 215–224 are all accepted: 215 and 216 after seeing each with its Sanskrit, the rest together. The six readings still open were then settled (decisions 225–230): 10.15, 17.4, 3.15 and 6.7 changed, 4.35 and 11.32 kept. These are accepted too, including that 17.4 now excludes worshipping two kinds of beings at one moment. Nothing waits for a verdict. The data has translators only, no commentaries.
 - **The user's rule: an earlier "Accepted" is no reason to keep a reading.** Judge each by the Sanskrit and by how it fits the whole.
 
 | Chapter | Encoded | Data | Textual premises | Bridges | Theorems |
@@ -155,7 +155,7 @@ The grep must print nothing. The first one must end in "Build completed successf
   `AbidesInKrishna` and, since chapter 10, `MindOnKrishna`, and since chapter 12 `ForGod` and `BestYogi`.
   `TakesRefuge` is the parameter `turned` since chapter 16, and `EvilDoer` its opposite; whoever has turned is `Destined`.
 - **`COVERAGE.md`**: totals, one row per verse, forward references, and the numbered
-  interpretive decisions (1–224). Edit it directly.
+  interpretive decisions (1–230). Edit it directly.
 
 ## Steps for a new chapter
 
@@ -201,7 +201,7 @@ a verse of content:
 | `ClingsToAct` / `SeeksResult` | 3.29, 14.7 against 2.47 (different words; not a contradiction) | see decision 218 |
 | `ForSacrifice` / `ForGod` | 3.9 against 3.30, 9.27 (different words; not a contradiction) | `Ch09.unbound_offers_all` |
 | `BearsSin` / `IncursSin` | 18.66, 2.50 (sins carried, sins done; not a contradiction) | see decision 219 |
-| `SelfRevealed` / `ManifestAt` | 6.7 against 2.25 | `Ch06.revealed_is_not_manifest` |
+| `SelfComposed` / `ManifestAt` | 6.7 against 2.25 | `Ch06.composed_is_not_manifest` |
 | `DeplorableEnd` / `Ruined` | 6.40 against 2.62–63 | `Ch06.deplorable_end_is_not_ruin` |
 | `Disciplined` / `Practices`, `Strives` | having yoga releases, but 6.41 has those who die fallen reborn | `Ch06.fallen_did_not_have_yoga` |
 | `MindControlled` / `SensesControlled` | 2.61 is immediate, 6.35 takes practice | see decision 35 |
@@ -417,7 +417,7 @@ top of the finished base, with no chapter depending on them.
 - **Decided (Ch 18):** decisions 196–200. **Also accepted:** `interp_bg_18_battle_still_before_him` and decisions 201–214.
 - **Rule of thumb from 2.22, 6.41 and 6.43:** a premise about rebirth should apply at life's end, not at
   any moment, and should say that the body is new (decisions 51, 61 and 62).
-- **Decided after the comparison with the translators:** that the 13 premises, the 9 guarantees, 3.9 and 2.51 be corrected (decisions 215–224). The bridge of 218 and the wording of 215 and 216 are accepted; the wording of 217–224 is not yet.
+- **Decided after the comparison with the translators:** that the 13 premises, the 9 guarantees, 3.9 and 2.51 be corrected (decisions 215–224), and the six open readings settled (225–230). All accepted.
 - **Presented without objection, not explicitly accepted:** the other seven Ch 2 bridges.
 
 ## Forward references
@@ -447,7 +447,6 @@ None is agreed.
 - Have the notes on the schools checked against the commentaries (many cells say "Check").
 - One optional file per school, on top of the finished base (see "The schools").
 - Independence models: which premises follow from the others, so that the base can be made smaller. 41 premises are used by no theorem. Done for one bridge: `Model.clinging_bridge_is_independent`, through the parameter `unbound` of `Params`; `AllButTwo` holds everything but the bridges it and Ch 15 test.
-- A note at 10.15 that Arjuna says it (decision 200).
 
 ## Lean pitfalls met so far
 

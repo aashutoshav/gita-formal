@@ -111,7 +111,9 @@ class Textual : Prop where
   before the time of speaking is not encoded.
 
   An earlier version made it a rule for everyone with these marks. Corrected at the project author's
-  decision, after the comparison with the seven translators. (7.23 does promise it to every devotee.) -/
+  decision, after the comparison with the seven translators. (7.23 does promise it to every devotee.)
+
+  **Accepted by the project author.** -/
   bg_4_10 : ∃ p t, p ≠ krishna ∧ (∀ o, ¬ AttachedTo p o t) ∧ ¬ Fearful p t ∧ ¬ Angry p t ∧
     DevotionVocab.Devoted p t ∧ Purified p t ∧ ∃ t', t ≼ t' ∧ AttainsKrishna p t'
   -- Action and the agent
@@ -145,14 +147,20 @@ class Textual : Prop where
   /-- 4.31: those who partake of what is left after sacrifice reach the eternal Brahman. -/
   bg_4_31 : ∀ p t, EatsRemnants p t → ∃ t', t ≼ t' ∧ InBrahman p t'
   -- Knowledge
-  /-- 4.35: knowing this, one will not be deluded again. -/
+  /-- 4.35: knowing this, one will not be deluded again. The Sanskrit adds "in this way" (*evam*), which is not
+  encoded. Read without restriction because delusion comes of ignorance (5.15), which Knowledge destroys (5.16), and
+  because 2.72 says "one is not deluded" without the phrase.
+
+  **Accepted by the project author.** -/
   bg_4_35_undeluded : ∀ p t, HasKnowledge p t → ∀ t', t ≼ t' → ¬ Deluded p t'
   /-- 4.35: and one will see all beings in the Self and in Me. What this implies about whether
   selves are one or many is left open. -/
   bg_4_35_sees : ∀ p t, HasKnowledge p t → ∃ t', t ≼ t' ∧ SeesAllInSelf p t'
   /-- 4.36: by the raft of Knowledge one crosses over *all* wickedness (*sarvaṁ vṛjinam*). Read as: from then on none of
   it is carried any more. (That none is incurred either is proved in `bg_4_36`.) Added when 2.50, 3.13 and 18.66
-  received a word for past sins. -/
+  received a word for past sins.
+
+  **Accepted by the project author.** -/
   bg_4_36 : ∀ p t, HasKnowledge p t → ∀ t', t ≼ t' → ¬ BearsSin p t'
   /-- 4.37: the fire of Knowledge reduces all actions to ashes. -/
   bg_4_37 : ∀ p t, HasKnowledge p t → ∀ a, Performs p a t → Burned p a t
@@ -161,7 +169,9 @@ class Textual : Prop where
   not say separately.
 
   An earlier version asked for a single moment of karma-yoga. Corrected at the project author's
-  decision, after the comparison with the seven translators. -/
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
   bg_4_38 : ∀ p t, (∀ t', t ≼ t' → KarmaYoga p t') → ∃ t', t ≼ t' ∧ HasKnowledge p t'
   /-- 4.39: the faithful and diligent, with controlled organs, attain Knowledge. -/
   bg_4_39_knowledge : ∀ p t, Faithful p t → Diligent p t → SensesControlled p t →

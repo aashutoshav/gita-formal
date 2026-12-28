@@ -3,8 +3,8 @@
 A check of all 479 premises (448 from verses, 31 bridges) against the seven translators in
 `data/translation.json` and the Sanskrit in `data/`.
 
-**Since then corrected in Lean:** all 13 premises of section 1, all nine guarantees of section 2, and from section 3 the verses 2.51, 3.9 and 4.23.
-What each verse says now is in `COVERAGE.md`, decisions 215–224. The tables below describe the state *before* those corrections, so "we say" is what we used to say.
+**Since then corrected in Lean:** all 13 premises of section 1, all nine guarantees of section 2, and from section 3 the verses 2.51, 3.9, 4.23, 3.15, 6.7, 10.15 and 17.4 (4.35 and 11.32 were kept).
+What each verse says now is in `COVERAGE.md`, decisions 215–230. The tables below describe the state *before* those corrections, so "we say" is what we used to say.
 The new wording was not compared with the translators a second time by separate readers.
 
 ## The result

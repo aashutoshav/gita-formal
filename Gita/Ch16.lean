@@ -208,9 +208,13 @@ class Textual : Prop where
   /-- 16.5: the divine nature is held to be *for* liberation (*vimokṣāya*).
 
   An earlier version said that whoever has it will be released. Corrected at the project author's
-  decision, after the comparison with the seven translators. -/
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
   bg_16_5 : MeantFor .divine .liberation
-  /-- 16.5: the demoniac, for bondage. What this comes to while one has it is proved in `bg_16_5_bondage`. -/
+  /-- 16.5: the demoniac, for bondage. What this comes to while one has it is proved in `bg_16_5_bondage`.
+
+  **Accepted by the project author.** -/
   bg_16_5_demoniac : MeantFor .demoniac .bondage
   /-- 16.5: "you are born to the divine nature". -/
   bg_16_5_arjuna : BornTo .divine arjuna now

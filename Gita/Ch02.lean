@@ -134,14 +134,20 @@ class Textual : Prop where
   (*buddhi-yukta*) is read as possessing the Yoga of 2.48.
 
   To cast off is to be rid of what one has. An earlier version said only that no more is added. Corrected at the project author's
-  decision, after the comparison with the seven translators. -/
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
   bg_2_50 : ∀ p t, Yoga p t → FreeOfVirtue p t ∧ FreeOfSin p t
   /-- 2.51: "the wise" (*manīṣiṇaḥ*) is the verse's name for those who are endowed with wisdom and give up the fruits.
   It describes them, at that same time. The English of the data has them "becoming" wise by giving up the fruits; the
   Sanskrit and the other six translators do not. Corrected at the project author's
-  decision, after the comparison with the seven translators. -/
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
   bg_2_51_wise : ∀ p t, Yoga p t → (∀ a, ¬ SeeksResult p a t) → Enlightened p t
-  /-- 2.51: endowed with wisdom and giving up the fruits of action, they are freed from the bondage of birth. -/
+  /-- 2.51: endowed with wisdom and giving up the fruits of action, they are freed from the bondage of birth.
+
+  **Accepted by the project author.** -/
   bg_2_51 : ∀ p t, Yoga p t → (∀ a, ¬ SeeksResult p a t) → Released p t
   /-- 2.51: what "freed from the bondage of birth" means: no new body from then on. -/
   bg_2_51_unborn : ∀ p t, Released p t → ∀ t' b, t ≼ t' → Wears p b t' → Wears p b t

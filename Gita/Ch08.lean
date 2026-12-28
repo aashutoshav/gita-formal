@@ -177,7 +177,9 @@ class Textual : Prop where
 
   An earlier version kept 8.12 as data, since the English puts it in a separate sentence, and so left out its conditions.
   Corrected at the project author's
-  decision, after the comparison with the seven translators. -/
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
   bg_8_13 : ∀ p t, DepartsInYoga p t →
     ∃ t', t ≼ t' ∧ AtHighestGoal p t'
   /-- 8.14: the yogi of constant concentration who remembers Me uninterruptedly attains Me.

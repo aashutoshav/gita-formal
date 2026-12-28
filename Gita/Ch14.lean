@@ -204,7 +204,9 @@ class Textual : Prop where
   /-- 14.7: rajas binds through attachment to *action* (*karma-saṅgena*), the attachment of 3.29.
 
   An earlier version said that one seeks a result. Corrected at the project author's
-  decision, after the comparison with the seven translators. -/
+  decision, after the comparison with the seven translators.
+
+  **Accepted by the project author.** -/
   bg_14_7 : ∀ p t, Binds .rajas p t → ∃ a, ClingsToAct p a t
   /-- 14.8: tamas binds through inadvertence, laziness and sleep. (That it deludes is proved in `bg_14_8`.) -/
   bg_14_8 : ∀ p t, Binds .tamas p t →

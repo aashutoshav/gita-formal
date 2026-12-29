@@ -6,7 +6,7 @@ For the next chat. Read this first, then `COVERAGE.md`, then the Lean files.
 
 - **All 18 chapters are formalized** and proved consistent together (`Ch18.consistent`): 701 verses, 499 formalized and 202 kept as data; 451 textual premises, 32 bridges, 547 theorems in the chapter files.
 - `README.md` introduces the project and `SUMMARY.md` explains it in plain English. Both quote the counts below and name bridges and open questions: update them whenever those change.
-- All chapters were accepted by the user and pushed to `main`. **The corrections after the comparison with the translators (decisions 215–230) are built, proved consistent, audited and pushed.**
+- All chapters were accepted by the user and pushed to `main`. **The corrections after the comparison with the translators (decisions 215–235) are built, proved consistent, audited and pushed.**
 - With chapter 8 the user had 2.22 in `Ch02.lean` and 6.41 and 6.43 in `Ch06.lean` corrected.
 - At Chapter 13 the user decided that **one Self or many stays open** (decision 114).
 - **The user wants the corrected meaning formalized, never a mistake in the English.** Where the Sanskrit and the English differ, follow
@@ -409,8 +409,8 @@ top of the finished base, with no chapter depending on them.
 - **Decided (Ch 13):** one Self or many stays open (decision 114). **Also accepted:**
   `interp_bg_13_immortality_releases` and decisions 115–127.
 - **Also accepted (Ch 14):** `interp_bg_14_binding_is_attachment` and decisions 128–141.
-- **Decided after Ch 14:** the corrections of 3.43, 3.31 and 3.20 (decisions 142–144). The translator's readings in 2.53, 3.15 and
-  3.42 were pointed out and left as they are, with no explicit verdict; 2.51 and 3.9 were corrected later (216, 217).
+- **Decided after Ch 14:** the corrections of 3.43, 3.31 and 3.20 (decisions 142–144). The translator's readings in 2.53 and
+  3.42 were pointed out and left as they are, with no explicit verdict; 2.51, 3.9 and 3.15 were corrected later (216, 217, 227).
 - **Decided (Ch 15):** reaching the highest Goal is attaining Krishna (decision 145). **Also accepted:** decisions 146–159.
 - **Decided (Ch 16):** whether the demoniac are lost forever stays open (decision 160). **Also accepted:** `interp_bg_16_demoniac_is_evildoer` and decisions 161–171.
 - **Decided (Ch 17):** 17.1 stays open (decision 172). **Also accepted:** decisions 173–183.
@@ -418,7 +418,7 @@ top of the finished base, with no chapter depending on them.
 - **Decided (Ch 18):** decisions 196–200. **Also accepted:** `interp_bg_18_battle_still_before_him` and decisions 201–214.
 - **Rule of thumb from 2.22, 6.41 and 6.43:** a premise about rebirth should apply at life's end, not at
   any moment, and should say that the body is new (decisions 51, 61 and 62).
-- **Decided after the comparison with the translators:** that the 13 premises, the 9 guarantees, 3.9 and 2.51 be corrected (decisions 215–224), and the six open readings settled (225–230). All accepted.
+- **Decided after the comparison with the translators:** that the 13 premises, the 9 guarantees, 3.9 and 2.51 be corrected (decisions 215–224), the six open readings settled (225–230), and the wording corrected after the second check (231–235). All accepted.
 - **Presented without objection, not explicitly accepted:** the other seven Ch 2 bridges.
 
 ## Forward references

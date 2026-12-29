@@ -1,10 +1,10 @@
 # Our premises against seven translations
 
-A check of all 479 premises (448 from verses, 31 bridges) against the seven translators in
+A check of all the premises there were at the time, 479 (448 from verses, 31 bridges; now 451 and 32), against the seven translators in
 `data/translation.json` and the Sanskrit in `data/`.
 
-**Since then corrected in Lean:** all 13 premises of section 1, all nine guarantees of section 2, and from section 3 the verses 2.51, 3.9, 4.23, 3.15, 6.7, 10.15 and 17.4 (4.35 and 11.32 were kept).
-What each verse says now is in `COVERAGE.md`, decisions 215–230. The tables below describe the state *before* those corrections, so "we say" is what we used to say.
+**Since then corrected in Lean:** all 13 premises of section 1, all nine guarantees of section 2, and from section 3 the verses 2.51, 3.9, 4.23, 3.15, 6.7, 10.15 and 17.4 (4.35 and 11.32 were kept). After the second check also 4.38, 13.25, 9.9 and 6.27.
+What each verse says now is in `COVERAGE.md`, decisions 215–235. The tables below describe the state *before* those corrections, so "we say" is what we used to say.
 The new wording was then compared a second time by separate readers: see "The second check" at the end.
 
 ## The result
@@ -55,7 +55,7 @@ The new wording was then compared a second time by separate readers: see "The se
 
 | Verse | The text | We say | Note |
 |---|---|---|---|
-| 4.10 `bg_4_10` | "**Many** have attained My state" | Everyone with these marks will | No verdict from you yet. |
+| 4.10 `bg_4_10` | "**Many** have attained My state" | Everyone with these marks will | Not judged at the time; since corrected and accepted (decision 221). |
 | 6.36 `bg_6_36` | Yoga "**can** be attained" (*śakyaḥ*) | He will attain it | Accepted. |
 | 6.45 `bg_6_45` | The striving yogi, purified and perfected over many births, reaches the Goal | Whoever strives, even once, reaches it | Accepted. 6.40–44 lean our way: such effort is never lost. |
 | 11.54 `bg_11_54_seen` | By devotion "I **can** be seen in this form" | Every sole devotee will see the cosmic form | Accepted. |
